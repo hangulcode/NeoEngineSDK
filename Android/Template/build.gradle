@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' version '9.0.1' }
+
+// 에디터에서 지정한 외부 SDK와 사전 빌드한 ARM64 라이브러리를 사용한다.
+def game = new groovy.json.JsonSlurper().parse(file('game.json'), 'UTF-8')
+android {
+    namespace = 'org.neoengine.player'
+    if (game.minor) {
+        compileSdk {
+            version = release(36) { minorApiLevel = 1 }
+        }
+    } else {
+        compileSdk = 36
+    }
+    defaultConfig {
+        applicationId = game.id
+        minSdk = 24
+        targetSdk = 36
+        versionCode = game.versionCode
+        versionName = game.versionName
+        manifestPlaceholders = [gameTitle:game.title, orientation:game.orientation]
+    }
+    sourceSets {
+        main {
+            assets.srcDirs = [game.bundles, game.notices]
+            jniLibs.srcDirs = [game.nativeRoot]
+        }
+    }
+    androidResources { noCompress += 'asb' }
+    packaging { jniLibs { keepDebugSymbols += ['**/*.so'] } }
+}

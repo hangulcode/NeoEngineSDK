@@ -1,0 +1,55 @@
+﻿# 배포된 OpenAL32.dll을 다시 빌드하려면 OpenAL-Source.tar.bz2 옆에
+# OpenAL-Build.txt를 OpenAL.ps1로 저장한다. CMake 4.2 이상과 Visual Studio 2026
+# C++ x64 도구를 설치하고 PowerShell에서 .\OpenAL.ps1을 실행한다. 결과는 .\OpenAL-build에 생성된다.
+[CmdletBinding()]
+param([string]$OutputDir = "$PSScriptRoot\OpenAL-build")
+$ErrorActionPreference = 'Stop'
+$root = [IO.Path]::GetFullPath($OutputDir)
+$version = '1.24.0'
+$sha256 = '46cedbf46213d5f5ea255b7489a8b1a234c07c5d77bfb8e70f1c64ce09c8b765'
+$archive = Join-Path $root 'OpenAL-Source.tar.bz2'
+$source = Join-Path $root "openal-soft-$version"
+$build = Join-Path $root 'cmake'
+New-Item -ItemType Directory -Force -Path $root | Out-Null
+
+# MSBuild에서 호출한 Windows PowerShell은 Get-FileHash 모듈을 찾지 못할 수 있다.
+function Get-NeoOpenALArchiveHash([string]$Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    try {
+        $sha = [System.Security.Cryptography.SHA256]::Create()
+        try {
+            return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '')
+        } finally { $sha.Dispose() }
+    } finally { $stream.Dispose() }
+}
+
+if (!(Test-Path -LiteralPath $archive -PathType Leaf)) {
+    $local = Join-Path $PSScriptRoot 'OpenAL-Source.tar.bz2'
+    $partial = "$archive.partial"
+    if (Test-Path -LiteralPath $local -PathType Leaf) {
+        Copy-Item -LiteralPath $local -Destination $partial -Force
+    } else {
+        $ProgressPreference = 'SilentlyContinue'
+        $url = "https://openal-soft.org/openal-releases/openal-soft-$version.tar.bz2"
+        Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $partial
+    }
+    if ((Get-NeoOpenALArchiveHash $partial) -ne $sha256) {
+        throw "OpenAL Soft $version download does not match the expected SHA-256."
+    }
+    Move-Item -LiteralPath $partial -Destination $archive -Force
+}
+if ((Get-NeoOpenALArchiveHash $archive) -ne $sha256) {
+    throw "Incorrect OpenAL Soft source archive. Check $archive."
+}
+& tar.exe -xf $archive -C $root
+if ($LASTEXITCODE) { throw 'Could not extract OpenAL Soft.' }
+$options = @('-DALSOFT_EXAMPLES=OFF','-DALSOFT_UTILS=OFF','-DALSOFT_TESTS=OFF',
+    '-DALSOFT_NO_CONFIG_UTIL=ON','-DALSOFT_UPDATE_BUILD_VERSION=OFF',
+    '-DALSOFT_BUILD_ROUTER=OFF','-DLIBTYPE=SHARED')
+& cmake.exe -S $source -B $build -G 'Visual Studio 18 2026' -A x64 @options
+if ($LASTEXITCODE) { throw 'Could not configure OpenAL Soft. Check CMake and Visual Studio C++ tools.' }
+& cmake.exe --build $build --config Release --target OpenAL --parallel 4
+if ($LASTEXITCODE) { throw 'OpenAL Soft build failed.' }
+foreach ($ext in @('dll','lib')) {
+    Copy-Item -LiteralPath "$build\Release\OpenAL32.$ext" -Destination $root -Force
+}

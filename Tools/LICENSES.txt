@@ -1,0 +1,7 @@
+Licenses and notices
+
+Keep LICENSES.txt and the accompanying licenses/ directory with this distribution.
+
+licenses/NeoEngine.txt   NeoEngine code
+licenses/NeoCore.txt     NeoCore and its dependencies
+licenses/ThirdParty.txt  Third-party components and license texts

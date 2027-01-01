@@ -1,0 +1,3 @@
+play
+step 5
+quit

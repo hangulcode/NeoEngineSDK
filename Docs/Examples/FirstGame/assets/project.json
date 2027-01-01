@@ -1,0 +1,6 @@
+{
+  "ProjectId": "sdk_first_game",
+  "DisplayName": "First Game",
+  "StartupScene": "main.nscene",
+  "EditorStartupScene": "main.nscene"
+}

@@ -1,0 +1,21 @@
+# 프로젝트 설정과 자산
+
+게임 루트 아래 `assets/project.json`이 설정 파일입니다. [최소 설정 예제](../Examples/FirstGame/assets/project.json)와 [시작 씬](../Examples/FirstGame/assets/main.nscene)을 함께 확인하세요.
+
+| 항목 | 의미와 적용 |
+|---|---|
+| `ProjectId` | Windows 사용자 저장 폴더를 식별합니다. 바꾸면 기존 저장 위치도 달라집니다. |
+| `DisplayName` | 사용자에게 보이는 이름입니다. 프로젝트 폴더명과 다를 수 있습니다. |
+| `StartupScene` / `EditorStartupScene` | 플레이어와 편집기에서 처음 여는 씬의 자산 상대 경로입니다. |
+| `DisableScriptJit` | 생략 또는 false면 호스트 기본값과 인자를 따릅니다. true면 강제로 끕니다. [적용 순서](Usage.md#jit) |
+| `AnimationThreading` | `Auto`가 기본입니다. `Off`는 [본 계산을 순차 처리](Animation.md)합니다. |
+| `SpeechPath` | 프로젝트 바로 아래의 [모델 폴더](Audio.md)입니다. 미지정 시 PC 게임에 음성 런타임을 넣지 않습니다. |
+| `PCIcon` | 프로젝트 내부의 상대 경로입니다. **PC Icon** 설정에서 지정하고 다시 PC 빌드하세요. 외부 경로는 사용할 수 없습니다. |
+| `Rendering` / `RenderLayers` | 조명, 그림자, 후처리와 레이어별 표시를 설정합니다. 씬에 저장된 레이어 번호를 유지하세요. |
+| `DefaultFont` / `Fonts` | 기본 폰트 및 폰트 아틀라스입니다. 필요한 문자와 페이지를 등록하세요. |
+
+## 경로와 등록부
+
+게임 루트가 `--project`의 인자입니다. 자산을 참조할 때는 `assets` 접두어 없이 `scripts/start.nc`처럼 소문자와 슬래시를 사용합니다. `.nscene` 안의 `Scripts`는 [등록부](../Examples/FirstGame/assets/_n3d.info)에 있는 고유 ID 목록입니다. 파일을 추가한 뒤 에디터로 열어 등록하고 오브젝트에 붙이세요. 파일을 이동하거나 이름을 바꿀 때도 에디터를 사용해 ID를 보존하세요. 등록부와 설정, 원본 자산을 버전 관리합니다. `.build`는 프로젝트별 결과와 캐시입니다.
+
+편집 중인 설정을 먼저 저장하세요. 실행 중인 PC 게임에는 최신 설정이 포함된 번들을 다시 빌드해야 합니다.

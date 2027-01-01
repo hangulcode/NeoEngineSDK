@@ -1,0 +1,24 @@
+# 개발 문서
+
+[설치 버전](../VERSION.json) · [SDK 변경 기록](Changes.md) · [컴파일러 변경 기록](NeoCore/Changes.md)
+
+| 작업 | 찾아볼 문서 |
+|---|---|
+| 프로젝트 만들기와 첫 실행 | [FirstGame 시작 안내](NeoEngine/GettingStarted.md) |
+| 스크립트 문법과 실행 | [NeoCore](NeoCore/README.md) · [언어](NeoCore/Language.md) · [콘솔과 JIT](NeoCore/Runtime.md) |
+| 씬 로드와 오브젝트 | [스크립트와 이벤트](NeoEngine/Scripting.md) · [프로젝트 설정](NeoEngine/ProjectSettings.md) |
+| 화면과 게임 동작 | [렌더링](NeoEngine/Rendering.md) · [물리](NeoEngine/Physics.md) · [애니메이션](NeoEngine/Animation.md) · [UI](NeoEngine/UI.md) · [오디오와 음성](NeoEngine/Audio.md) |
+| 성능 확인 | [프레임 통계와 진단 로그](NeoEngine/Usage.md#hud) · [JIT와 VSync](NeoEngine/Usage.md#vsync) |
+| 빌드 및 시험 | [Windows·Android](NeoEngine/Build.md) · [자동화](NeoEngine/Automation.md) · [실행 예제](NeoEngine/Usage.md) |
+| API와 인자 | [엔진](API/NeoEngine.md) · [언어 내장](API/NeoCore.md) · [구조체·열거형·상수](API/Symbols.md) · [컴파일용 JSON](API/neo3d_host.json) |
+
+## 스크립트 검사
+
+SDK 루트에서 PowerShell로 실행합니다.
+
+```powershell
+.\Tools\neocore.exe --file .\Docs\NeoCore\Examples\lookup.nc
+.\Tools\neocore.exe --host .\Docs\API\neo3d_host.json --check .\Docs\Examples\projection.nc
+```
+
+첫 명령은 42를 두 번 출력합니다. 두 번째 명령은 에디터 없이 게임 API의 타입과 호출을 검사합니다. 구현의 실제 결과와 그래픽은 씬에서 확인하세요.

@@ -1,0 +1,16 @@
+Licenses and notices
+
+Keep LICENSES.txt and the accompanying licenses/ directory with this distribution.
+
+licenses/NeoEngine.txt   NeoEngine code
+licenses/NeoCore.txt     NeoCore and its dependencies
+licenses/ThirdParty.txt  Third-party components and license texts
+licenses/Assets.txt      NeoEngine icons and splash image
+
+This software uses OpenAL Soft (OpenAL32.dll) under GNU LGPL 2.1.
+See section 1 of licenses/ThirdParty.txt for copyright and full terms.
+You may replace the DLL with a compatible version, modify the work for
+your own use and reverse engineer it to debug those modifications.
+
+licenses/OpenAL/OpenAL-Source.tar.bz2  Corresponding source
+licenses/OpenAL/OpenAL-Build.txt       Rebuild instructions and script

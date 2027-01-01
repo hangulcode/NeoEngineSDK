@@ -1,0 +1,18 @@
+NeoEngine icon and splash image license
+Copyright (c) 2026 JRoot
+
+This license covers only the following assets:
+
+  NeoEditor/Resources/NeoEditor.ico
+  NeoPlayer/Resources/NeoPlayer.ico
+  NeoPlayer/Resources/NeoEngineSplash.webp
+
+JRoot retains copyright in these assets. JRoot grants everyone a non-exclusive,
+worldwide, royalty-free license to use, copy, and redistribute them as part of
+NeoEngine (including modified versions) or games built with NeoEngine or its
+modified versions. This includes commercial and non-commercial distribution
+in source and binary form. You may resize or convert the assets as needed
+to incorporate them into these distributions.
+
+Include this copyright notice and license with any distribution containing
+these assets. Standalone redistribution of the assets is outside this grant.

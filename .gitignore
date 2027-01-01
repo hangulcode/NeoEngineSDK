@@ -1,0 +1,9 @@
+/NeoEditor.projects
+/NeoEditor.sav
+/imgui.ini
+/NeoEditor.ini
+/log.txt
+*.dmp
+*.lastcodeanalysissucceeded
+**/.build/
+**/__pycache__/
