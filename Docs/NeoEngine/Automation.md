@@ -84,9 +84,50 @@ quit
 
 [First2D](../Examples/First2D/assets/scripts/start.nc)에서 `key left 0.5`로 나침반을 돌리거나 [FirstModels](../Examples/FirstModels/assets/scripts/start.nc)에서 `key space down` 다음 줄에 `step 30`을 넣어 색 트윈을 확인해 보세요. 확인 후 `key space up`으로 해제합니다.
 
+## 계층 스냅샷과 화면 캡처
+
+Windows NeoEditor의 시나리오에서 `history snapshot <경로>`는 명령을 실행한 시점의 오브젝트 계층을 UTF-8 JSON으로 기록합니다. `screenshot-game <경로>`는 Game 뷰를 PNG로 기록합니다. 두 명령 모두 PC 게임 실행 파일에서는 쓸 수 없습니다.
+
+| 실행 시점 | JSON에서 확인할 내용 |
+| --- | --- |
+| 씬 편집 중 | `ObjType`이 `Scene`인 루트의 `Childs` 아래에 오브젝트가 있습니다. 각 항목의 `Name`, `ObjType`, 속성과 하위 `Childs`를 확인하세요. |
+| Play 중 | 지정한 틱에 존재하는 오브젝트를 기록합니다. 스크립트가 생성한 오브젝트도 저장 가능한 항목이면 포함됩니다. |
+| [프리팹 편집](Properties.md#프리팹-편집) 중 | `Type`이 `NeoPrefab`인 문서의 `Root` 안에 열린 프리팹만 기록합니다. |
+
+- 비교용 스냅샷에는 실행 취소 목록이나 VM 상태가 들어가지 않습니다. 씬의 주 Canvas 크기는 창 크기에 따라 차이가 생기지 않도록 1600×900으로 기록합니다. 실제 픽셀 크기는 PNG로 확인하세요.
+- 출력 파일 이름과 확장자를 지정하세요. 한글과 공백을 사용할 수 있고 경로 전체를 큰따옴표로 감싸도 됩니다. 상대 경로는 실행 시 작업 폴더 기준입니다. 없는 상위 폴더는 생성하고, 파일 쓰기를 완료하면 같은 경로의 기존 파일을 교체합니다. 결과는 `.build` 같은 출력 폴더에 저장하세요. 현재 프로젝트의 `assets` 아래에 한글 폴더명이나 파일명을 지정하면 [에셋 이름 규칙](ProjectSettings.md#경로와-등록부)에 따라 저장에 실패합니다.
+- JSON은 해당 명령에서 저장을 마칩니다. 경로 누락, 폴더 생성 실패, 쓰기·교체 실패 시 배치가 종료 코드 `2`로 끝납니다. [로그와 오류 처리](#시나리오-오류와-종료-코드)에서 파일명과 행 번호를 확인하세요. 큰 씬은 비교할 틱에만 기록하세요.
+- `screenshot-game`은 표시 중인 게임 커서를 포함합니다. 커서만 켜거나 꺼도 배경과 UI 색은 유지됩니다. `--alpha`를 경로 앞에 넣으면 알파 채널도 저장합니다. `game-size 1280 720`으로 캡처 해상도를 지정하거나 `game-size auto`로 복원합니다. 가로 320~4096, 세로 240~2160 범위이며 UI Design에서는 설계 해상도가 우선입니다.
+
+[실행 예제](../Examples/capture.txt)는 편집 중과 재생 중의 계층을 저장하고 같은 장면을 가상 마우스 사용 전후에 캡처합니다. [FirstGame](GettingStarted.md) 사본을 준비한 뒤 SDK 루트에서 실행하세요. `$game`은 실제 사본 경로로 바꿀 수 있습니다.
+
+```powershell
+$sdk = (Get-Location).Path
+$game = Join-Path $HOME 'FirstGame'
+Push-Location -LiteralPath $game -ErrorAction Stop
+try {
+    & "$sdk\NeoEditor.exe" --project "$game" --fixed-fps 60 --script "$sdk\Docs\Examples\capture.txt" | Out-Host
+    if ($LASTEXITCODE) { throw "실행 실패 ($LASTEXITCODE)" }
+    $scene = Get-Content -LiteralPath '.build\검증 결과\재생.json' -Raw -Encoding UTF8 | ConvertFrom-Json
+    $scene.Childs | Select-Object Name, ObjType
+} finally { Pop-Location }
+```
+
+### 편집 이력 명령
+
+`history snapshot` 외에 다음 명령은 에디터의 편집 이력을 사용합니다. 변경은 메모리에 반영됩니다. Play를 멈추고 실행하고, 필요한 변경만 별도로 저장하세요.
+
+| 명령 | 동작 |
+| --- | --- |
+| `history select <이름> [이름 ...]` | 현재 계층에서 각 이름과 처음 일치하는 항목을 선택합니다. 이름은 공백으로 구분하며 기존 선택을 교체합니다. |
+| `history duplicate` / `history delete` | 선택한 계층을 복제하거나 삭제합니다. 프리팹 루트는 유지되며 주 카메라나 하늘을 포함하는 계층은 복제하지 않습니다. |
+| `history undo` / `history redo` | 선택 변경을 포함해 직전 작업을 취소하거나 다시 실행합니다. 대상이 없으면 로그에 `unavailable`이 남습니다. |
+| `history show` | History 창을 표시합니다. |
+| `history check` | 복제·삭제·복원 과정을 시험하고 로그에 `PASS` 또는 `FAIL`을 남깁니다. 기존 편집 이력을 초기화하므로 FirstUI 같은 시험용 씬 사본에서만 사용하세요. |
+
 ## UI Design 편집 확인
 
-프리팹을 열어 둔 상태에서 `ui save`는 [해당 프리팹](Properties.md#프리팹-편집)만 저장합니다. `history snapshot <경로>`도 이때는 프리팹 계층만 기록합니다. `play`는 거부되므로 **Back to Scene**으로 돌아온 뒤 실행하세요.
+프리팹을 열어 둔 상태에서 `ui save`는 [해당 프리팹](Properties.md#프리팹-편집)만 저장합니다. [계층 스냅샷](#계층-스냅샷과-화면-캡처)에도 프리팹 계층만 기록됩니다. `play`는 거부되므로 **Back to Scene**으로 돌아온 뒤 실행하세요.
 
 복사한 [FirstUI](UI.md#에디터로-화면-구성하기)를 열 때 아래 내용을 `--script`로 실행하세요. 이 예제는 **씬 파일을 변경하고 저장**합니다. `ui move`는 설계 좌표의 이동량, `ui resize`는 새 너비와 높이입니다. `ui inspect`는 설계값 `design`과 해상도에 맞게 배치한 값 `layout`을 출력합니다.
 
@@ -115,7 +156,7 @@ quit
 
 - [프레임 통계](Usage.md#hud)는 에디터에서 재생 전에 `ui stats on`(자세히), `ui stats simple`(간단히), `ui stats off`(숨김)로 설정합니다. `ui stats log`는 통계가 보일 때 재생 중에도 사용할 수 있습니다. 실제 시간으로 약 1초간 렌더링해야 `[HudStats]`가 기록됩니다. 고정 시간 모드에서는 `ui stats log` 다음에 `step 1`, `wait-real 1.2`, `step 1`을 각 줄에 넣어 측정 시작과 종료 프레임을 확보하세요.
 - `--script`는 UTF-8 명령 파일을 받습니다. [편집기](../Examples/play.txt)와 [PC 게임](../Examples/steps.txt) 시나리오를 참고하세요. 에디터 인자 `--screenshot-game <경로>`(게임 화면)와 `--screenshot <경로>`(에디터 창)는 시나리오가 끝나고 `--seconds` 또는 `--frames` 종료 조건에 도달하면 캡처합니다. 시나리오가 먼저 `quit`으로 끝나면 이 단계가 생략됩니다.
-- 시나리오에서 직접 종료하려면 아래처럼 `quit` 앞에 `screenshot-game`을 넣으세요. 일반 시간으로 실행하는 예입니다. 출력 경로는 쓰기 가능한 기존 폴더로 바꾸세요.
+- 시나리오에서 직접 종료하려면 아래처럼 `quit` 앞에 `screenshot-game`을 넣으세요. 일반 시간으로 실행하는 예입니다. 출력 경로는 쓰기 가능한 위치로 바꾸세요.
 
 ```text
 play

@@ -13,7 +13,7 @@
 | 게임 메뉴와 글꼴 | [FirstUI 실행과 편집](NeoEngine/UI.md) · [폰트 추가와 다국어 아틀라스](NeoEngine/Fonts.md) · [필수 문자 검사](NeoEngine/Fonts.md#4-누락-검사와-배포) |
 | 화면과 게임 동작 | [렌더링](NeoEngine/Rendering.md) · [점광원 그림자](NeoEngine/Rendering.md#점광원-그림자) · [빌보드](NeoEngine/Rendering.md#빌보드-일괄-등록) · [물리](NeoEngine/Physics.md) · [애니메이션](NeoEngine/Animation.md) · [UI](NeoEngine/UI.md) · [오디오와 음성](NeoEngine/Audio.md) · [효과음 음높이와 페이드](NeoEngine/Audio.md#효과음-음높이와-페이드) |
 | 성능 확인 | [프레임 통계와 진단 로그](NeoEngine/Usage.md#hud) · [JIT와 VSync](NeoEngine/Usage.md#vsync) |
-| 빌드 및 시험 | [Windows·Android](NeoEngine/Build.md) · [자동화](NeoEngine/Automation.md) · [종료 코드](NeoEngine/Automation.md#시나리오-오류와-종료-코드) · [키 이름](NeoEngine/Automation.md#시나리오-키-이름) · [실행 예제](NeoEngine/Usage.md) |
+| 빌드 및 시험 | [Windows·Android](NeoEngine/Build.md) · [자동화](NeoEngine/Automation.md) · [계층 스냅샷과 화면 캡처](NeoEngine/Automation.md#계층-스냅샷과-화면-캡처) · [종료 코드](NeoEngine/Automation.md#시나리오-오류와-종료-코드) · [키 이름](NeoEngine/Automation.md#시나리오-키-이름) · [실행 예제](NeoEngine/Usage.md) |
 | API와 인자 | [엔진](API/NeoEngine.md) · [언어 내장](API/NeoCore.md) · [구조체·열거형·상수](API/Symbols.md) · [컴파일용 JSON](API/neo3d_host.json) |
 
 ## 스크립트 검사

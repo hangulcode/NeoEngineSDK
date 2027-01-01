@@ -1,0 +1,14 @@
+# NeoEditor --fixed-fps 60. 출력 경로는 실행 시 작업 폴더를 기준으로 한다.
+wait-real 0.3
+history snapshot ".build/검증 결과/편집.json"
+game-size 1280 720
+play
+step 5
+history snapshot ".build/검증 결과/재생.json"
+screenshot-game ".build/검증 결과/게임.png"
+mouse begin 100 100
+step 3
+screenshot-game ".build/검증 결과/게임 커서.png"
+mouse end
+stop
+quit

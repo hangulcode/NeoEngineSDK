@@ -36,12 +36,12 @@ NeoCore는 컴파일할 때 타입과 함수 인자를 검사합니다. 에디�
 | [FirstUI로 메뉴와 HUD 만들기](Docs/NeoEngine/UI.md) | 입력창·이미지 선택·음량 조절·확인 창·체력 표시·탭과 페이지를 실습합니다. |
 | [폰트 추가와 다국어 표시](Docs/NeoEngine/Fonts.md) | 한글 버튼부터 한중일 혼합 자막까지, 글꼴 선택·문자 수집·아틀라스 생성·누락 검사를 따라 합니다. |
 | [오디오와 음성](Docs/NeoEngine/Audio.md) | 효과음과 배경 음악을 제어합니다. Windows에서는 프로젝트에 모델과 화자 파일을 추가해 오프라인으로 대사를 합성할 수 있습니다. |
-| [플레이 자동화](Docs/NeoEngine/Automation.md) | 고정 시간 간격으로 게임을 진행하면서 [키 이름과 조합](Docs/NeoEngine/Automation.md#시나리오-키-이름)을 확인하고 키보드와 마우스 입력을 재생합니다. 에디터에서는 화면 캡처와 로그로 결과를 확인하고 [시나리오 오류와 종료 코드](Docs/NeoEngine/Automation.md#시나리오-오류와-종료-코드)로 실행 실패를 구분합니다. |
+| [플레이 자동화](Docs/NeoEngine/Automation.md) | 고정 시간 간격으로 게임을 진행하면서 [키 이름과 조합](Docs/NeoEngine/Automation.md#시나리오-키-이름)을 확인하고 키보드와 마우스 입력을 재생합니다. 에디터에서는 [계층 스냅샷과 화면 캡처](Docs/NeoEngine/Automation.md#계층-스냅샷과-화면-캡처)로 결과를 확인하고 [시나리오 오류와 종료 코드](Docs/NeoEngine/Automation.md#시나리오-오류와-종료-코드)로 실행 실패를 구분합니다. |
 
 ## 시작하기
 
 1. Git LFS를 설치하고 SDK 루트에서 `git lfs pull`을 실행하세요. 서브모듈로 받았다면 상위 저장소가 지정한 커밋을 사용하세요.
-2. [첫 프로젝트 안내](Docs/NeoEngine/GettingStarted.md)에 따라 `Docs/Examples/FirstGame`을 SDK 밖에 복사하세요. `NeoEditor.exe`는 별도 콘솔 창 없이 실행됩니다. 복사한 프로젝트를 열고 재생하면 **Log** 패널에 `FirstGame ready`와 `FirstGame tick 3`가 표시됩니다. 카메라만 있는 예제이므로 남색 배경만 보입니다. [카메라 배경색](Docs/NeoEngine/Usage.md#카메라-배경색)을 바꿔 보세요. 그림과 모델을 보려면 [First2D, First3D 또는 FirstModels](Docs/NeoEngine/Shaders.md)를 복사하세요. 메뉴와 버튼을 눌러 보려면 [FirstUI](Docs/NeoEngine/UI.md)를 선택하세요.
+2. [첫 프로젝트 안내](Docs/NeoEngine/GettingStarted.md)에 따라 `Docs/Examples/FirstGame`을 SDK 밖에 복사하세요. 프로젝트 경로에 한글이 있어도 됩니다. [`assets` 아래 폴더명과 파일명](Docs/NeoEngine/ProjectSettings.md#경로와-등록부)에는 한글을 넣지 마세요. `NeoEditor.exe`는 별도 콘솔 창 없이 실행됩니다. 복사한 프로젝트를 열고 재생하면 **Log** 패널에 `FirstGame ready`와 `FirstGame tick 3`가 표시됩니다. 카메라만 있는 예제이므로 남색 배경만 보입니다. [카메라 배경색](Docs/NeoEngine/Usage.md#카메라-배경색)을 바꿔 보세요. 그림과 모델을 보려면 [First2D, First3D 또는 FirstModels](Docs/NeoEngine/Shaders.md)를 복사하세요. 메뉴와 버튼을 눌러 보려면 [FirstUI](Docs/NeoEngine/UI.md)를 선택하세요.
 3. [빌드 안내](Docs/NeoEngine/Build.md)에 따라 게임을 패키징하세요. 에디터가 자산을 임포트하고 `Tools/NeoBundleMaker.exe`로 플랫폼에 맞는 번들을 만듭니다.
 
 | 빌드 대상 | 결과물과 준비 사항 |
