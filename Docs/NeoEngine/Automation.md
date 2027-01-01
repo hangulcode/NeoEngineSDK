@@ -86,6 +86,8 @@ quit
 
 ## UI Design 편집 확인
 
+프리팹을 열어 둔 상태에서 `ui save`는 [해당 프리팹](Properties.md#프리팹-편집)만 저장합니다. `history snapshot <경로>`도 이때는 프리팹 계층만 기록합니다. `play`는 거부되므로 **Back to Scene**으로 돌아온 뒤 실행하세요.
+
 복사한 [FirstUI](UI.md#에디터로-화면-구성하기)를 열 때 아래 내용을 `--script`로 실행하세요. 이 예제는 **씬 파일을 변경하고 저장**합니다. `ui move`는 설계 좌표의 이동량, `ui resize`는 새 너비와 높이입니다. `ui inspect`는 설계값 `design`과 해상도에 맞게 배치한 값 `layout`을 출력합니다.
 
 ```text
