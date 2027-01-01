@@ -1,6 +1,6 @@
 # NeoEngine 스크립트 API
 
-메서드 318개 · 프로퍼티 109개 · 이벤트 22개 · [사용 안내](../README.md) · [구조체·열거형·상수](Symbols.md)
+메서드 318개 · 프로퍼티 111개 · 이벤트 22개 · [사용 안내](../README.md) · [구조체·열거형·상수](Symbols.md)
 
 `Services`는 전역 서비스 객체입니다. 오브젝트 멤버는 객체를 통해 호출합니다. `this`는 현재 스크립트를 붙인 객체입니다. 부모의 멤버는 자식도 사용할 수 있습니다. 이벤트 선언 옆 문자열은 `eventName` 값입니다.
 
@@ -276,6 +276,7 @@
 
 | 선언과 호출 경로 | 동작 및 제약 |
 |---|---|
+| `Vector4 GameCamera.BackgroundColor` | 읽기·쓰기 · Camera clear color in sRGB RGBA (0..1). Setting it clamps channels and enables UseBackgroundColor. Sky and background geometry can cover it. |
 | `UICanvas GameCamera.Canvas` | 읽기·쓰기 · The UI canvas connected to this camera, or null. |
 | `int GameCamera.CullingMask` | 읽기·쓰기 · Bit mask of layers rendered by a camera or planar reflection. Bit n selects layer n. |
 | `float GameCamera.FOV` | 읽기·쓰기 · Camera field of view in degrees for perspective projection. |
@@ -283,6 +284,7 @@
 | `float GameCamera.Near` | 읽기·쓰기 · Distance from the camera to the near clipping plane in world units. |
 | `float GameCamera.OrthoHeight` | 읽기·쓰기 · Vertical span of the orthographic view in world units. |
 | `bool GameCamera.Orthographic` | 읽기·쓰기 · Enables parallel projection on a world camera. Disable it for perspective. |
+| `bool GameCamera.UseBackgroundColor` | 읽기·쓰기 · Use the camera background color instead of the view default. Initially false. Turning it off preserves the stored color. |
 
 ## GameLight
 

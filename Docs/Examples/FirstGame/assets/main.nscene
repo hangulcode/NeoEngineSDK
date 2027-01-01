@@ -13,6 +13,8 @@
         "y": 0,
         "z": 5
       },
+      "BackgroundColor": { "x": 0.08, "y": 0.18, "z": 0.31, "w": 1 },
+      "UseBackgroundColor": true,
       "Fov": 60,
       "Near": 0.1,
       "Far": 200.0,

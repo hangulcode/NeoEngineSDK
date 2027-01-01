@@ -2,6 +2,11 @@
 
 ## 다음 배포
 
+- [카메라 배경색](NeoEngine/Usage.md#카메라-배경색)을 속성 창과 스크립트에서 설정할 수 있습니다. `BackgroundColor` 지정 시 자동으로 켜지고 `UseBackgroundColor`로 끌 수 있습니다. 기존 씬은 원래 배경을 유지합니다. [FirstGame](Examples/FirstGame/assets/main.nscene)에는 예시로 남색을 지정했습니다.
+- 에디터와 PC 플레이어의 자동화 문서에 [모든 키 이름과 조합 예제](NeoEngine/Automation.md#시나리오-키-이름)를 추가했습니다.
+
+- Windows에서 NeoEditor가 별도 콘솔 창 없이 시작합니다. 기존 자동화에서 로그나 빌드 결과를 바로 읽는다면 [종료 대기와 출력 처리](NeoEngine/Automation.md#windows에서-에디터-실행)를 확인하세요.
+
 - [모델 색상](NeoEngine/Shaders.md#모델-색상)을 텍스처가 없는 부품에도 적용합니다. 기존에 색을 지정했지만 보이지 않던 모델은 외관이 바뀔 수 있습니다. 원색을 유지하려면 `Color`에 흰색을 지정하세요. 같은 값을 다시 쓰면 전송을 생략하고, 색만 바뀌면 부품과 본, 사본 목록을 다시 만들지 않습니다.
 - [FirstModels](Examples/FirstModels/assets/scripts/start.nc)에서 스페이스바를 눌러 직접 지정한 색과 트윈을 비교할 수 있습니다. [예제 이용 조건](../README.md#예제로-게임을-만들-때)을 명시하고 PC·Android 빌드에 예제 허가문을 추가했습니다.
 

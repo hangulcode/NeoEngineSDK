@@ -1339,6 +1339,22 @@
         },
         {
             "owner": 17,
+            "name": "BackgroundColor",
+            "kind": "property",
+            "type": 9,
+            "readable": true,
+            "writable": true
+        },
+        {
+            "owner": 17,
+            "name": "UseBackgroundColor",
+            "kind": "property",
+            "type": 4,
+            "readable": true,
+            "writable": true
+        },
+        {
+            "owner": 17,
             "name": "OrthoHeight",
             "kind": "property",
             "type": 3,

@@ -4,6 +4,25 @@
 
 아래 예제 파일은 각각 독립된 `.nc` 스크립트입니다. 화면 좌표와 프레임 제한은 실제 씬에서 확인하세요. `--check`는 코드를 실행하지 않습니다.
 
+## 카메라 배경색
+
+[FirstGame](../Examples/FirstGame/assets/main.nscene)을 열고 **MainCamera → Properties → Camera**에서 `BackgroundColor` 옆 색상 칸을 클릭하세요. 색을 바꾸면 `UseBackgroundColor`가 자동으로 켜집니다. Game 뷰에서 확인하고 씬을 저장하세요. 체크를 해제하면 마지막 색을 기억한 채 해당 뷰의 기본 배경으로 돌아갑니다. 기존 씬과 새 카메라는 기본적으로 체크가 꺼져 있습니다.
+
+[스크립트 예제](../Examples/camera_background.nc)처럼 카메라에 한 번 지정하면 유지됩니다. 재생 중 스크립트가 지정한 값은 해당 실행에만 적용됩니다.
+
+```cpp
+GameCamera camera = Services.Scene.MainCamera;
+if (camera != null) {
+    camera.BackgroundColor = Vector4(0.2, 0.6, 0.8, 1);
+    Services.Log("Background enabled=" .. camera.UseBackgroundColor);
+}
+```
+
+- `GameCamera.BackgroundColor`는 읽고 쓸 수 있는 `Vector4`입니다. 순서는 sRGB의 빨강, 초록, 파랑과 알파이며 각 값은 0~1로 제한합니다. 속성 창의 0~255 값은 255로 나누면 됩니다. 저장된 색이 없으면 속성의 초기값은 `Vector4(0,0,0,1)`입니다.
+- `camera.UseBackgroundColor = false;`로 끄고 `true`로 다시 켭니다. 지정할 때 자동으로 켜지므로 시작할 때 비활성 상태로 두려면 색을 먼저 지정하세요.
+- 에디터 Game 뷰, Windows와 Android 플레이어에서 카메라가 화면을 지울 때 적용합니다. `GameRenderCamera`도 자체 렌더 타깃에 설정할 수 있습니다. 알파로 운영체제 창이 투명해지지는 않습니다. HDR의 노출과 톤 매핑에 따라 최종 색이 달라질 수 있습니다.
+- 배경색은 그리기 전의 바탕색입니다. 하늘, 전체 화면 이미지나 [First2D의 배경 사각형](../Examples/First2D/assets/scripts/start.nc)이 그 위를 덮으면 보이지 않습니다. 단색은 카메라 설정만으로 충분합니다. 그라데이션이나 무늬가 필요할 때만 [배경 셰이더](../Examples/First2D/assets/shaders/backdrop.shader)를 사용하세요.
+
 ## Projection
 
 ### 월드 좌표 일괄 변환

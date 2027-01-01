@@ -10,7 +10,9 @@ NeoEditor의 PC, 모바일 번들, Android APK 빌드와 빌드 후 실행은 �
 
 ## Windows
 
-SDK 루트에서 `.\NeoEditor.exe --project "<게임 폴더>" --build pc`를 실행합니다. 자산을 임포트하고 PC 번들을 만든 다음 플레이어와 필요한 파일을 복사합니다. `--run`을 추가하면 빌드 후 실행합니다. 실패할 때는 종료 코드와 `.build`의 임포트·빌드 로그를 확인합니다.
+PowerShell에서 [에디터 종료를 기다리는 방법](Automation.md#windows에서-에디터-실행)은 PC와 Android 빌드에 공통으로 적용됩니다.
+
+SDK 루트에서 `.\NeoEditor.exe --project "<게임 폴더>" --build pc | Out-Host`를 실행합니다. 자산을 임포트하고 PC 번들을 만든 다음 플레이어와 필요한 파일을 복사합니다. `--run`을 추가하면 빌드 후 실행합니다. 실패할 때는 종료 코드와 `.build`의 임포트·빌드 로그를 확인합니다.
 
 결과는 게임 폴더의 `.build/pc/<게임 폴더명>.exe`입니다. 배포할 때 `Bundles`와 DLL, 고지 폴더를 포함한 PC 결과를 함께 사용합니다. `Player/NeoPlayer.exe`는 빌드 원본입니다. 실행 파일 옆에서 `/log`로 게임을 실행하면 `log.txt`로 초기화·스크립트 오류를 확인할 수 있습니다. [시작 예제](GettingStarted.md)를 참고하세요.
 

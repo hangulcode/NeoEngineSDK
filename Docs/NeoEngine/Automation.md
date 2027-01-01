@@ -1,11 +1,18 @@
 # 자동화와 재현
 
+## Windows에서 에디터 실행
+
+`NeoEditor.exe`를 열면 별도 콘솔 창 없이 프로젝트 선택 창이 열립니다. 편집 중에는 **Log** 패널을 사용하세요. 프로젝트를 열면 `.build/editor/neoeditor.log`에도 로그를 기록합니다.
+
+PowerShell에서 다음 명령이 에디터 종료 후에 실행돼야 하면 아래처럼 `| Out-Host`를 붙이고 `$LASTEXITCODE`를 확인하세요. `cmd.exe` 대화형 창에서는 `start "" /wait NeoEditor.exe ...`로 기다릴 수 있습니다. 자동화 도구에서는 프로세스 종료를 기다리고 종료 코드와 표준 출력·오류를 읽으세요.
+
 ## 고정 시간 재생과 입력 자동화 (Windows)
 
 게임 이동을 재현할 때는 두 실행 파일에 같은 UTF-8 명령 파일을 넘깁니다. `--fixed-fps`는 초당 게임 틱 수(10~1000의 정수)를 지정합니다. 한 틱은 게임 갱신과 물리 처리, 렌더 패킷 전달까지 한 번 진행한 단위입니다. 재생 속도는 PC 부하에 따라 달라져도 한 틱에 게임으로 전달되는 시간은 같습니다.
 
 ```powershell
-.\NeoEditor.exe --project ".\Example" --fixed-fps 60 --script ".\walk.txt"
+.\NeoEditor.exe --project ".\Example" --fixed-fps 60 --script ".\walk.txt" | Out-Host
+if ($LASTEXITCODE) { throw '에디터 실행 실패' }
 # PC 빌드 출력 폴더에서 해당 프로젝트 실행 파일로 재생
 .\Example.exe --fixed-fps 60 --script ".\walk.txt"
 ```
@@ -32,6 +39,36 @@ quit
 **NeoPlayer**에서는 `--fixed-fps`만 지정하면 창에서 직접 조작하며 고정 간격으로 진행합니다. `--script`를 함께 지정하면 창을 띄우지 않고 PC 번들을 로드해 한 번 재생합니다. 첫 줄의 `play`는 생략할 수 있습니다. `stop`, `quit` 또는 파일 끝에서 종료하며 잘못된 명령은 종료 코드 2와 `log.txt`에서 확인합니다. 에디터 창 조작과 캡처 명령은 에디터에서만 사용하세요.
 
 일반 실행에서 `Services.Render.SetFrameLimit(fps)`는 최대 프레임을 제한합니다. 0은 기본 동작을 복원합니다. 에디터에서는 재생 중에만 적용되고 정지하면 해제됩니다. 고정 시간 시나리오에서는 이 상한에 맞춰 대기하지 않습니다. 오디오 재생과 배경음의 페이드·곡 간 대기는 실제 시간을 사용합니다. `wait-real`로 게임 틱을 멈춘 동안에도 재생 중인 소리와 대기 중인 음성 출력을 처리합니다. 명시적 일시정지와 포커스 정책은 유지됩니다. NeoCore의 `sleep`은 실제 시간을 사용합니다. 외부 통신, 실시간 오디오, 비동기 로드와 난수 결과도 별도로 달라질 수 있습니다. 같은 저장 상태와 난수 시드를 준비하고 로딩 완료를 확인한 뒤 비교하세요.
+
+## 시나리오 키 이름
+
+Windows 에디터와 PC 플레이어는 같은 `key` 명령을 사용합니다. 예를 들어 시나리오에 `key left down`을 쓰면 게임에서는 `Services.Input.GetKey(KeyCode.Left)`로 읽습니다. [스크립트 열거형](../API/Symbols.md#keycode) 전체를 명령 파일에 쓸 수 있는 것은 아닙니다.
+
+| 입력 | 시나리오에서 쓰는 이름 | 스크립트 예 |
+|---|---|---|
+| 영문·숫자 | `a`~`z`, `A`~`Z`, `0`~`9` | `KeyCode.W`, `KeyCode.Digit0` |
+| 방향 | `left`, `right`, `up`, `down` | `KeyCode.Left` |
+| 공백·실행·취소·탭 | `space`, `enter`, `esc`, `tab` | `KeyCode.Space`, `KeyCode.Escape` |
+| 조합 | `shift`, `ctrl`, `alt` | `KeyCode.Shift`, `KeyCode.Ctrl` |
+| 기능 | `f1`~`f12`, `F1`~`F12` | `KeyCode.F1` |
+
+단어로 된 키 이름과 동작은 소문자로 씁니다. `key down down`은 아래 방향키를 누르고 `key down up`은 뗍니다. 동작을 생략한 `key space`는 `key space tap`과 같습니다.
+
+`--fixed-fps 60`에서 아래 예제는 Shift와 왼쪽 방향키를 동시에 9틱 동안 누른 뒤 스페이스바를 한 번 누릅니다. 조합키는 같은 틱에 각각 `down`으로 넣고 함께 유지할 시간을 한 번만 진행한 뒤 모두 `up`으로 해제하세요.
+
+```text
+play
+key shift down
+key left down
+step 9
+key left up
+key shift up
+key space tap
+step 2
+quit
+```
+
+[First2D](../Examples/First2D/assets/scripts/start.nc)에서 `key left 0.5`로 나침반을 돌리거나 [FirstModels](../Examples/FirstModels/assets/scripts/start.nc)에서 `key space down` 다음 줄에 `step 30`을 넣어 색 트윈을 확인해 보세요. 확인 후 `key space up`으로 해제합니다.
 
 ## UI Design 편집 확인
 

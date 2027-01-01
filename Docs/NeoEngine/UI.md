@@ -26,7 +26,7 @@ Play를 누르면 `FirstUI ready font=system`이 기록됩니다. [시작 스크
 
 탭, 페이지 이동, ON/OFF는 기본 버튼과 글자를 조합한 예입니다. `UI_CheckBox`와 `UI_ComboBox`는 직접 생성할 수 없습니다. 지원 범위는 [종류 이름 표](Scripting.md#오브젝트-종류-이름)에서 확인하세요.
 
-저장하고 에디터를 닫은 뒤 `.\NeoEditor.exe --project "$game" --build pc`로 빌드합니다. 위 폴더를 그대로 사용했다면 `$game\.build\pc\FirstUI.exe`를 실행합니다. 다른 이름으로 복사했다면 해당 프로젝트 이름의 실행 파일을 사용합니다.
+저장하고 에디터를 닫은 뒤 `.\NeoEditor.exe --project "$game" --build pc | Out-Host`로 빌드합니다. 위 폴더를 그대로 사용했다면 `$game\.build\pc\FirstUI.exe`를 실행합니다. 다른 이름으로 복사했다면 해당 프로젝트 이름의 실행 파일을 사용합니다.
 
 ## 에디터로 화면 구성하기
 

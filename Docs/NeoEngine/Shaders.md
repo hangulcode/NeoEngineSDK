@@ -22,7 +22,7 @@ Copy-Item -LiteralPath ".\Docs\Examples\$name" -Destination $game -Recurse
 | First3D | 방향광을 받는 보석이 회전합니다. 스페이스 또는 보석 위에서 마우스 왼쪽 버튼을 누르면 주황색, 놓으면 파란색으로 돌아옵니다. | [빛과 모델 만들기](../Examples/First3D/assets/scripts/start.nc) · [모델](../Examples/First3D/assets/models/crystal.mdl) · [재질](../Examples/First3D/assets/materials/crystal.nmt) |
 | FirstModels | 중앙의 황금 나비와 양쪽 사본이 서로 다른 속도로 날갯짓합니다. 스페이스바를 누르면 [색이 바뀝니다](#모델-색상). | [스크립트](../Examples/FirstModels/assets/scripts/start.nc) · [스킨 모델과 인스턴스](#스킨-모델과-인스턴스) |
 
-게임으로 발전시킬 때는 [프로젝트 설정](ProjectSettings.md)에서 `ProjectId`를 바꾸세요. First2D와 First3D의 `backdrop.shader`와 `backdrop.nmt`는 동일한 배경입니다. 한 프로젝트에 합칠 때는 한 벌만 사용하세요.
+게임으로 발전시킬 때는 [프로젝트 설정](ProjectSettings.md)에서 `ProjectId`를 바꾸세요. 단색 배경은 [카메라 배경색](Usage.md#카메라-배경색)만 지정하면 됩니다. First2D와 First3D의 `backdrop.shader`와 `backdrop.nmt`는 동일한 배경입니다. 한 프로젝트에 합칠 때는 한 벌만 사용하세요.
 
 ## 기본 셰이더 세트
 

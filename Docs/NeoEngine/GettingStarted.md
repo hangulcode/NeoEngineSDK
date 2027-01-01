@@ -4,7 +4,7 @@
 
 버튼·입력창·게임 상태 표시를 만들려면 [FirstUI](UI.md)를 복사하세요. [한글과 다국어 글꼴](Fonts.md) 실습을 같은 사본에서 이어갈 수 있습니다.
 
-Windows x64에서 에디터와 함께 받은 [FirstGame](../Examples/FirstGame/assets/project.json)을 쓰기 가능한 폴더로 복사합니다. 게임 데이터나 네트워크 없이 스크립트가 실행되는지 로그로 확인하는 예제입니다. 화면에는 카메라만 있으므로 배경만 보이는 것이 정상입니다.
+Windows x64에서 에디터와 함께 받은 [FirstGame](../Examples/FirstGame/assets/project.json)을 쓰기 가능한 폴더로 복사합니다. 게임 데이터나 네트워크 없이 스크립트가 실행되는지 로그로 확인하는 예제입니다. 카메라만 있는 씬이라 남색 배경만 보입니다. [카메라 배경색](Usage.md#카메라-배경색)에서 직접 색을 바꿔 보세요.
 
 SDK 루트에서 새 경로를 골라 실행합니다. 아래 코드는 기존 게임을 덮어쓰지 않습니다.
 
@@ -13,14 +13,15 @@ $game = Join-Path $HOME 'FirstGame'
 if (Test-Path -LiteralPath $game) { throw '비어 있는 새 경로를 지정하세요.' }
 Copy-Item -LiteralPath .\Docs\Examples\FirstGame -Destination $game -Recurse
 .\Tools\neocore.exe --host .\Docs\API\neo3d_host.json --check "$game\assets\scripts\start.nc"
-.\NeoEditor.exe --project "$game" --fixed-fps 60 --script "$PWD\Docs\Examples\play.txt"
+.\NeoEditor.exe --project "$game" --fixed-fps 60 --script "$PWD\Docs\Examples\play.txt" | Out-Host
+if ($LASTEXITCODE) { throw '에디터 실행 실패' }
 Get-Content "$game\.build\editor\neoeditor.log" -Encoding UTF8 -Tail 20
 ```
 
 [실행 시나리오](../Examples/play.txt)는 재생을 시작해 5틱 진행합니다. `FirstGame ready`와 `FirstGame tick 3`가 나오는지 확인합니다. `failed=0`은 스크립트 준비가 성공했다는 뜻입니다.
 
 ```powershell
-.\NeoEditor.exe --project "$game" --build pc
+.\NeoEditor.exe --project "$game" --build pc | Out-Host
 if ($LASTEXITCODE) { throw 'PC 빌드 실패' }
 $steps = "$PWD\Docs\Examples\steps.txt"
 Push-Location "$game\.build\pc"
