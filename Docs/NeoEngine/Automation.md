@@ -4,17 +4,23 @@
 
 `NeoEditor.exe`를 열면 별도 콘솔 창 없이 프로젝트 선택 창이 열립니다. 편집 중에는 **Log** 패널을 사용하세요. 프로젝트를 열면 `.build/editor/neoeditor.log`에도 로그를 기록합니다.
 
-PowerShell에서 다음 명령이 에디터 종료 후에 실행돼야 하면 아래처럼 `| Out-Host`를 붙이고 `$LASTEXITCODE`를 확인하세요. `cmd.exe` 대화형 창에서는 `start "" /wait NeoEditor.exe ...`로 기다릴 수 있습니다. 자동화 도구에서는 프로세스 종료를 기다리고 종료 코드와 표준 출력·오류를 읽으세요.
+PowerShell에서 에디터와 PC 게임을 실행할 때는 아래처럼 `| Out-Host`를 붙여 종료를 기다린 뒤 `$LASTEXITCODE`를 확인하세요. 기다리지 않으면 로그가 생기기 전에 다음 줄이 실행되거나 이전 실행의 로그를 읽을 수 있습니다. `cmd.exe` 대화형 창에서는 `start "" /wait NeoEditor.exe ...`로 기다릴 수 있습니다. 자동화 도구에서는 프로세스 종료를 기다리고 종료 코드와 표준 출력·오류를 읽으세요.
 
 ## 고정 시간 재생과 입력 자동화 (Windows)
 
 게임 이동을 재현할 때는 두 실행 파일에 같은 UTF-8 명령 파일을 넘깁니다. `--fixed-fps`는 초당 게임 틱 수(10~1000의 정수)를 지정합니다. 한 틱은 게임 갱신과 물리 처리, 렌더 패킷 전달까지 한 번 진행한 단위입니다. 재생 속도는 PC 부하에 따라 달라져도 한 틱에 게임으로 전달되는 시간은 같습니다.
 
 ```powershell
-.\NeoEditor.exe --project ".\Example" --fixed-fps 60 --script ".\walk.txt" | Out-Host
-if ($LASTEXITCODE) { throw '에디터 실행 실패' }
-# PC 빌드 출력 폴더에서 해당 프로젝트 실행 파일로 재생
-.\Example.exe --fixed-fps 60 --script ".\walk.txt"
+# SDK 루트에서 실행합니다. 상위 폴더에 walk.txt와 PC 빌드를 마친 Example 프로젝트를 둡니다.
+$walk = (Resolve-Path -LiteralPath ..\walk.txt -ErrorAction Stop).Path
+.\NeoEditor.exe --project "..\Example" --fixed-fps 60 --script "$walk" | Out-Host
+if ($LASTEXITCODE) { throw "에디터 실행 실패 ($LASTEXITCODE)" }
+Push-Location -LiteralPath "..\Example\.build\pc" -ErrorAction Stop
+try {
+    .\Example.exe --fixed-fps 60 --script "$walk" | Out-Host
+    if ($LASTEXITCODE) { throw "게임 실행 실패 ($LASTEXITCODE)" }
+    Get-Content .\log.txt -Encoding UTF8 -Tail 20 -ErrorAction Stop
+} finally { Pop-Location }
 ```
 
 다음 `walk.txt`는 첫 틱을 진행하고 W를 6틱 유지한 뒤 키를 뗀 상태로 한 틱 더 진행합니다. 마지막 `tick`의 결과는 8입니다. 메뉴나 로딩 화면이 있는 게임에서는 이동 입력 전에 해당 화면을 통과하는 명령도 넣으세요.
@@ -39,6 +45,14 @@ quit
 **NeoPlayer**에서는 `--fixed-fps`만 지정하면 창에서 직접 조작하며 고정 간격으로 진행합니다. `--script`를 함께 지정하면 창을 띄우지 않고 PC 번들을 로드해 한 번 재생합니다. 첫 줄의 `play`는 생략할 수 있습니다. `stop`, `quit` 또는 파일 끝에서 종료하며 잘못된 명령은 종료 코드 2와 `log.txt`에서 확인합니다. 에디터 창 조작과 캡처 명령은 에디터에서만 사용하세요.
 
 일반 실행에서 `Services.Render.SetFrameLimit(fps)`는 최대 프레임을 제한합니다. 0은 기본 동작을 복원합니다. 에디터에서는 재생 중에만 적용되고 정지하면 해제됩니다. 고정 시간 시나리오에서는 이 상한에 맞춰 대기하지 않습니다. 오디오 재생과 배경음의 페이드·곡 간 대기는 실제 시간을 사용합니다. `wait-real`로 게임 틱을 멈춘 동안에도 재생 중인 소리와 대기 중인 음성 출력을 처리합니다. 명시적 일시정지와 포커스 정책은 유지됩니다. NeoCore의 `sleep`은 실제 시간을 사용합니다. 외부 통신, 실시간 오디오, 비동기 로드와 난수 결과도 별도로 달라질 수 있습니다. 같은 저장 상태와 난수 시드를 준비하고 로딩 완료를 확인한 뒤 비교하세요.
+
+## 시나리오 오류와 종료 코드
+
+- 에디터와 PC 게임의 `--script` 실행에서 파일을 읽지 못하거나 알 수 없는 명령, 잘못된 키 이름 또는 시간 값을 만나면 이후 명령을 중단하고 종료 코드 `2`를 반환합니다. 파일은 UTF-8로 저장하세요. 행 번호는 빈 줄과 주석을 포함해 1부터 셉니다.
+- 에디터는 표준 오류와 프로젝트의 `.build/editor/neoeditor.log`에 원인을 기록합니다. 예를 들어 `walk.txt:3: key: unknown name 'spac' [key spac tap]`은 3행을 `key space tap`으로 고치면 됩니다. PC 게임은 `log.txt`에서 `[Playback]`과 행 번호를 확인하세요.
+- 에디터가 배치로 요청받은 화면을 읽을 수 없거나 PNG 파일 저장에 실패해도 종료 코드는 `2`입니다. `quit` 바로 앞에 캡처를 요청해도 이미 접수한 저장 작업을 모두 마친 뒤 종료합니다. 캡처를 기다리기 위한 `wait-real`은 필요 없습니다. 저장 오류는 나중에 확인될 수 있어 뒤의 명령 일부가 이미 실행됐을 수 있습니다.
+- `neoeditor.cmd`로 실행 중에 보낸 명령은 별도로 처리합니다. 잘못된 명령이나 캡처 실패를 로그에 남기고 다음 명령을 받습니다. 같은 세션에서 실행 중인 `--script`의 종료 코드에는 반영하지 않습니다.
+- 종료 코드 `0`은 실행이 완료됐다는 뜻입니다. 게임의 기대 동작이나 개별 진단 결과는 로그와 캡처로 확인하세요. 빌드 실패는 `4`, JIT 준비 실패는 `5`입니다.
 
 ## 시나리오 키 이름
 
@@ -105,7 +119,6 @@ quit
 play
 wait 0.8
 screenshot-game C:/Temp/game.png
-wait-real 0.25
 quit
 ```
 

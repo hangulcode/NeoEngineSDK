@@ -36,7 +36,7 @@ NeoCore는 컴파일할 때 타입과 함수 인자를 검사합니다. 에디�
 | [FirstUI로 메뉴와 HUD 만들기](Docs/NeoEngine/UI.md) | 입력창·이미지 선택·음량 조절·확인 창·체력 표시·탭과 페이지를 실습합니다. |
 | [폰트 추가와 다국어 표시](Docs/NeoEngine/Fonts.md) | 한글 버튼부터 한중일 혼합 자막까지, 글꼴 선택·문자 수집·아틀라스 생성·누락 검사를 따라 합니다. |
 | [오디오와 음성](Docs/NeoEngine/Audio.md) | 효과음과 배경 음악을 제어합니다. Windows에서는 프로젝트에 모델과 화자 파일을 추가해 오프라인으로 대사를 합성할 수 있습니다. |
-| [플레이 자동화](Docs/NeoEngine/Automation.md) | 고정 시간 간격으로 게임을 진행하면서 [키 이름과 조합](Docs/NeoEngine/Automation.md#시나리오-키-이름)을 확인하고 키보드와 마우스 입력을 재생합니다. 에디터에서는 화면 캡처와 로그로 결과를 확인할 수 있습니다. |
+| [플레이 자동화](Docs/NeoEngine/Automation.md) | 고정 시간 간격으로 게임을 진행하면서 [키 이름과 조합](Docs/NeoEngine/Automation.md#시나리오-키-이름)을 확인하고 키보드와 마우스 입력을 재생합니다. 에디터에서는 화면 캡처와 로그로 결과를 확인하고 [시나리오 오류와 종료 코드](Docs/NeoEngine/Automation.md#시나리오-오류와-종료-코드)로 실행 실패를 구분합니다. |
 
 ## 시작하기
 

@@ -13,6 +13,7 @@ $game = Join-Path $HOME 'FirstGame'
 if (Test-Path -LiteralPath $game) { throw '비어 있는 새 경로를 지정하세요.' }
 Copy-Item -LiteralPath .\Docs\Examples\FirstGame -Destination $game -Recurse
 .\Tools\neocore.exe --host .\Docs\API\neo3d_host.json --check "$game\assets\scripts\start.nc"
+if ($LASTEXITCODE) { throw "스크립트 검사 실패 ($LASTEXITCODE)" }
 .\NeoEditor.exe --project "$game" --fixed-fps 60 --script "$PWD\Docs\Examples\play.txt" | Out-Host
 if ($LASTEXITCODE) { throw '에디터 실행 실패' }
 Get-Content "$game\.build\editor\neoeditor.log" -Encoding UTF8 -Tail 20
@@ -26,9 +27,12 @@ if ($LASTEXITCODE) { throw 'PC 빌드 실패' }
 $steps = "$PWD\Docs\Examples\steps.txt"
 Push-Location "$game\.build\pc"
 try {
-    & .\FirstGame.exe --fixed-fps 60 --script "$steps" /log
-    Get-Content .\log.txt -Encoding UTF8 -Tail 20
+    & .\FirstGame.exe --fixed-fps 60 --script "$steps" /log | Out-Host
+    if ($LASTEXITCODE) { throw "게임 실행 실패 ($LASTEXITCODE). .\log.txt를 확인하세요." }
+    Get-Content .\log.txt -Encoding UTF8 -Tail 20 -ErrorAction Stop
 } finally { Pop-Location }
 ```
+
+PowerShell에서는 `| Out-Host`를 유지하세요. 에디터와 게임이 종료된 뒤 `$LASTEXITCODE`를 확인해야 새 로그를 읽을 수 있습니다. 두 번째 실행에서도 `FirstGame ready`와 `FirstGame tick 3`를 확인하세요. PC 게임은 `log.txt`에 이어 쓰므로 끝부분의 최신 실행을 확인합니다. [시나리오 오류와 종료 코드](Automation.md#시나리오-오류와-종료-코드)를 참고하세요.
 
 일반 편집은 `NeoEditor.exe`를 인자 없이 시작하고 복사한 프로젝트를 여세요. [시작 스크립트](../Examples/FirstGame/assets/scripts/start.nc)의 로그 문구를 바꾼 다음 다시 재생해 보세요. 게임 폴더 이름이 달라지면 출력 실행 파일의 이름도 바뀝니다. 독립 프로젝트로 발전시킬 때는 [설정](ProjectSettings.md)에서 저장 데이터가 겹치지 않도록 `ProjectId`도 변경합니다.

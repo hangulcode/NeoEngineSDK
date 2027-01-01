@@ -2,6 +2,9 @@
 
 ## 다음 배포
 
+- [PowerShell 시작 예제](NeoEngine/GettingStarted.md)는 PC 게임의 종료를 기다리고 실행 결과를 확인한 뒤 로그를 읽습니다.
+- [에디터 자동화](NeoEngine/Automation.md#시나리오-오류와-종료-코드)에서 시나리오 파일 읽기, 명령 해석 또는 캡처 저장에 실패하면 종료 코드 `2`를 반환합니다. 기존에 무시하던 명령 오타가 있으면 로그에 표시된 행을 수정하세요. 실행 중 보내는 `neoeditor.cmd`는 계속 사용할 수 있습니다.
+
 - [카메라 배경색](NeoEngine/Usage.md#카메라-배경색)을 속성 창과 스크립트에서 설정할 수 있습니다. `BackgroundColor` 지정 시 자동으로 켜지고 `UseBackgroundColor`로 끌 수 있습니다. 기존 씬은 원래 배경을 유지합니다. [FirstGame](Examples/FirstGame/assets/main.nscene)에는 예시로 남색을 지정했습니다.
 - 에디터와 PC 플레이어의 자동화 문서에 [모든 키 이름과 조합 예제](NeoEngine/Automation.md#시나리오-키-이름)를 추가했습니다.
 
