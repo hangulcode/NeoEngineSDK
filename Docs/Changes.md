@@ -2,6 +2,9 @@
 
 ## 다음 배포
 
+- NeoEditor에서 [가져온 모듈](NeoEngine/Scripting.md)을 저장하면 직접 또는 간접 참조한 스크립트가 다음 첫 Play부터 변경된 코드를 사용합니다.
+- [빌드 전 컴파일 검사](NeoEngine/Build.md#빌드-전-컴파일-검사)에서 오류가 발생하면 PC 빌드, 모바일 번들 제작, Android APK 빌드와 실행이 중단됩니다.
+
 - [콘텐츠 브라우저](NeoEngine/ProjectSettings.md)에서 파일 이름을 바꿀 때 원래 확장자를 유지합니다. 아이콘, 목록과 이름 변경 입력란은 확장자를 숨기고 Properties는 전체 이름을 표시합니다.
 
 - [스크립트 삭제](NeoEngine/ProjectSettings.md#파일-이름과-스크립트-연결) 전에 현재 씬의 연결 수를 확인합니다. 삭제한 파일의 편집 탭과 연결이 남지 않으며 같은 이름의 새 파일은 별개로 처리합니다.
