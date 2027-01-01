@@ -2,6 +2,24 @@
 
 Windows NeoEditor에서 **GameObjects**의 오브젝트를 선택하면 **Properties**에 현재 타입과 모드에 맞는 항목이 나타납니다. 씬을 저장하면 PC와 Android에서 같은 설정을 읽습니다. 에디터에서 보이는 항목을 바꿔도 스크립트의 상속 구조와 기존 씬 키는 유지됩니다.
 
+## 오브젝트 만들기
+
+씬 편집 중 **GameObjects → + Create**를 누르거나 계층에서 부모를 우클릭하세요. 선택한 오브젝트 아래에 추가됩니다. 최상위에 만들려면 씬 이름을 선택하세요. 생성 후 새 항목이 선택됩니다. Ctrl+Z와 Ctrl+Y로 생성 작업을 한 번에 취소하거나 다시 적용할 수 있습니다. Play와 프리팹·파티클 편집 중에는 이 메뉴를 사용하지 않습니다.
+
+| 메뉴 | 선택과 결과 |
+| --- | --- |
+| Empty Object | 자식이나 스크립트를 담는 빈 오브젝트입니다. |
+| 3D → Model / Model Instance | 등록된 `.mdl` 경로를 고릅니다. 목록이 비어 있으면 모델을 먼저 가져오세요. 인스턴스는 아래 설명을 참고하세요. |
+| 3D → Terrain / Particle | 오브젝트를 만든 뒤 Properties에서 지형이나 효과를 지정합니다. |
+| 3D → Mesh Collider | 정적 모델을 선택하고 충돌용 메시를 별도 오브젝트로 만듭니다. |
+| Camera / Light | Camera는 렌더 카메라입니다. 주 카메라가 없을 때는 Main Camera도 선택할 수 있습니다. |
+| Environment / Interior | Sky, Planar Reflection 또는 Room, Portal, Interior Box를 추가합니다. 이미 Sky가 있으면 새 Sky 항목은 숨깁니다. 기본 하늘 텍스처 세트가 없는 씬에서는 스크립트로 여섯 면을 지정해야 합니다. |
+| UI | Canvas, Panel, Image, Picture, Button, Text, Input, Check Box, Combo Box, Slider, Progress, Keyboard, Video를 지원합니다. |
+
+메뉴로 만든 **Model Instance**에는 선택한 모델의 사본 하나가 로컬 원점에 있습니다. **InitialInstance**를 끄면 이 초기 묶음을 비웁니다. 스크립트로 대량 배치할 때는 이 옵션을 끄고 인스턴스 배열을 설정하세요. 기존 씬에 이 키가 없거나 `CreateModelInstance`로 직접 만들면 빈 묶음으로 시작합니다. 인스턴싱을 지원하는 [모델 셰이더](Shaders.md#스킨-모델과-인스턴스)가 필요합니다.
+
+UI 오브젝트를 선택하면 UI 하위 메뉴만 표시됩니다. 첫 위젯을 만들 때 연결된 주 캔버스가 없으면 주 카메라와 캔버스 중 없는 것만 만들고 연결합니다. 기존 캔버스를 쓰려면 먼저 MainCamera의 Canvas에 연결하세요. 부모로 UI를 선택하면 그 아래에, 월드 오브젝트를 선택하면 주 캔버스에 추가합니다. [화면 배치와 입력 확인](UI.md#체크박스와-콤보박스)을 참고하세요.
+
 ## 기본 조작
 
 - **+ Add Component**에서 필요한 재질, Physics, Trigger, Fixed Joint 등을 선택합니다. 메뉴는 입력란을 열고, 실제 대상이나 콜라이더를 선택할 때 설정이 적용됩니다. 빈 입력란은 다른 오브젝트를 선택하면 다시 숨겨집니다.

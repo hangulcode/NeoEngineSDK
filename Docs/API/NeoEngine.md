@@ -1,10 +1,10 @@
 # NeoEngine 스크립트 API
 
-메서드 318개 · 프로퍼티 111개 · 이벤트 22개 · [사용 안내](../README.md) · [구조체·열거형·상수](Symbols.md)
+메서드 318개 · 프로퍼티 116개 · 이벤트 24개 · [사용 안내](../README.md) · [구조체·열거형·상수](Symbols.md)
 
 `Services`는 전역 서비스 객체입니다. 오브젝트 멤버는 객체를 통해 호출합니다. `this`는 현재 스크립트를 붙인 객체입니다. 부모의 멤버는 자식도 사용할 수 있습니다. 이벤트 선언 옆 문자열은 `eventName` 값입니다.
 
-[Services](#services) · [BGM](#bgm) · [Input](#input) · [Leaderboard](#leaderboard) · [Network](#network) · [Noise](#noise) · [Physics](#physics) · [Render](#render) · [Resource](#resource) · [SaveFile](#savefile) · [Scene](#scene) · [Sound](#sound) · [TerrainGen](#terraingen) · [Text](#text) · [UserData](#userdata) · [GameCamera](#gamecamera) · [GameLight](#gamelight) · [GameModel](#gamemodel) · [GameModelInstance](#gamemodelinstance) · [GameObject](#gameobject) · [GameParticle](#gameparticle) · [GamePlanarReflection](#gameplanarreflection) · [GamePortal](#gameportal) · [GameRenderCamera](#gamerendercamera) · [GameSky](#gamesky) · [GameTerrain](#gameterrain) · [UIButton](#uibutton) · [UICanvas](#uicanvas) · [UIElement](#uielement) · [UIImage](#uiimage) · [UIInput](#uiinput) · [UIKeyboard](#uikeyboard) · [UIPanel](#uipanel) · [UIPicture](#uipicture) · [UIProgress](#uiprogress) · [UISlider](#uislider) · [UIText](#uitext) · [UITextWidget](#uitextwidget) · [UIVideo](#uivideo) · [UIWidget](#uiwidget)
+[Services](#services) · [BGM](#bgm) · [Input](#input) · [Leaderboard](#leaderboard) · [Network](#network) · [Noise](#noise) · [Physics](#physics) · [Render](#render) · [Resource](#resource) · [SaveFile](#savefile) · [Scene](#scene) · [Sound](#sound) · [TerrainGen](#terraingen) · [Text](#text) · [UserData](#userdata) · [GameCamera](#gamecamera) · [GameLight](#gamelight) · [GameModel](#gamemodel) · [GameModelInstance](#gamemodelinstance) · [GameObject](#gameobject) · [GameParticle](#gameparticle) · [GamePlanarReflection](#gameplanarreflection) · [GamePortal](#gameportal) · [GameRenderCamera](#gamerendercamera) · [GameSky](#gamesky) · [GameTerrain](#gameterrain) · [UIButton](#uibutton) · [UICanvas](#uicanvas) · [UICheckBox](#uicheckbox) · [UIComboBox](#uicombobox) · [UIElement](#uielement) · [UIImage](#uiimage) · [UIInput](#uiinput) · [UIKeyboard](#uikeyboard) · [UIPanel](#uipanel) · [UIPicture](#uipicture) · [UIProgress](#uiprogress) · [UISlider](#uislider) · [UIText](#uitext) · [UITextWidget](#uitextwidget) · [UIVideo](#uivideo) · [UIWidget](#uiwidget)
 
 ## Services
 
@@ -383,7 +383,7 @@
 | `GameObject GameObject.CreateGameObject(string name)` | Creates and returns an empty child with the supplied name. |
 | `bool GameObject.CreateHingeJoint(GameObject other, Vector3 anchor, Vector3 axis, Vector3 normal, float minAngle, float maxAngle)` | Creates a hinge at a world anchor. The axis defines rotation and the normal defines the reference angle. Limits are in radians. Use limits beyond +/- pi for free rotation. |
 | `GameModel GameObject.CreateModel(string name, string path)` | Creates a child model from a project asset path and returns the new object. |
-| `GameModelInstance GameObject.CreateModelInstance(string name, string path)` | Creates a child that draws multiple instances of one model asset. Returns the batch object. |
+| `GameModelInstance GameObject.CreateModelInstance(string name, string path)` | Creates an initially empty batch for one .mdl asset. Returns null on load failure. |
 | `void GameObject.Destroy()` | Requests removal of this object from the scene. |
 | `bool GameObject.DontDestroy` | 읽기·쓰기 · Keeps a top-level object and its children across scene changes. Runtime only. Setting this on a nested object is ignored. |
 | `bool GameObject.EnsureDynamicQuadBatch()` | Prepares a dynamic quad batch on this object. Returns whether the batch is available. |
@@ -549,6 +549,27 @@
 부모를 따라 보기  [UIElement](#uielement) → [GameObject](#gameobject)
 
 직접 선언한 공개 멤버가 없습니다.
+
+## UICheckBox
+
+부모를 따라 보기  [UITextWidget](#uitextwidget) → [UIWidget](#uiwidget) → [UIElement](#uielement) → [GameObject](#gameobject)
+
+| 선언과 호출 경로 | 동작 및 제약 |
+|---|---|
+| `void UICheckBox.AddEvent(string eventName, fn(float)->void callback) · "OnValueChanged"` | 첫 인자에 `"OnValueChanged"`를 전달합니다. [발생 시점과 콜백](../NeoEngine/Scripting.md#events) |
+| `bool UICheckBox.Checked` | 읽기·쓰기 · Whether the check box is checked. Assigning a value does not emit OnValueChanged. |
+
+## UIComboBox
+
+부모를 따라 보기  [UIWidget](#uiwidget) → [UIElement](#uielement) → [GameObject](#gameobject)
+
+| 선언과 호출 경로 | 동작 및 제약 |
+|---|---|
+| `void UIComboBox.AddEvent(string eventName, fn(float)->void callback) · "OnValueChanged"` | 첫 인자에 `"OnValueChanged"`를 전달합니다. [발생 시점과 콜백](../NeoEngine/Scripting.md#events) |
+| `int UIComboBox.OptionCount` | 읽기 전용 · Number of nonempty combo box labels. |
+| `string UIComboBox.Options` | 읽기·쓰기 · Newline-separated labels. Empty lines are skipped. Replacing the list keeps the index in range or sets -1 for an empty list. |
+| `int UIComboBox.SelectedIndex` | 읽기·쓰기 · Zero-based index or -1 for no selection. Out-of-range writes fail. Assignment does not emit OnValueChanged. |
+| `string UIComboBox.SelectedText` | 읽기 전용 · Selected label, or an empty string for no selection. |
 
 ## UIElement
 

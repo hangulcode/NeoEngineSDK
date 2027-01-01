@@ -24,7 +24,7 @@ Play를 누르면 `FirstUI ready font=system`이 기록됩니다. [시작 스크
 | Ship log를 열어 Cargo와 Routes 탭 전환 후 Next 누르기 | 분류마다 2쪽입니다. 탭을 바꾸면 첫 쪽으로 돌아갑니다. | `list<string>`의 시작 인덱스만 바꾸고 기존 글자 3행을 재사용합니다. |
 | Main menu → Quit game → Cancel | 확인 창 뒤의 메뉴는 클릭되지 않습니다. Quit을 선택하면 플레이를 종료합니다. | 전체 화면 패널, `Active`, `PassClick`, `Services.Exit()` |
 
-탭, 페이지 이동, ON/OFF는 기본 버튼과 글자를 조합한 예입니다. `UI_CheckBox`와 `UI_ComboBox`는 직접 생성할 수 없습니다. 지원 범위는 [종류 이름 표](Scripting.md#오브젝트-종류-이름)에서 확인하세요.
+탭, 페이지 이동, ON/OFF는 기본 버튼과 글자를 조합한 예입니다. 독립 위젯은 [체크박스와 콤보박스](#체크박스와-콤보박스)를 사용하세요. 지원 범위는 [종류 이름 표](Scripting.md#오브젝트-종류-이름)에서 확인하세요.
 
 저장하고 에디터를 닫은 뒤 `.\NeoEditor.exe --project "$game" --build pc | Out-Host`로 빌드합니다. 위 폴더를 그대로 사용했다면 `$game\.build\pc\FirstUI.exe`를 실행합니다. 다른 이름으로 복사했다면 해당 프로젝트 이름의 실행 파일을 사용합니다.
 
@@ -37,7 +37,7 @@ Play를 누르면 `FirstUI ready font=system`이 기록됩니다. [시작 스크
 1. Stop 상태에서 **Tools → UI Design**을 켭니다. `Canvas → MainMenu → Play`를 선택해 Properties에서 문구와 크기를 바꾸고 씬을 저장합니다. UI Design을 끄고 재생하세요. 설정 창과 항해일지는 재생할 때 스크립트가 만듭니다.
 2. [씬 파일](../Examples/FirstUI/assets/main.nscene)의 `MainCamera.Canvas`는 `UI_Canvas.SerializeID`와 같은 10입니다. `Overlay`를 켠 캔버스의 설계 크기는 1600×900입니다. 자식 위젯의 `ScaleType` 2는 가로와 세로 중 작은 배율을 씁니다.
 3. 버튼을 복제하면 새 `RID`를 부여하고 스크립트에 연결합니다. `FindChildByRID`가 찾는 값은 위젯의 리소스 ID입니다. 예제에서 Play, Audio, Exit는 101, 102, 103입니다. `SerializeID`는 오브젝트 연결에 쓰입니다.
-4. 배경과 문양에는 [UI 재질](../Examples/FirstUI/assets/materials/harbor.nmt)과 [이미지 셰이더](../Examples/FirstUI/assets/shaders/ui.shader)를 씁니다. `domain`은 `ui`, 블렌드는 `alpha`, 깊이 검사와 쓰기는 꺼 둡니다. 새 프로젝트에서는 `Unlit_Color_Texture_Gray`가 없을 때만 `StarterShaders/ui.shader`를 `assets/shaders`로 복사하세요. 그림을 바꿀 때는 `textures/sail.png`처럼 `assets` 기준 경로를 씁니다.
+4. 배경과 문양에는 [UI 재질](../Examples/FirstUI/assets/materials/harbor.nmt)과 [이미지 셰이더](../Examples/FirstUI/assets/shaders/ui.shader)를 씁니다. `domain`은 `ui`, 블렌드는 `alpha`, 깊이 검사와 쓰기는 꺼 둡니다. 프로젝트에 `Unlit_Color_Texture_Gray`가 있으면 그 셰이더를 우선하고, 없으면 내장 UI 셰이더를 사용합니다. 셰이더를 수정하려면 `StarterShaders/ui.shader`를 `assets/shaders`로 복사하세요. 그림을 바꿀 때는 `textures/sail.png`처럼 `assets` 기준 경로를 씁니다.
 
 ## 스크립트만으로 버튼 만들기
 
@@ -70,3 +70,40 @@ go.AddEvent("OnClick", fn()->void { Services.Log("Start clicked"); });
 - [입력](../API/NeoEngine.md#input)은 [키 열거형](../API/Symbols.md#keycode)에서 키 이름과 대소문자를 확인하세요. 화면에 표시할 월드 위치는 [카메라 좌표 변환](Usage.md#projection)을 사용합니다.
 
 단순한 화면 안내 글자만 필요하면 [First2D 씬](../Examples/First2D/assets/main.nscene)의 캔버스와 `UI_Text`를 참고하세요.
+
+## 체크박스와 콤보박스
+
+1. 빈 FirstGame 사본에서 [오브젝트 만들기](Properties.md#오브젝트-만들기)의 **+ Create → UI → Check Box**를 선택합니다. 새 Canvas와 주 카메라 연결이 자동으로 생깁니다.
+2. Properties에서 Text에 `Music`을 쓰고 **Checked**로 시작 상태를 설정합니다. 같은 계층에 콤보박스를 두려면 **Canvas**를 다시 선택한 뒤 **+ Create → UI → Combo Box**를 누르세요.
+3. **Options**에 한 줄에 하나씩 Low, Medium, High를 입력합니다. **SelectedIndex**를 1로 설정하면 Medium이 보입니다. UI Design에서 배치를 조정하고 씬을 저장한 뒤 Play에서 직접 눌러 확인합니다. 목록은 화면 여유에 따라 위나 아래에 열립니다. 항목이 많으면 화살표 행으로 페이지를 이동합니다. 바깥을 누르면 선택을 유지하고 닫습니다.
+
+| 스크립트 속성 | 동작 |
+| --- | --- |
+| `UICheckBox.Checked` | bool. 표시 문구는 상속한 `Text`를 사용합니다. |
+| `UIComboBox.Options` | string. 줄바꿈으로 구분하며 빈 줄은 건너뜁니다. 처음 값을 넣으면 첫 항목을 고릅니다. 비우면 선택이 해제됩니다. |
+| `SelectedIndex` | int. 첫 항목은 0, 선택 해제는 -1입니다. Options를 먼저 설정하세요. |
+| `OptionCount`, `SelectedText` | 읽기 전용 항목 수와 선택 문구입니다. 선택하지 않으면 빈 문자열입니다. |
+
+사용자 조작으로 값이 달라졌을 때 `OnValueChanged`가 한 번 호출됩니다. 인자는 float이며 체크박스는 꺼짐 0과 켜짐 1, 콤보박스는 선택한 항목 번호입니다. 스크립트에서 직접 값을 지정할 때는 호출되지 않습니다.
+
+**스크립트로 처음부터 만드는 경우**에는 UI가 없는 별도 FirstGame 사본의 `assets/scripts/start.nc`를 [choices.nc](../Examples/choices.nc)로 교체합니다. Play에서 Music을 켜고 High를 선택하면 로그에 `Check changed`와 `High`가 나옵니다.
+
+```cpp
+UICanvas ui = Services.Scene.Create(null,"Canvas","UI_Canvas") as UICanvas;
+(this as GameCamera).Canvas = ui;
+Vector2 center = Vector2(0.5,0.5);
+UICheckBox check = Services.Scene.Create(ui,"Toggle","UI_CheckBox") as UICheckBox;
+check.SetUILayout(Vector4(0,-140,380,80), center, center, center);
+check.FontSize = 32;
+check.Text = "Music";
+check.FillColor = Vector4(0.08,0.2,0.36,1);
+check.Checked = false;
+check.AddEvent("OnValueChanged", fn(float v)->void { if (check.Checked && v == 1) Services.Log("Check changed"); });
+UIComboBox choice = Services.Scene.Create(ui,"Choice","UI_ComboBox") as UIComboBox;
+choice.SetUILayout(Vector4(0,-20,380,80), center, center, center);
+choice.FillColor = Vector4(0.1,0.3,0.45,1);
+choice.Options = "Low\nMedium\nHigh";
+choice.SelectedIndex = 1;
+choice.AddEvent("OnValueChanged", fn(float v)->void { Services.Log(choice.SelectedText); });
+if (choice.SelectedIndex == 1 && choice.OptionCount == 3) Services.Log("Choice ready");
+```

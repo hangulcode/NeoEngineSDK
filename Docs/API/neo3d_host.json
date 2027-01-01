@@ -334,6 +334,28 @@
         },
         {
             "kind": "Native",
+            "name": "UICheckBox",
+            "element": 28,
+            "key": 0,
+            "value": 0,
+            "returnType": 0,
+            "defined": false,
+            "parameters": [],
+            "fields": []
+        },
+        {
+            "kind": "Native",
+            "name": "UIComboBox",
+            "element": 27,
+            "key": 0,
+            "value": 0,
+            "returnType": 0,
+            "defined": false,
+            "parameters": [],
+            "fields": []
+        },
+        {
+            "kind": "Native",
             "name": "UIText",
             "element": 28,
             "key": 0,
@@ -987,7 +1009,7 @@
                 },
                 {
                     "name": "ObjectType",
-                    "type": 65,
+                    "type": 67,
                     "hasDefault": false
                 },
                 {
@@ -1029,7 +1051,7 @@
                 },
                 {
                     "name": "ObjectType",
-                    "type": 65,
+                    "type": 67,
                     "hasDefault": false
                 },
                 {
@@ -1042,7 +1064,7 @@
         {
             "kind": "List",
             "name": "",
-            "element": 82,
+            "element": 84,
             "key": 0,
             "value": 0,
             "returnType": 0,
@@ -1053,7 +1075,7 @@
         {
             "kind": "List",
             "name": "",
-            "element": 83,
+            "element": 85,
             "key": 0,
             "value": 0,
             "returnType": 0,
@@ -1092,7 +1114,7 @@
             "returnType": 1,
             "defined": false,
             "parameters": [
-                87
+                89
             ],
             "fields": []
         },
@@ -1401,7 +1423,7 @@
             "event": "OnUpdate",
             "parameters": [
                 5,
-                40
+                42
             ],
             "parameterNames": [
                 "eventName",
@@ -1416,7 +1438,7 @@
             "event": "OnSceneExit",
             "parameters": [
                 5,
-                39
+                41
             ],
             "parameterNames": [
                 "eventName",
@@ -1431,7 +1453,7 @@
             "event": "OnSceneLoaded",
             "parameters": [
                 5,
-                39
+                41
             ],
             "parameterNames": [
                 "eventName",
@@ -1446,7 +1468,7 @@
             "event": "OnButtonClickStart",
             "parameters": [
                 5,
-                41
+                43
             ],
             "parameterNames": [
                 "eventName",
@@ -1461,7 +1483,7 @@
             "event": "OnButtonClick",
             "parameters": [
                 5,
-                41
+                43
             ],
             "parameterNames": [
                 "eventName",
@@ -1469,14 +1491,44 @@
             ]
         },
         {
-            "owner": 36,
+            "owner": 38,
             "name": "AddEvent",
             "kind": "event",
             "returnType": 1,
             "event": "OnValueChanged",
             "parameters": [
                 5,
-                40
+                42
+            ],
+            "parameterNames": [
+                "eventName",
+                "callback"
+            ]
+        },
+        {
+            "owner": 30,
+            "name": "AddEvent",
+            "kind": "event",
+            "returnType": 1,
+            "event": "OnValueChanged",
+            "parameters": [
+                5,
+                42
+            ],
+            "parameterNames": [
+                "eventName",
+                "callback"
+            ]
+        },
+        {
+            "owner": 31,
+            "name": "AddEvent",
+            "kind": "event",
+            "returnType": 1,
+            "event": "OnValueChanged",
+            "parameters": [
+                5,
+                42
             ],
             "parameterNames": [
                 "eventName",
@@ -1491,7 +1543,7 @@
             "event": "OnTriggerEnter",
             "parameters": [
                 5,
-                43
+                45
             ],
             "parameterNames": [
                 "eventName",
@@ -1506,7 +1558,7 @@
             "event": "OnTriggerStay",
             "parameters": [
                 5,
-                43
+                45
             ],
             "parameterNames": [
                 "eventName",
@@ -1521,7 +1573,7 @@
             "event": "OnTriggerExit",
             "parameters": [
                 5,
-                43
+                45
             ],
             "parameterNames": [
                 "eventName",
@@ -1536,7 +1588,7 @@
             "event": "OnCollisionEnter",
             "parameters": [
                 5,
-                43
+                45
             ],
             "parameterNames": [
                 "eventName",
@@ -1551,7 +1603,7 @@
             "event": "OnCollisionStay",
             "parameters": [
                 5,
-                43
+                45
             ],
             "parameterNames": [
                 "eventName",
@@ -1566,7 +1618,7 @@
             "event": "OnCollisionExit",
             "parameters": [
                 5,
-                43
+                45
             ],
             "parameterNames": [
                 "eventName",
@@ -1581,7 +1633,7 @@
             "event": "OnCollisionHit",
             "parameters": [
                 5,
-                44
+                46
             ],
             "parameterNames": [
                 "eventName",
@@ -1596,7 +1648,7 @@
             "event": "OnPointerEnter",
             "parameters": [
                 5,
-                39
+                41
             ],
             "parameterNames": [
                 "eventName",
@@ -1611,7 +1663,7 @@
             "event": "OnPointerLeave",
             "parameters": [
                 5,
-                39
+                41
             ],
             "parameterNames": [
                 "eventName",
@@ -1626,7 +1678,7 @@
             "event": "OnClick",
             "parameters": [
                 5,
-                39
+                41
             ],
             "parameterNames": [
                 "eventName",
@@ -1641,7 +1693,7 @@
             "event": "OnEffectFinished",
             "parameters": [
                 5,
-                39
+                41
             ],
             "parameterNames": [
                 "eventName",
@@ -1656,7 +1708,7 @@
             "event": "OnLinkClick",
             "parameters": [
                 5,
-                42
+                44
             ],
             "parameterNames": [
                 "eventName",
@@ -1671,7 +1723,7 @@
             "event": "OnLinkHover",
             "parameters": [
                 5,
-                42
+                44
             ],
             "parameterNames": [
                 "eventName",
@@ -1679,14 +1731,14 @@
             ]
         },
         {
-            "owner": 38,
+            "owner": 40,
             "name": "AddEvent",
             "kind": "event",
             "returnType": 1,
             "event": "OnVideoReady",
             "parameters": [
                 5,
-                39
+                41
             ],
             "parameterNames": [
                 "eventName",
@@ -1694,14 +1746,14 @@
             ]
         },
         {
-            "owner": 38,
+            "owner": 40,
             "name": "AddEvent",
             "kind": "event",
             "returnType": 1,
             "event": "OnVideoEnded",
             "parameters": [
                 5,
-                39
+                41
             ],
             "parameterNames": [
                 "eventName",
@@ -1709,14 +1761,14 @@
             ]
         },
         {
-            "owner": 38,
+            "owner": 40,
             "name": "AddEvent",
             "kind": "event",
             "returnType": 1,
             "event": "OnVideoError",
             "parameters": [
                 5,
-                42
+                44
             ],
             "parameterNames": [
                 "eventName",
@@ -1732,7 +1784,7 @@
             "parameters": [
                 8,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -1752,8 +1804,8 @@
             "parameters": [
                 8,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -1771,7 +1823,7 @@
             "parameters": [
                 8,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -1791,8 +1843,8 @@
             "parameters": [
                 8,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -1810,7 +1862,7 @@
             "parameters": [
                 7,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -1830,8 +1882,8 @@
             "parameters": [
                 7,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -1850,7 +1902,7 @@
                 7,
                 7,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -1872,8 +1924,8 @@
                 7,
                 7,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -1892,7 +1944,7 @@
             "parameters": [
                 3,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -1912,8 +1964,8 @@
             "parameters": [
                 3,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -1931,7 +1983,7 @@
             "parameters": [
                 9,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -1951,7 +2003,7 @@
             "parameters": [
                 9,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -1971,8 +2023,8 @@
             "parameters": [
                 9,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -1990,8 +2042,8 @@
             "parameters": [
                 9,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -2009,7 +2061,7 @@
             "parameters": [
                 8,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -2029,7 +2081,7 @@
             "parameters": [
                 8,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -2049,8 +2101,8 @@
             "parameters": [
                 8,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -2068,8 +2120,8 @@
             "parameters": [
                 8,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -2087,7 +2139,7 @@
             "parameters": [
                 9,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -2107,8 +2159,8 @@
             "parameters": [
                 9,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -2126,7 +2178,7 @@
             "parameters": [
                 8,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -2146,8 +2198,8 @@
             "parameters": [
                 8,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -2165,7 +2217,7 @@
             "parameters": [
                 9,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -2185,8 +2237,8 @@
             "parameters": [
                 9,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -2204,7 +2256,7 @@
             "parameters": [
                 8,
                 3,
-                45
+                47
             ],
             "parameterNames": [
                 "to",
@@ -2224,8 +2276,8 @@
             "parameters": [
                 8,
                 3,
-                45,
-                39
+                47,
+                41
             ],
             "parameterNames": [
                 "to",
@@ -2241,7 +2293,7 @@
             "returnType": 1,
             "event": "",
             "parameters": [
-                46
+                48
             ],
             "parameterNames": [
                 "channel"
@@ -2582,7 +2634,7 @@
                 2,
                 2,
                 2,
-                47,
+                49,
                 2
             ],
             "parameterNames": [
@@ -2823,7 +2875,7 @@
             "returnType": 1,
             "event": "",
             "parameters": [
-                48
+                50
             ],
             "parameterNames": [
                 "mode"
@@ -3136,8 +3188,8 @@
             "returnType": 2,
             "event": "",
             "parameters": [
-                49,
-                50,
+                51,
+                52,
                 2
             ],
             "parameterNames": [
@@ -3203,7 +3255,7 @@
             "returnType": 1,
             "event": "",
             "parameters": [
-                51
+                53
             ],
             "parameterNames": [
                 "mode"
@@ -3216,9 +3268,9 @@
             "returnType": 1,
             "event": "",
             "parameters": [
-                52,
+                54,
                 2,
-                50,
+                52,
                 2,
                 2
             ],
@@ -3252,7 +3304,7 @@
             "returnType": 2,
             "event": "",
             "parameters": [
-                52,
+                54,
                 2,
                 2
             ],
@@ -3269,7 +3321,7 @@
             "returnType": 2,
             "event": "",
             "parameters": [
-                52,
+                54,
                 2,
                 2,
                 5
@@ -3291,7 +3343,7 @@
             "returnType": 2,
             "event": "",
             "parameters": [
-                52,
+                54,
                 2,
                 2,
                 5
@@ -3323,7 +3375,7 @@
             "writable": true
         },
         {
-            "owner": 37,
+            "owner": 39,
             "name": "KeyboardText",
             "kind": "property",
             "type": 5,
@@ -3358,7 +3410,7 @@
             "writable": true
         },
         {
-            "owner": 36,
+            "owner": 38,
             "name": "ThumbColor",
             "kind": "property",
             "type": 9,
@@ -3382,6 +3434,46 @@
             "writable": false
         },
         {
+            "owner": 30,
+            "name": "Checked",
+            "kind": "property",
+            "type": 4,
+            "readable": true,
+            "writable": true
+        },
+        {
+            "owner": 31,
+            "name": "Options",
+            "kind": "property",
+            "type": 5,
+            "readable": true,
+            "writable": true
+        },
+        {
+            "owner": 31,
+            "name": "SelectedIndex",
+            "kind": "property",
+            "type": 2,
+            "readable": true,
+            "writable": true
+        },
+        {
+            "owner": 31,
+            "name": "OptionCount",
+            "kind": "property",
+            "type": 2,
+            "readable": true,
+            "writable": false
+        },
+        {
+            "owner": 31,
+            "name": "SelectedText",
+            "kind": "property",
+            "type": 5,
+            "readable": true,
+            "writable": false
+        },
+        {
             "owner": 29,
             "name": "Selected",
             "kind": "property",
@@ -3393,7 +3485,7 @@
             "owner": 27,
             "name": "FillMode",
             "kind": "property",
-            "type": 53,
+            "type": 55,
             "readable": true,
             "writable": true
         },
@@ -3439,7 +3531,7 @@
             "writable": true
         },
         {
-            "owner": 36,
+            "owner": 38,
             "name": "Value",
             "kind": "property",
             "type": 3,
@@ -3447,7 +3539,7 @@
             "writable": true
         },
         {
-            "owner": 33,
+            "owner": 35,
             "name": "Value",
             "kind": "property",
             "type": 3,
@@ -3477,8 +3569,8 @@
             "returnType": 1,
             "event": "",
             "parameters": [
-                54,
-                54
+                56,
+                56
             ],
             "parameterNames": [
                 "horizontal",
@@ -3614,7 +3706,7 @@
             "writable": false
         },
         {
-            "owner": 35,
+            "owner": 37,
             "name": "Picture",
             "kind": "property",
             "type": 5,
@@ -3622,15 +3714,15 @@
             "writable": true
         },
         {
-            "owner": 35,
+            "owner": 37,
             "name": "PictureFit",
             "kind": "property",
-            "type": 55,
+            "type": 57,
             "readable": true,
             "writable": true
         },
         {
-            "owner": 35,
+            "owner": 37,
             "name": "PictureZoom",
             "kind": "property",
             "type": 3,
@@ -3641,7 +3733,7 @@
             "owner": 28,
             "name": "GetLinkRects",
             "kind": "method",
-            "returnType": 56,
+            "returnType": 58,
             "event": "",
             "parameters": [
                 5
@@ -3654,7 +3746,7 @@
             "owner": 28,
             "name": "GetLinkClickPoint",
             "kind": "method",
-            "returnType": 57,
+            "returnType": 59,
             "event": "",
             "parameters": [
                 5
@@ -3861,7 +3953,7 @@
             "owner": 19,
             "name": "LightType",
             "kind": "property",
-            "type": 58,
+            "type": 60,
             "readable": true,
             "writable": true
         },
@@ -4047,7 +4139,7 @@
             "parameters": [
                 8,
                 3,
-                61
+                63
             ],
             "parameterNames": [
                 "halfExtents",
@@ -4064,7 +4156,7 @@
             "parameters": [
                 3,
                 3,
-                61
+                63
             ],
             "parameterNames": [
                 "radius",
@@ -4082,7 +4174,7 @@
                 3,
                 3,
                 3,
-                61,
+                63,
                 8
             ],
             "parameterNames": [
@@ -4106,7 +4198,7 @@
                 3,
                 3,
                 3,
-                61
+                63
             ],
             "parameterNames": [
                 "radius",
@@ -4130,7 +4222,7 @@
             "returnType": 4,
             "event": "",
             "parameters": [
-                62,
+                64,
                 2,
                 8,
                 8
@@ -4184,7 +4276,7 @@
             "owner": 14,
             "name": "GetPhysicsGroundNormal",
             "kind": "method",
-            "returnType": 59,
+            "returnType": 61,
             "event": "",
             "parameters": []
         },
@@ -4195,7 +4287,7 @@
             "returnType": 1,
             "event": "",
             "parameters": [
-                63
+                65
             ],
             "parameterNames": [
                 "preset"
@@ -4208,7 +4300,7 @@
             "returnType": 1,
             "event": "",
             "parameters": [
-                64
+                66
             ],
             "parameterNames": [
                 "mode"
@@ -4221,7 +4313,7 @@
             "returnType": 1,
             "event": "",
             "parameters": [
-                65
+                67
             ],
             "parameterNames": [
                 "channel"
@@ -4234,8 +4326,8 @@
             "returnType": 1,
             "event": "",
             "parameters": [
-                65,
-                66
+                67,
+                68
             ],
             "parameterNames": [
                 "channel",
@@ -4317,7 +4409,7 @@
             "owner": 21,
             "name": "HeightAt",
             "kind": "method",
-            "returnType": 60,
+            "returnType": 62,
             "event": "",
             "parameters": [
                 7
@@ -4330,7 +4422,7 @@
             "owner": 21,
             "name": "WaterHeightAt",
             "kind": "method",
-            "returnType": 60,
+            "returnType": 62,
             "event": "",
             "parameters": [
                 7
@@ -4684,7 +4776,7 @@
             ]
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Log",
             "kind": "method",
             "returnType": 1,
@@ -4697,7 +4789,7 @@
             ]
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Exit",
             "kind": "method",
             "returnType": 1,
@@ -4705,7 +4797,7 @@
             "parameters": []
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "GetSystemLanguage",
             "kind": "method",
             "returnType": 5,
@@ -4713,15 +4805,15 @@
             "parameters": []
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "BGM",
             "kind": "property",
-            "type": 68,
+            "type": 70,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "ClearList",
             "kind": "method",
             "returnType": 1,
@@ -4729,7 +4821,7 @@
             "parameters": []
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "AddTrack",
             "kind": "method",
             "returnType": 1,
@@ -4742,7 +4834,7 @@
             ]
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "AddLayeredTrack",
             "kind": "method",
             "returnType": 1,
@@ -4757,7 +4849,7 @@
             ]
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "ApplyList",
             "kind": "method",
             "returnType": 1,
@@ -4773,7 +4865,7 @@
             ]
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "Play",
             "kind": "method",
             "returnType": 1,
@@ -4789,7 +4881,7 @@
             ]
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "Stop",
             "kind": "method",
             "returnType": 1,
@@ -4797,7 +4889,7 @@
             "parameters": []
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "Pause",
             "kind": "method",
             "returnType": 1,
@@ -4813,7 +4905,7 @@
             ]
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "Resume",
             "kind": "method",
             "returnType": 1,
@@ -4829,7 +4921,7 @@
             ]
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "Next",
             "kind": "method",
             "returnType": 1,
@@ -4837,7 +4929,7 @@
             "parameters": []
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "Prev",
             "kind": "method",
             "returnType": 1,
@@ -4845,7 +4937,7 @@
             "parameters": []
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "SetVolume",
             "kind": "method",
             "returnType": 1,
@@ -4858,7 +4950,7 @@
             ]
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "GetVolume",
             "kind": "method",
             "returnType": 3,
@@ -4866,7 +4958,7 @@
             "parameters": []
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "SetTone",
             "kind": "method",
             "returnType": 1,
@@ -4879,7 +4971,7 @@
             ]
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "SetLowPassCutoff",
             "kind": "method",
             "returnType": 4,
@@ -4892,7 +4984,7 @@
             ]
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "SetSubVolume",
             "kind": "method",
             "returnType": 1,
@@ -4909,7 +5001,7 @@
             ]
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "SetGapSeconds",
             "kind": "method",
             "returnType": 1,
@@ -4922,7 +5014,7 @@
             ]
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "CurrentIndex",
             "kind": "method",
             "returnType": 2,
@@ -4930,7 +5022,7 @@
             "parameters": []
         },
         {
-            "owner": 68,
+            "owner": 70,
             "name": "CurrentAudioID",
             "kind": "method",
             "returnType": 2,
@@ -4938,15 +5030,15 @@
             "parameters": []
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "UserData",
             "kind": "property",
-            "type": 69,
+            "type": 71,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "Has",
             "kind": "method",
             "returnType": 4,
@@ -4959,7 +5051,7 @@
             ]
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "GetFloat",
             "kind": "method",
             "returnType": 3,
@@ -4974,7 +5066,7 @@
             ]
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "SetFloat",
             "kind": "method",
             "returnType": 1,
@@ -4989,7 +5081,7 @@
             ]
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "GetInt",
             "kind": "method",
             "returnType": 2,
@@ -5004,7 +5096,7 @@
             ]
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "SetInt",
             "kind": "method",
             "returnType": 1,
@@ -5019,7 +5111,7 @@
             ]
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "GetBool",
             "kind": "method",
             "returnType": 4,
@@ -5034,7 +5126,7 @@
             ]
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "SetBool",
             "kind": "method",
             "returnType": 1,
@@ -5049,7 +5141,7 @@
             ]
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "GetString",
             "kind": "method",
             "returnType": 5,
@@ -5064,7 +5156,7 @@
             ]
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "SetString",
             "kind": "method",
             "returnType": 1,
@@ -5079,7 +5171,7 @@
             ]
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "Flush",
             "kind": "method",
             "returnType": 4,
@@ -5087,7 +5179,7 @@
             "parameters": []
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "Load",
             "kind": "method",
             "returnType": 4,
@@ -5095,7 +5187,7 @@
             "parameters": []
         },
         {
-            "owner": 69,
+            "owner": 71,
             "name": "GetLastError",
             "kind": "method",
             "returnType": 5,
@@ -5103,15 +5195,15 @@
             "parameters": []
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "SaveFile",
             "kind": "property",
-            "type": 70,
+            "type": 72,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 70,
+            "owner": 72,
             "name": "Write",
             "kind": "method",
             "returnType": 4,
@@ -5126,7 +5218,7 @@
             ]
         },
         {
-            "owner": 70,
+            "owner": 72,
             "name": "Read",
             "kind": "method",
             "returnType": 5,
@@ -5139,7 +5231,7 @@
             ]
         },
         {
-            "owner": 70,
+            "owner": 72,
             "name": "Exists",
             "kind": "method",
             "returnType": 4,
@@ -5152,7 +5244,7 @@
             ]
         },
         {
-            "owner": 70,
+            "owner": 72,
             "name": "Delete",
             "kind": "method",
             "returnType": 4,
@@ -5165,15 +5257,15 @@
             ]
         },
         {
-            "owner": 70,
+            "owner": 72,
             "name": "List",
             "kind": "method",
-            "returnType": 71,
+            "returnType": 73,
             "event": "",
             "parameters": []
         },
         {
-            "owner": 70,
+            "owner": 72,
             "name": "GetLastError",
             "kind": "method",
             "returnType": 5,
@@ -5181,15 +5273,15 @@
             "parameters": []
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Resource",
             "kind": "property",
-            "type": 72,
+            "type": 74,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 72,
+            "owner": 74,
             "name": "LoadText",
             "kind": "method",
             "returnType": 5,
@@ -5202,14 +5294,14 @@
             ]
         },
         {
-            "owner": 72,
+            "owner": 74,
             "name": "SaveText",
             "kind": "method",
             "returnType": 4,
             "event": "",
             "parameters": [
                 5,
-                71
+                73
             ],
             "parameterNames": [
                 "path",
@@ -5217,15 +5309,15 @@
             ]
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Sound",
             "kind": "property",
-            "type": 73,
+            "type": 75,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "HasSpeech",
             "kind": "method",
             "returnType": 4,
@@ -5238,7 +5330,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "Speak",
             "kind": "method",
             "returnType": 4,
@@ -5266,7 +5358,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "PrepareSpeech",
             "kind": "method",
             "returnType": 4,
@@ -5288,7 +5380,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "GetSpeechProgress",
             "kind": "method",
             "returnType": 3,
@@ -5307,7 +5399,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "StopSpeech",
             "kind": "method",
             "returnType": 1,
@@ -5323,7 +5415,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "Preload",
             "kind": "method",
             "returnType": 4,
@@ -5336,7 +5428,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "Play",
             "kind": "method",
             "returnType": 2,
@@ -5363,7 +5455,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "PlayUI",
             "kind": "method",
             "returnType": 2,
@@ -5390,7 +5482,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "PlayBGM",
             "kind": "method",
             "returnType": 2,
@@ -5407,7 +5499,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetBGMVolume",
             "kind": "method",
             "returnType": 1,
@@ -5420,7 +5512,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetPitch",
             "kind": "method",
             "returnType": 4,
@@ -5435,7 +5527,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetVolume",
             "kind": "method",
             "returnType": 1,
@@ -5455,7 +5547,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "Pause",
             "kind": "method",
             "returnType": 1,
@@ -5468,7 +5560,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "Resume",
             "kind": "method",
             "returnType": 1,
@@ -5481,7 +5573,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "Stop",
             "kind": "method",
             "returnType": 1,
@@ -5499,7 +5591,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetCurrentTime",
             "kind": "method",
             "returnType": 1,
@@ -5514,7 +5606,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetMasterVolume",
             "kind": "method",
             "returnType": 1,
@@ -5527,7 +5619,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "GetMasterVolume",
             "kind": "method",
             "returnType": 3,
@@ -5535,7 +5627,7 @@
             "parameters": []
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetSfxVolume",
             "kind": "method",
             "returnType": 1,
@@ -5548,7 +5640,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "GetSfxVolume",
             "kind": "method",
             "returnType": 3,
@@ -5556,7 +5648,7 @@
             "parameters": []
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetGamePaused",
             "kind": "method",
             "returnType": 1,
@@ -5569,7 +5661,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetPausePolicy",
             "kind": "method",
             "returnType": 1,
@@ -5584,7 +5676,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetPolicy",
             "kind": "method",
             "returnType": 4,
@@ -5603,7 +5695,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "GetLastError",
             "kind": "method",
             "returnType": 5,
@@ -5611,7 +5703,7 @@
             "parameters": []
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "IsAvailable",
             "kind": "method",
             "returnType": 4,
@@ -5624,7 +5716,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "IsActive",
             "kind": "method",
             "returnType": 4,
@@ -5637,7 +5729,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "GetDuration",
             "kind": "method",
             "returnType": 3,
@@ -5650,7 +5742,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "GetCurrentTime",
             "kind": "method",
             "returnType": 3,
@@ -5663,7 +5755,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetLowPass",
             "kind": "method",
             "returnType": 4,
@@ -5678,7 +5770,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetLowPassCutoff",
             "kind": "method",
             "returnType": 4,
@@ -5693,7 +5785,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "Is3DSupported",
             "kind": "method",
             "returnType": 4,
@@ -5701,7 +5793,7 @@
             "parameters": []
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "Play3D",
             "kind": "method",
             "returnType": 2,
@@ -5736,7 +5828,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetPosition",
             "kind": "method",
             "returnType": 4,
@@ -5751,7 +5843,7 @@
             ]
         },
         {
-            "owner": 73,
+            "owner": 75,
             "name": "SetDistance",
             "kind": "method",
             "returnType": 4,
@@ -5768,15 +5860,15 @@
             ]
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Render",
             "kind": "property",
-            "type": 74,
+            "type": 76,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "SetEnableShadow",
             "kind": "method",
             "returnType": 1,
@@ -5789,7 +5881,7 @@
             ]
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "SetPointShadowTarget",
             "kind": "method",
             "returnType": 1,
@@ -5802,7 +5894,7 @@
             ]
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "IsEnableShadow",
             "kind": "method",
             "returnType": 4,
@@ -5810,7 +5902,7 @@
             "parameters": []
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "CreateShadowMap",
             "kind": "method",
             "returnType": 1,
@@ -5818,7 +5910,7 @@
             "parameters": []
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "SetVSync",
             "kind": "method",
             "returnType": 1,
@@ -5831,7 +5923,7 @@
             ]
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "GetVSync",
             "kind": "method",
             "returnType": 4,
@@ -5839,7 +5931,7 @@
             "parameters": []
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "SetFrameLimit",
             "kind": "method",
             "returnType": 1,
@@ -5852,7 +5944,7 @@
             ]
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "GetFrameLimit",
             "kind": "method",
             "returnType": 2,
@@ -5860,7 +5952,7 @@
             "parameters": []
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "SetUnderwater",
             "kind": "method",
             "returnType": 1,
@@ -5875,7 +5967,7 @@
             ]
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "SetWind",
             "kind": "method",
             "returnType": 1,
@@ -5892,7 +5984,7 @@
             ]
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "SetAmbientLight",
             "kind": "method",
             "returnType": 4,
@@ -5905,7 +5997,7 @@
             ]
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "SetPlanarReflectionPreview",
             "kind": "method",
             "returnType": 1,
@@ -5918,20 +6010,20 @@
             ]
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "SetDebugPreview",
             "kind": "method",
             "returnType": 1,
             "event": "",
             "parameters": [
-                75
+                77
             ],
             "parameterNames": [
                 "mode"
             ]
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "CaptureInstanceDrawProfile",
             "kind": "method",
             "returnType": 1,
@@ -5939,7 +6031,7 @@
             "parameters": []
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "CreateTexture",
             "kind": "method",
             "returnType": 4,
@@ -5952,7 +6044,7 @@
             ]
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "SetTexturePixels",
             "kind": "method",
             "returnType": 4,
@@ -5961,7 +6053,7 @@
                 5,
                 2,
                 2,
-                47,
+                49,
                 2
             ],
             "parameterNames": [
@@ -5973,7 +6065,7 @@
             ]
         },
         {
-            "owner": 74,
+            "owner": 76,
             "name": "ReleaseTexture",
             "kind": "method",
             "returnType": 4,
@@ -5986,15 +6078,15 @@
             ]
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Text",
             "kind": "property",
-            "type": 76,
+            "type": 78,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 76,
+            "owner": 78,
             "name": "SetLineBreak",
             "kind": "method",
             "returnType": 4,
@@ -6007,7 +6099,7 @@
             ]
         },
         {
-            "owner": 76,
+            "owner": 78,
             "name": "GetLineBreak",
             "kind": "method",
             "returnType": 5,
@@ -6015,15 +6107,15 @@
             "parameters": []
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Noise",
             "kind": "property",
-            "type": 77,
+            "type": 79,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 77,
+            "owner": 79,
             "name": "Define",
             "kind": "method",
             "returnType": 4,
@@ -6057,7 +6149,7 @@
             ]
         },
         {
-            "owner": 77,
+            "owner": 79,
             "name": "At",
             "kind": "method",
             "returnType": 3,
@@ -6072,14 +6164,14 @@
             ]
         },
         {
-            "owner": 77,
+            "owner": 79,
             "name": "Map2D",
             "kind": "method",
             "returnType": 2,
             "event": "",
             "parameters": [
                 5,
-                52,
+                54,
                 2,
                 2,
                 2,
@@ -6100,19 +6192,19 @@
             ]
         },
         {
-            "owner": 77,
+            "owner": 79,
             "name": "Map2DPersist",
             "kind": "method",
             "returnType": 2,
             "event": "",
             "parameters": [
                 5,
-                52,
+                54,
                 2,
                 2,
                 2,
                 2,
-                52,
+                54,
                 2
             ],
             "parameterNames": [
@@ -6130,7 +6222,7 @@
             ]
         },
         {
-            "owner": 77,
+            "owner": 79,
             "name": "PcgSeed",
             "kind": "method",
             "returnType": 4,
@@ -6145,7 +6237,7 @@
             ]
         },
         {
-            "owner": 77,
+            "owner": 79,
             "name": "PcgRange",
             "kind": "method",
             "returnType": 2,
@@ -6162,15 +6254,15 @@
             ]
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "TerrainGen",
             "kind": "property",
-            "type": 78,
+            "type": 80,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 78,
+            "owner": 80,
             "name": "Generate",
             "kind": "method",
             "returnType": 4,
@@ -6188,7 +6280,7 @@
             ]
         },
         {
-            "owner": 78,
+            "owner": 80,
             "name": "IsBusy",
             "kind": "method",
             "returnType": 4,
@@ -6196,7 +6288,7 @@
             "parameters": []
         },
         {
-            "owner": 78,
+            "owner": 80,
             "name": "Progress",
             "kind": "method",
             "returnType": 3,
@@ -6204,7 +6296,7 @@
             "parameters": []
         },
         {
-            "owner": 78,
+            "owner": 80,
             "name": "Stage",
             "kind": "method",
             "returnType": 5,
@@ -6212,7 +6304,7 @@
             "parameters": []
         },
         {
-            "owner": 78,
+            "owner": 80,
             "name": "LastError",
             "kind": "method",
             "returnType": 5,
@@ -6220,7 +6312,7 @@
             "parameters": []
         },
         {
-            "owner": 78,
+            "owner": 80,
             "name": "Seed",
             "kind": "method",
             "returnType": 2,
@@ -6228,7 +6320,7 @@
             "parameters": []
         },
         {
-            "owner": 78,
+            "owner": 80,
             "name": "Cancel",
             "kind": "method",
             "returnType": 1,
@@ -6236,7 +6328,7 @@
             "parameters": []
         },
         {
-            "owner": 78,
+            "owner": 80,
             "name": "Save",
             "kind": "method",
             "returnType": 4,
@@ -6249,7 +6341,7 @@
             ]
         },
         {
-            "owner": 78,
+            "owner": 80,
             "name": "Apply",
             "kind": "method",
             "returnType": 4,
@@ -6262,15 +6354,15 @@
             ]
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Scene",
             "kind": "property",
-            "type": 79,
+            "type": 81,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 79,
+            "owner": 81,
             "name": "MainCamera",
             "kind": "property",
             "type": 17,
@@ -6278,7 +6370,7 @@
             "writable": false
         },
         {
-            "owner": 79,
+            "owner": 81,
             "name": "Find",
             "kind": "method",
             "returnType": 14,
@@ -6291,20 +6383,20 @@
             ]
         },
         {
-            "owner": 79,
+            "owner": 81,
             "name": "CreateLight",
             "kind": "method",
             "returnType": 19,
             "event": "",
             "parameters": [
-                58
+                60
             ],
             "parameterNames": [
                 "type"
             ]
         },
         {
-            "owner": 79,
+            "owner": 81,
             "name": "Create",
             "kind": "method",
             "returnType": 14,
@@ -6321,7 +6413,7 @@
             ]
         },
         {
-            "owner": 79,
+            "owner": 81,
             "name": "Destroy",
             "kind": "method",
             "returnType": 1,
@@ -6334,7 +6426,7 @@
             ]
         },
         {
-            "owner": 79,
+            "owner": 81,
             "name": "GetRoot",
             "kind": "method",
             "returnType": 14,
@@ -6342,7 +6434,7 @@
             "parameters": []
         },
         {
-            "owner": 79,
+            "owner": 81,
             "name": "Load",
             "kind": "method",
             "returnType": 4,
@@ -6355,7 +6447,7 @@
             ]
         },
         {
-            "owner": 79,
+            "owner": 81,
             "name": "IsLoadPending",
             "kind": "method",
             "returnType": 4,
@@ -6363,7 +6455,7 @@
             "parameters": []
         },
         {
-            "owner": 79,
+            "owner": 81,
             "name": "WorldToScreen",
             "kind": "method",
             "returnType": 8,
@@ -6376,14 +6468,14 @@
             ]
         },
         {
-            "owner": 79,
+            "owner": 81,
             "name": "WorldToScreenBatch",
             "kind": "method",
             "returnType": 2,
             "event": "",
             "parameters": [
-                80,
-                80,
+                82,
+                82,
                 2
             ],
             "parameterNames": [
@@ -6393,7 +6485,7 @@
             ]
         },
         {
-            "owner": 79,
+            "owner": 81,
             "name": "FindNearestDoor",
             "kind": "method",
             "returnType": 24,
@@ -6408,24 +6500,24 @@
             ]
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Physics",
             "kind": "property",
-            "type": 81,
+            "type": 83,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 81,
+            "owner": 83,
             "name": "Raycast",
             "kind": "method",
-            "returnType": 82,
+            "returnType": 84,
             "event": "",
             "parameters": [
                 8,
                 8,
                 3,
-                65,
+                67,
                 14,
                 4
             ],
@@ -6443,16 +6535,16 @@
             ]
         },
         {
-            "owner": 81,
+            "owner": 83,
             "name": "RaycastAll",
             "kind": "method",
-            "returnType": 84,
+            "returnType": 86,
             "event": "",
             "parameters": [
                 8,
                 8,
                 3,
-                65,
+                67,
                 14,
                 4
             ],
@@ -6470,14 +6562,14 @@
             ]
         },
         {
-            "owner": 81,
+            "owner": 83,
             "name": "RaycastScreen",
             "kind": "method",
-            "returnType": 82,
+            "returnType": 84,
             "event": "",
             "parameters": [
                 7,
-                65,
+                67,
                 14,
                 4
             ],
@@ -6493,67 +6585,67 @@
             ]
         },
         {
-            "owner": 81,
+            "owner": 83,
             "name": "RaycastScreenAll",
+            "kind": "method",
+            "returnType": 86,
+            "event": "",
+            "parameters": [
+                7,
+                67,
+                14,
+                4
+            ],
+            "parameterNames": [
+                "position",
+                "queryChannel",
+                "ignore",
+                "includeTriggers"
+            ],
+            "parameterDefaults": [
+                "null",
+                "false"
+            ]
+        },
+        {
+            "owner": 83,
+            "name": "SphereCast",
+            "kind": "method",
+            "returnType": 84,
+            "event": "",
+            "parameters": [
+                8,
+                8,
+                3,
+                3,
+                67,
+                14,
+                4
+            ],
+            "parameterNames": [
+                "start",
+                "direction",
+                "maxDistance",
+                "radius",
+                "queryChannel",
+                "ignore",
+                "includeTriggers"
+            ],
+            "parameterDefaults": [
+                "null",
+                "false"
+            ]
+        },
+        {
+            "owner": 83,
+            "name": "SphereCastScreen",
             "kind": "method",
             "returnType": 84,
             "event": "",
             "parameters": [
                 7,
-                65,
-                14,
-                4
-            ],
-            "parameterNames": [
-                "position",
-                "queryChannel",
-                "ignore",
-                "includeTriggers"
-            ],
-            "parameterDefaults": [
-                "null",
-                "false"
-            ]
-        },
-        {
-            "owner": 81,
-            "name": "SphereCast",
-            "kind": "method",
-            "returnType": 82,
-            "event": "",
-            "parameters": [
-                8,
-                8,
                 3,
-                3,
-                65,
-                14,
-                4
-            ],
-            "parameterNames": [
-                "start",
-                "direction",
-                "maxDistance",
-                "radius",
-                "queryChannel",
-                "ignore",
-                "includeTriggers"
-            ],
-            "parameterDefaults": [
-                "null",
-                "false"
-            ]
-        },
-        {
-            "owner": 81,
-            "name": "SphereCastScreen",
-            "kind": "method",
-            "returnType": 82,
-            "event": "",
-            "parameters": [
-                7,
-                3,
-                65,
+                67,
                 14,
                 4
             ],
@@ -6570,10 +6662,10 @@
             ]
         },
         {
-            "owner": 81,
+            "owner": 83,
             "name": "CapsuleCast",
             "kind": "method",
-            "returnType": 82,
+            "returnType": 84,
             "event": "",
             "parameters": [
                 8,
@@ -6581,7 +6673,7 @@
                 3,
                 3,
                 3,
-                65,
+                67,
                 14,
                 4
             ],
@@ -6601,16 +6693,16 @@
             ]
         },
         {
-            "owner": 81,
+            "owner": 83,
             "name": "CapsuleCastScreen",
             "kind": "method",
-            "returnType": 82,
+            "returnType": 84,
             "event": "",
             "parameters": [
                 7,
                 3,
                 3,
-                65,
+                67,
                 14,
                 4
             ],
@@ -6628,17 +6720,17 @@
             ]
         },
         {
-            "owner": 81,
+            "owner": 83,
             "name": "BoxCast",
             "kind": "method",
-            "returnType": 82,
+            "returnType": 84,
             "event": "",
             "parameters": [
                 8,
                 8,
                 3,
                 8,
-                65,
+                67,
                 8,
                 14,
                 4
@@ -6659,15 +6751,15 @@
             ]
         },
         {
-            "owner": 81,
+            "owner": 83,
             "name": "OverlapSphere",
             "kind": "method",
-            "returnType": 85,
+            "returnType": 87,
             "event": "",
             "parameters": [
                 8,
                 3,
-                65,
+                67,
                 14,
                 4
             ],
@@ -6684,16 +6776,16 @@
             ]
         },
         {
-            "owner": 81,
+            "owner": 83,
             "name": "OverlapCapsule",
             "kind": "method",
-            "returnType": 85,
+            "returnType": 87,
             "event": "",
             "parameters": [
                 8,
                 3,
                 3,
-                65,
+                67,
                 14,
                 4
             ],
@@ -6711,15 +6803,15 @@
             ]
         },
         {
-            "owner": 81,
+            "owner": 83,
             "name": "OverlapBox",
             "kind": "method",
-            "returnType": 85,
+            "returnType": 87,
             "event": "",
             "parameters": [
                 8,
                 8,
-                65,
+                67,
                 8,
                 14,
                 4
@@ -6738,28 +6830,28 @@
             ]
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Input",
             "kind": "property",
-            "type": 86,
+            "type": 88,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetKey",
             "kind": "method",
             "returnType": 4,
             "event": "",
             "parameters": [
-                89
+                91
             ],
             "parameterNames": [
                 "key"
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetMouseX",
             "kind": "method",
             "returnType": 3,
@@ -6767,7 +6859,7 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetMouseY",
             "kind": "method",
             "returnType": 3,
@@ -6775,7 +6867,7 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetPointerUI",
             "kind": "method",
             "returnType": 25,
@@ -6783,15 +6875,15 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "AddGamepadButtonEvent",
             "kind": "method",
             "returnType": 1,
             "event": "",
             "parameters": [
                 5,
-                87,
-                88
+                89,
+                90
             ],
             "parameterNames": [
                 "eventName",
@@ -6800,20 +6892,20 @@
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "AddMouseWheelEvent",
             "kind": "method",
             "returnType": 1,
             "event": "",
             "parameters": [
-                40
+                42
             ],
             "parameterNames": [
                 "callback"
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "UpdateGamepadState",
             "kind": "method",
             "returnType": 4,
@@ -6826,7 +6918,7 @@
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "IsGamepadConnected",
             "kind": "method",
             "returnType": 4,
@@ -6834,20 +6926,20 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetGamepadButton",
             "kind": "method",
             "returnType": 4,
             "event": "",
             "parameters": [
-                87
+                89
             ],
             "parameterNames": [
                 "button"
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetAnyGamepadButton",
             "kind": "method",
             "returnType": 4,
@@ -6860,7 +6952,7 @@
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetGamepadLeftX",
             "kind": "method",
             "returnType": 3,
@@ -6868,7 +6960,7 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetGamepadLeftY",
             "kind": "method",
             "returnType": 3,
@@ -6876,7 +6968,7 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetGamepadRightTrigger",
             "kind": "method",
             "returnType": 3,
@@ -6884,7 +6976,7 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetGamepadButtonA",
             "kind": "method",
             "returnType": 4,
@@ -6892,7 +6984,7 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetGamepadLeftShoulder",
             "kind": "method",
             "returnType": 4,
@@ -6900,7 +6992,7 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetGamepadDPadUp",
             "kind": "method",
             "returnType": 4,
@@ -6908,7 +7000,7 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetGamepadDPadDown",
             "kind": "method",
             "returnType": 4,
@@ -6916,28 +7008,28 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "SetCursorMode",
             "kind": "method",
             "returnType": 4,
             "event": "",
             "parameters": [
-                90
+                92
             ],
             "parameterNames": [
                 "mode"
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetCursorMode",
             "kind": "method",
-            "returnType": 90,
+            "returnType": 92,
             "event": "",
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "SetCursorVisible",
             "kind": "method",
             "returnType": 1,
@@ -6950,7 +7042,7 @@
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "IsCursorVisible",
             "kind": "method",
             "returnType": 4,
@@ -6958,7 +7050,7 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "SetVirtualMouseActive",
             "kind": "method",
             "returnType": 4,
@@ -6971,7 +7063,7 @@
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "SetVirtualMouse",
             "kind": "method",
             "returnType": 4,
@@ -6984,13 +7076,13 @@
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "SetVirtualMouseButton",
             "kind": "method",
             "returnType": 4,
             "event": "",
             "parameters": [
-                91,
+                93,
                 4
             ],
             "parameterNames": [
@@ -6999,7 +7091,7 @@
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "AddVirtualMouseWheel",
             "kind": "method",
             "returnType": 4,
@@ -7012,7 +7104,7 @@
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "IsVirtualMouse",
             "kind": "method",
             "returnType": 4,
@@ -7020,7 +7112,7 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "IsXRActive",
             "kind": "method",
             "returnType": 4,
@@ -7028,59 +7120,59 @@
             "parameters": []
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "IsXRTracked",
             "kind": "method",
             "returnType": 4,
             "event": "",
             "parameters": [
-                92
+                94
             ],
             "parameterNames": [
                 "device"
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetXRPosition",
             "kind": "method",
             "returnType": 8,
             "event": "",
             "parameters": [
-                92
+                94
             ],
             "parameterNames": [
                 "device"
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetXRDirection",
             "kind": "method",
             "returnType": 8,
             "event": "",
             "parameters": [
-                92
+                94
             ],
             "parameterNames": [
                 "device"
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetXRStick",
             "kind": "method",
             "returnType": 7,
             "event": "",
             "parameters": [
-                93
+                95
             ],
             "parameterNames": [
                 "hand"
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetXRButton",
             "kind": "method",
             "returnType": 4,
@@ -7093,7 +7185,7 @@
             ]
         },
         {
-            "owner": 86,
+            "owner": 88,
             "name": "GetXRTurnOffset",
             "kind": "method",
             "returnType": 8,
@@ -7106,69 +7198,69 @@
             ]
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Network",
             "kind": "property",
-            "type": 94,
+            "type": 96,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 67,
+            "owner": 69,
             "name": "Leaderboard",
             "kind": "property",
-            "type": 95,
+            "type": 97,
             "readable": true,
             "writable": false
         },
         {
-            "owner": 95,
+            "owner": 97,
             "name": "Login",
             "kind": "method",
             "returnType": 4,
             "event": "",
             "parameters": [
-                96
+                98
             ],
             "parameterNames": [
                 "callback"
             ]
         },
         {
-            "owner": 95,
+            "owner": 97,
             "name": "RequestTop",
             "kind": "method",
             "returnType": 4,
             "event": "",
             "parameters": [
-                96
+                98
             ],
             "parameterNames": [
                 "callback"
             ]
         },
         {
-            "owner": 95,
+            "owner": 97,
             "name": "RequestMyRank",
             "kind": "method",
             "returnType": 4,
             "event": "",
             "parameters": [
-                97
+                99
             ],
             "parameterNames": [
                 "callback"
             ]
         },
         {
-            "owner": 95,
+            "owner": 97,
             "name": "SubmitScore",
             "kind": "method",
             "returnType": 4,
             "event": "",
             "parameters": [
                 2,
-                98
+                100
             ],
             "parameterNames": [
                 "score",
@@ -7176,14 +7268,14 @@
             ]
         },
         {
-            "owner": 95,
+            "owner": 97,
             "name": "SetPlayerName",
             "kind": "method",
             "returnType": 4,
             "event": "",
             "parameters": [
                 5,
-                98
+                100
             ],
             "parameterNames": [
                 "name",
@@ -7191,7 +7283,7 @@
             ]
         },
         {
-            "owner": 95,
+            "owner": 97,
             "name": "IsAuthenticated",
             "kind": "method",
             "returnType": 4,
@@ -7199,7 +7291,7 @@
             "parameters": []
         },
         {
-            "owner": 95,
+            "owner": 97,
             "name": "IsAdmin",
             "kind": "method",
             "returnType": 4,
@@ -7207,7 +7299,7 @@
             "parameters": []
         },
         {
-            "owner": 95,
+            "owner": 97,
             "name": "DisplayName",
             "kind": "method",
             "returnType": 5,
@@ -7215,7 +7307,7 @@
             "parameters": []
         },
         {
-            "owner": 95,
+            "owner": 97,
             "name": "MyRank",
             "kind": "method",
             "returnType": 2,
@@ -7223,7 +7315,7 @@
             "parameters": []
         },
         {
-            "owner": 95,
+            "owner": 97,
             "name": "MyBest",
             "kind": "method",
             "returnType": 2,
@@ -7231,7 +7323,7 @@
             "parameters": []
         },
         {
-            "owner": 95,
+            "owner": 97,
             "name": "TopRows",
             "kind": "method",
             "returnType": 5,
@@ -7246,7 +7338,7 @@
         },
         {
             "name": "Services",
-            "type": 67
+            "type": 69
         }
     ],
     "defines": [

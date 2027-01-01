@@ -30,10 +30,11 @@ GameLight lamp = Services.Scene.Create(group, "Lamp", "Light") as GameLight;
 | `Room`, `InteriorBox` | 실내 공간용 `GameObject` |
 | `UI_Canvas`, `UI_Panel`, `UI_Image`, `UI_Picture` | `UICanvas`, `UIPanel`, `UIImage`, `UIPicture` |
 | `UI_Button`, `UI_Text`, `UI_Input` | `UIButton`, `UIText`, `UIInput` |
+| `UI_CheckBox`, `UI_ComboBox` | [체크박스와 콤보박스](UI.md#체크박스와-콤보박스)의 `UICheckBox`, `UIComboBox` |
 | `UI_Keyboard`, `UI_ProgressCtrl`, `UI_SliderCtrl`, `UI_Video` | `UIKeyboard`, `UIProgress`, `UISlider`, `UIVideo` |
 | `UI_ListCtrl`, `UI_ScrollView`, `UI_VerticalScroll`, `UI_PopupListCtrl`, `UI_FrameWnd`, `UI_TabCtrl` | 공통 `UIWidget` 인터페이스 |
 
-`UI_CheckBox`와 `UI_ComboBox`는 현재 생성할 수 없습니다. UI는 생성 후 캔버스 연결과 크기 설정이 필요합니다. [FirstUI와 스크립트로 버튼 만들기](UI.md)을 참고하세요.
+스크립트에서 UI를 직접 만들 때는 생성 후 캔버스 연결과 크기 설정이 필요합니다. [FirstUI와 스크립트로 버튼 만들기](UI.md)을 참고하세요.
 
 ## Events
 
@@ -44,7 +45,7 @@ GameLight lamp = Services.Scene.Create(group, "Lamp", "Light") as GameLight;
 | `OnUpdate` | 매 프레임 경과 시간 `float dt`를 초 단위로 전달합니다. |
 | `OnSceneExit` / `OnSceneLoaded` | 씬을 비우기 직전 유지 객체와 자식에 종료를 알립니다. 로드 후에는 첫 업데이트 전에 새 객체와 유지 객체에 알립니다. |
 | `OnButtonClickStart` / `OnButtonClick` | 버튼의 정수 RID를 전달합니다. |
-| `OnValueChanged` | 슬라이더가 바뀐 값을 float로 전달합니다. |
+| `OnValueChanged` | 사용자가 바꾼 값을 float로 전달합니다. 슬라이더는 값, 체크박스는 0 또는 1, 콤보박스는 0부터 시작하는 항목 번호입니다. |
 | `OnPointerEnter` / `OnPointerLeave` / `OnClick` | UI 포인터 진입, 이탈, 클릭입니다. |
 | `OnLinkClick` / `OnLinkHover` | 링크 ID를 문자열로 전달합니다. 위젯이 클릭을 받아야 합니다. |
 | `OnTriggerEnter` / `OnTriggerStay` / `OnTriggerExit` | 겹치는 상대 객체를 전달합니다. [겹침 이벤트](Physics.md)가 필요합니다. |

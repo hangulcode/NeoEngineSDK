@@ -1,0 +1,17 @@
+UICanvas ui = Services.Scene.Create(null,"Canvas","UI_Canvas") as UICanvas;
+(this as GameCamera).Canvas = ui;
+Vector2 center = Vector2(0.5,0.5);
+UICheckBox check = Services.Scene.Create(ui,"Toggle","UI_CheckBox") as UICheckBox;
+check.SetUILayout(Vector4(0,-140,380,80), center, center, center);
+check.FontSize = 32;
+check.Text = "Music";
+check.FillColor = Vector4(0.08,0.2,0.36,1);
+check.Checked = false;
+check.AddEvent("OnValueChanged", fn(float v)->void { if (check.Checked && v == 1) Services.Log("Check changed"); });
+UIComboBox choice = Services.Scene.Create(ui,"Choice","UI_ComboBox") as UIComboBox;
+choice.SetUILayout(Vector4(0,-20,380,80), center, center, center);
+choice.FillColor = Vector4(0.1,0.3,0.45,1);
+choice.Options = "Low\nMedium\nHigh";
+choice.SelectedIndex = 1;
+choice.AddEvent("OnValueChanged", fn(float v)->void { Services.Log(choice.SelectedText); });
+if (choice.SelectedIndex == 1 && choice.OptionCount == 3) Services.Log("Choice ready");
