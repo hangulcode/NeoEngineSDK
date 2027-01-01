@@ -6,7 +6,7 @@
 
 ## 카메라 배경색
 
-[FirstGame](../Examples/FirstGame/assets/main.nscene)을 열고 **MainCamera → Properties → Camera**에서 `BackgroundColor` 옆 색상 칸을 클릭하세요. 색을 바꾸면 `UseBackgroundColor`가 자동으로 켜집니다. Game 뷰에서 확인하고 씬을 저장하세요. 체크를 해제하면 마지막 색을 기억한 채 해당 뷰의 기본 배경으로 돌아갑니다. 기존 씬과 새 카메라는 기본적으로 체크가 꺼져 있습니다.
+[FirstGame](../Examples/FirstGame/assets/main.nscene)을 열고 **MainCamera → Properties → Camera**에서 `UseBackgroundColor`를 켜고 `BackgroundColor` 옆 색상 칸을 클릭하세요. 자세한 표시 조건은 [오브젝트 속성 편집](Properties.md)을 확인하세요. 색을 바꾸면 `UseBackgroundColor`가 자동으로 켜집니다. Game 뷰에서 확인하고 씬을 저장하세요. 체크를 해제하면 마지막 색을 기억한 채 해당 뷰의 기본 배경으로 돌아갑니다. 기존 씬과 새 카메라는 기본적으로 체크가 꺼져 있습니다.
 
 [스크립트 예제](../Examples/camera_background.nc)처럼 카메라에 한 번 지정하면 유지됩니다. 재생 중 스크립트가 지정한 값은 해당 실행에만 적용됩니다.
 

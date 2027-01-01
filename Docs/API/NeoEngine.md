@@ -279,10 +279,10 @@
 | `Vector4 GameCamera.BackgroundColor` | 읽기·쓰기 · Camera clear color in sRGB RGBA (0..1). Setting it clamps channels and enables UseBackgroundColor. Sky and background geometry can cover it. |
 | `UICanvas GameCamera.Canvas` | 읽기·쓰기 · The UI canvas connected to this camera, or null. |
 | `int GameCamera.CullingMask` | 읽기·쓰기 · Bit mask of layers rendered by a camera or planar reflection. Bit n selects layer n. |
-| `float GameCamera.FOV` | 읽기·쓰기 · Camera field of view in degrees for perspective projection. |
-| `float GameCamera.Far` | 읽기·쓰기 · Distance from the camera to the far clipping plane in world units. |
-| `float GameCamera.Near` | 읽기·쓰기 · Distance from the camera to the near clipping plane in world units. |
-| `float GameCamera.OrthoHeight` | 읽기·쓰기 · Vertical span of the orthographic view in world units. |
+| `float GameCamera.FOV` | 읽기·쓰기 · Perspective field of view in degrees. Only values strictly between 0 and 180 are accepted. |
+| `float GameCamera.Far` | 읽기·쓰기 · Distance from the camera to the far clipping plane in world units. Must exceed Near or the write fails. |
+| `float GameCamera.Near` | 읽기·쓰기 · Distance from the camera to the near clipping plane in world units. Must be positive and below Far or the write fails. |
+| `float GameCamera.OrthoHeight` | 읽기·쓰기 · Vertical span in world units. Values &lt;= 0.001 are rejected. |
 | `bool GameCamera.Orthographic` | 읽기·쓰기 · Enables parallel projection on a world camera. Disable it for perspective. |
 | `bool GameCamera.UseBackgroundColor` | 읽기·쓰기 · Use the camera background color instead of the view default. Initially false. Turning it off preserves the stored color. |
 

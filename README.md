@@ -4,7 +4,7 @@
 
 Windows x64에서 **NeoEditor**로 씬과 UI를 편집하고, 게임 오브젝트에 스크립트를 붙여 동작을 확인한 뒤 Windows 게임이나 Android ARM64용 테스트 APK를 만들 수 있습니다. 이 저장소에는 에디터, 플레이어, 번들 제작 도구, NeoCore 콘솔과 해당 버전의 API 문서 및 예제가 들어 있습니다.
 
-[첫 프로젝트 실행](Docs/NeoEngine/GettingStarted.md) · [개발 안내](Docs/README.md) · [엔진 API](Docs/API/NeoEngine.md) · [NeoCore 내장 함수](Docs/API/NeoCore.md) · [AI 작업 안내](AGENTS.md) · [변경 기록](Docs/Changes.md)
+[첫 프로젝트 실행](Docs/NeoEngine/GettingStarted.md) · [개발 안내](Docs/README.md) · [오브젝트 속성](Docs/NeoEngine/Properties.md) · [엔진 API](Docs/API/NeoEngine.md) · [NeoCore 내장 함수](Docs/API/NeoCore.md) · [AI 작업 안내](AGENTS.md) · [변경 기록](Docs/Changes.md)
 
 ## 씬과 스크립트는 어떻게 동작하나요?
 
