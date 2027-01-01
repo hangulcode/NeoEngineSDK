@@ -69,6 +69,13 @@ quit
 
 `import-asset <원본 경로> [배율] [recalc]`는 현재 Content Browser에서 선택한 폴더에 파일을 가져옵니다. [FBX 가져오기](Animation.md#fbx-가져오기)는 부품 합치기와 모델 생성을 켭니다. 배율은 유한한 양수이며 기본값은 `0.01`입니다. 원본 법선을 유지하려면 `recalc`를 생략합니다. 다시 계산하려면 배율 뒤에 `recalc`를 적습니다. `0.01oops`, `0`, `NaN`, 알 수 없는 옵션과 추가 인자는 거부됩니다. 성공하면 `import-asset …: ok`가 기록됩니다.
 
+배율 오류에서 `Invalid scale` 뒤의 값은 에디터가 배율로 읽은 부분입니다. 따옴표를 빠뜨린 것으로 보이면 경로 안내도 표시합니다. 경로를 임의로 합치거나 잘못된 배율에 기본값을 적용하지 않습니다.
+
+| 입력과 오류 메시지 | 고치는 방법 |
+| --- | --- |
+| `import-asset D:/Source Art/box.fbx 0.01` → `Invalid scale 'Art/box.fbx'. Enclose file paths containing spaces in double quotes.` | 경로 전체를 큰따옴표로 감싸고 배율은 밖에 씁니다. `import-asset "D:/Source Art/box.fbx" 0.01` |
+| `import-asset "D:/Source Art/box.fbx" 0.01oops` → `Invalid scale '0.01oops'. Expected a finite positive number.` | 배율을 `0.01`처럼 유한한 양수로 고치거나 기본값을 쓰려면 배율을 생략합니다. |
+
 ### 프로젝트 글꼴 생성
 
 ```text
