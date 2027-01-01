@@ -105,8 +105,7 @@ $key = 'harbor_world'  # 한글 실습만 한다면 harbor_ko
 $id = 1                # 이 사본에서 사용할 ID
 $steps = Join-Path $game 'bake.txt'
 [IO.File]::WriteAllLines($steps, [string[]]@(
-    "font-build sdf $id $key 32 6 set $game\fonts\$key.fontset.json",
-    "wait-real 0.3",
+    "font-build sdf $id $key 32 6 set `"$game\fonts\$key.fontset.json`"",
     "quit"
 ), [Text.UTF8Encoding]::new($false))
 $editor = Start-Process .\NeoEditor.exe -ArgumentList "--project `"$game`" --script `"$steps`"" -PassThru -Wait
@@ -115,7 +114,7 @@ $log | Select-String 'font-build|did not fit|in no font'
 if ($editor.ExitCode -ne 0 -or !($log -match 'font-build ok')) { throw '글꼴 생성 로그를 확인하세요.' }
 ```
 
-`font-build`는 [자동화 시나리오](Automation.md)의 명령입니다. 마지막 인자가 설정 파일 경로입니다. 프로젝트의 `DefaultFont`를 `harbor_world`로 설정하면 Play 때 `등대　灯台　灯塔　燈塔　Beacon`이 보입니다. 예제는 짧은 문구로 혼합 표시를 확인합니다. 본문에 필요한 글자를 늘린 뒤에는 실제 번역과 줄바꿈도 확인하세요. `Services.Text.SetLineBreak("cjk")`로 한중일 줄바꿈을 선택할 수 있으며 기본 정책으로 돌아갈 때는 `"default"`를 사용합니다.
+[`font-build`](Automation.md#프로젝트-글꼴-생성)는 생성이 끝날 때까지 기다립니다. 실패하면 `--script`는 종료 코드 `2`로 끝납니다. 누락된 글자는 생성 결과와 로그에서 별도로 확인하세요. [한글 실습 시나리오](../Examples/build_font.txt)처럼 출력 이름은 ASCII로 지정하고 다국어 문자 목록은 설정 파일에서 참조합니다. 프로젝트의 `DefaultFont`를 `harbor_world`로 설정하면 Play 때 `등대　灯台　灯塔　燈塔　Beacon`이 보입니다. 예제는 짧은 문구로 혼합 표시를 확인합니다. 본문에 필요한 글자를 늘린 뒤에는 실제 번역과 줄바꿈도 확인하세요. `Services.Text.SetLineBreak("cjk")`로 한중일 줄바꿈을 선택할 수 있으며 기본 정책으로 돌아갈 때는 `"default"`를 사용합니다.
 
 ### 4. 누락 검사와 배포
 

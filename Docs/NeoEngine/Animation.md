@@ -17,7 +17,7 @@ Windows 에디터에서 재생을 멈추고 콘텐츠 브라우저에서 대상 
 
 블렌드 셰이프와 PC2·MC 캐시는 가져올 때 0초의 자세에 반영합니다. 별도의 정점 애니메이션 트랙이나 조명 오브젝트는 만들지 않습니다. 캐시는 원본 폴더 안에 상대 경로로 두고 MC는 XML도 함께 둡니다. 에디터는 캐시를 자동 복사하지 않으므로 다시 가져올 때도 원본 FBX를 선택하세요. 파일을 찾지 못하면 캐시 적용 전 메시가 사용됩니다.
 
-자동화 예시로 `import-asset D:/Art/actor.fbx 0.01`은 원본 법선을 유지합니다. `import-asset D:/Art/actor.fbx 0.01 recalc`는 법선을 다시 계산합니다. 두 명령 모두 부품 합치기와 모델 생성을 켭니다.
+자동화 예시로 `import-asset D:/Art/actor.fbx 0.01`은 원본 법선을 유지합니다. `import-asset D:/Art/actor.fbx 0.01 recalc`는 법선을 다시 계산합니다. 두 명령 모두 부품 합치기와 모델 생성을 켭니다. 원본 경로에 공백이 있으면 `import-asset "D:/Source Art/actor.fbx" 0.01`처럼 인용하세요. 프로젝트에 복사되는 [에셋 이름](ProjectSettings.md#경로와-등록부)은 ASCII만 지원합니다. [가져오기 명령](Automation.md#모델과-파일-가져오기)이 실패하면 `--script`는 종료 코드 `2`로 중단됩니다.
 
 ## 캐릭터 본 애니메이션
 

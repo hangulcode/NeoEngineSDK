@@ -54,6 +54,50 @@ quit
 - `neoeditor.cmd`로 실행 중에 보낸 명령은 별도로 처리합니다. 잘못된 명령이나 캡처 실패를 로그에 남기고 다음 명령을 받습니다. 같은 세션에서 실행 중인 `--script`의 종료 코드에는 반영하지 않습니다.
 - 종료 코드 `0`은 실행이 완료됐다는 뜻입니다. 게임의 기대 동작이나 개별 진단 결과는 로그와 캡처로 확인하세요. 빌드 실패는 `4`, JIT 준비 실패는 `5`입니다.
 
+## 에셋 가져오기와 글꼴 생성
+
+Windows NeoEditor에서 Play를 멈추고 실행하세요. `--script`로 실행한 `import-asset` 또는 `font-build`가 실패하면 해당 줄에서 배치를 중단하고 **종료 코드 `2`**를 반환합니다. 파일이나 설정이 없거나, Play 중이거나, 인자가 잘못됐거나, 실제 가져오기·생성이 실패한 경우 모두 적용됩니다. `ERROR` 로그와 표준 오류에 시나리오 파일, 행 번호, 원인, 명령이 남습니다. 이미 성공한 작업은 유지됩니다. 실행 중인 에디터의 `.build/editor/neoeditor.cmd`로 보낸 명령은 같은 오류를 로그에 기록한 뒤 다음 명령을 처리합니다. 실행 중인 배치의 종료 코드는 바뀌지 않습니다.
+
+상대 경로는 실행한 프로세스의 작업 폴더 기준입니다. 공백이 들어간 경로는 큰따옴표로 감싸세요. Windows 경로 구분자는 `\` 또는 `/`를 쓸 수 있습니다. 원본이 있는 상위 폴더에 다국어가 있어도 [프로젝트의 `assets` 아래 이름](ProjectSettings.md#경로와-등록부)은 ASCII만 지원합니다.
+
+### 모델과 파일 가져오기
+
+```text
+import-asset "D:/Source Art/robot@run.fbx" 0.01 recalc
+quit
+```
+
+`import-asset <원본 경로> [배율] [recalc]`는 현재 Content Browser에서 선택한 폴더에 파일을 가져옵니다. [FBX 가져오기](Animation.md#fbx-가져오기)는 부품 합치기와 모델 생성을 켭니다. 배율은 유한한 양수이며 기본값은 `0.01`입니다. 원본 법선을 유지하려면 `recalc`를 생략합니다. 다시 계산하려면 배율 뒤에 `recalc`를 적습니다. `0.01oops`, `0`, `NaN`, 알 수 없는 옵션과 추가 인자는 거부됩니다. 성공하면 `import-asset …: ok`가 기록됩니다.
+
+### 프로젝트 글꼴 생성
+
+```text
+font-build sdf 1 harbor_ko 32 6 set "fonts/harbor_ko.fontset.json"
+font-build mtsdf 2 caption 40 8 32 126 "D:/Font Files/caption.ttf"
+```
+
+- `font-build sdf|mtsdf <ID> <이름> <높이> <거리> set <설정 파일>`은 `.fontset.json`에 적힌 글꼴과 글자 목록을 사용합니다.
+- `font-build sdf|mtsdf <ID> <이름> <높이> <거리> <시작> <끝> <폰트 파일>`은 TTF·OTF·TTC에서 지정한 범위를 굽습니다. 기존 시나리오의 마지막 경로는 따옴표가 없어도 줄 끝까지 읽습니다.
+- ID는 양의 정수이며 `0`은 시스템용입니다. 이름은 영문·숫자·`_`·`-`로 최대 63자입니다. 높이는 8~96px, 거리장은 2~32px, 시작과 끝은 양 끝을 포함하는 유니코드 값입니다. `0 ≤ 시작 ≤ 끝 ≤ 65535`를 지키고 모두 10진 정수로 적으세요. `32oops` 같은 오타는 거부합니다.
+- 성공하면 `font-build ok`가 기록됩니다. 새 글꼴은 `assets/media`에 생성하고 `project.json`에 등록합니다. 같은 이름의 등록된 글꼴을 갱신할 때는 기존 ID를 사용하세요. [글꼴 예제와 누락 검사](Fonts.md)도 확인하세요.
+- 엔진 소스 작업용 `font-build system <높이> <거리> <시작> <끝> <출력.cpp> <폰트 파일>` 또는 `font-build system <높이> <거리> set <출력.cpp> <설정 파일>`은 지정한 C++ 소스 파일을 덮어씁니다. 게임 프로젝트용 예제에서는 사용하지 않습니다.
+
+[실행 예제](../Examples/build_font.txt)는 새 FirstUI 사본에 한글 메뉴용 글꼴을 만듭니다. 에디터를 닫고 SDK 루트에서 실행하세요. 글꼴 데이터는 한글을 포함하지만 출력 이름은 `harbor_ko`입니다.
+
+```powershell
+$sdk = $PWD.Path
+$game = Join-Path $HOME 'FirstUI'
+if (Test-Path -LiteralPath $game) { throw '새 프로젝트 경로를 선택하세요.' }
+Copy-Item -LiteralPath .\Docs\Examples\FirstUI -Destination $game -Recurse
+Copy-Item -LiteralPath .\D2Coding-Ver1.3.2.ttf -Destination "$game\fonts"
+Push-Location -LiteralPath $game
+try {
+    & "$sdk\NeoEditor.exe" --project "$game" --script "$sdk\Docs\Examples\build_font.txt" | Out-Host
+    if ($LASTEXITCODE) { throw "글꼴 생성 실패 ($LASTEXITCODE)" }
+    Get-Content .\.build\editor\neoeditor.log -Encoding UTF8 | Select-String 'font-build ok'
+} finally { Pop-Location }
+```
+
 ## 시나리오 키 이름
 
 Windows 에디터와 PC 플레이어는 같은 `key` 명령을 사용합니다. 예를 들어 시나리오에 `key left down`을 쓰면 게임에서는 `Services.Input.GetKey(KeyCode.Left)`로 읽습니다. [스크립트 열거형](../API/Symbols.md#keycode) 전체를 명령 파일에 쓸 수 있는 것은 아닙니다.
@@ -95,7 +139,7 @@ Windows NeoEditor의 시나리오에서 `history snapshot <경로>`는 명령을
 | [프리팹 편집](Properties.md#프리팹-편집) 중 | `Type`이 `NeoPrefab`인 문서의 `Root` 안에 열린 프리팹만 기록합니다. |
 
 - 비교용 스냅샷에는 실행 취소 목록이나 VM 상태가 들어가지 않습니다. 씬의 주 Canvas 크기는 창 크기에 따라 차이가 생기지 않도록 1600×900으로 기록합니다. 실제 픽셀 크기는 PNG로 확인하세요.
-- 출력 파일 이름과 확장자를 지정하세요. 한글과 공백을 사용할 수 있고 경로 전체를 큰따옴표로 감싸도 됩니다. 상대 경로는 실행 시 작업 폴더 기준입니다. 없는 상위 폴더는 생성하고, 파일 쓰기를 완료하면 같은 경로의 기존 파일을 교체합니다. 결과는 `.build` 같은 출력 폴더에 저장하세요. 현재 프로젝트의 `assets` 아래에 한글 폴더명이나 파일명을 지정하면 [에셋 이름 규칙](ProjectSettings.md#경로와-등록부)에 따라 저장에 실패합니다.
+- 출력 파일 이름과 확장자를 지정하세요. 한글과 공백을 사용할 수 있고 경로 전체를 큰따옴표로 감싸도 됩니다. 상대 경로는 실행 시 작업 폴더 기준입니다. 없는 상위 폴더는 생성하고, 파일 쓰기를 완료하면 같은 경로의 기존 파일을 교체합니다. 결과는 `.build` 같은 출력 폴더에 저장하세요. 현재 프로젝트의 `assets` 아래에 비ASCII 폴더명이나 파일명을 지정하면 [에셋 이름 규칙](ProjectSettings.md#경로와-등록부)에 따라 저장에 실패합니다.
 - JSON은 해당 명령에서 저장을 마칩니다. 경로 누락, 폴더 생성 실패, 쓰기·교체 실패 시 배치가 종료 코드 `2`로 끝납니다. [로그와 오류 처리](#시나리오-오류와-종료-코드)에서 파일명과 행 번호를 확인하세요. 큰 씬은 비교할 틱에만 기록하세요.
 - `screenshot-game`은 표시 중인 게임 커서를 포함합니다. 커서만 켜거나 꺼도 배경과 UI 색은 유지됩니다. `--alpha`를 경로 앞에 넣으면 알파 채널도 저장합니다. `game-size 1280 720`으로 캡처 해상도를 지정하거나 `game-size auto`로 복원합니다. 가로 320~4096, 세로 240~2160 범위이며 UI Design에서는 설계 해상도가 우선입니다.
 
