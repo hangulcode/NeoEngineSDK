@@ -2,6 +2,53 @@
 
 [Sound](../API/NeoEngine.md#sound)에서 효과음 재생과 정지, 볼륨, 거리 감쇠를, [BGM](../API/NeoEngine.md#bgm)에서 음악 목록과 전환을 관리합니다. 경로는 `assets` 기준입니다. 음성 재생 시간은 고정 틱 모드에서도 실제 시간을 따릅니다. 포커스 이탈 및 일시 정지 정책은 별도입니다.
 
+## 효과음 음높이와 페이드
+
+Windows와 Android에서 `Services.Sound`의 기존 인자 뒤에 선택 인자를 붙입니다. 인자를 생략하면 원래 높이로 즉시 재생·조절·정지합니다. 기존 호출의 인자 순서는 그대로입니다.
+
+| 함수 | 동작 |
+|---|---|
+| `int Play(path, volume = 1, loop = false, pitch = 1, fadeIn = 0)` | 게임 효과음을 재생합니다. `fadeIn`(0~5초) 동안 무음에서 `volume`까지 올립니다. |
+| `int PlayUI(path, volume = 1, loop = false, pitch = 1, fadeIn = 0)` | `fadeIn`(0~5초)을 적용해 UI 효과음을 재생합니다. 기본 정책에서는 게임을 일시정지해도 계속 재생합니다. |
+| `int Play3D(path, position, volume = 1, loop = false, minDistance = 1, maxDistance = 50, pitch = 1, fadeIn = 0)` | 모노 음원을 월드 좌표 `position`에 놓습니다. 거리 인자 두 개 뒤에 배율과 `fadeIn`(0~5초)을 지정합니다. |
+| `bool SetPitch(id, pitch)` | 원본 대비 재생 배율을 바꿉니다. 범위를 벗어나거나 유효한 효과음 ID가 아니면 `false`입니다. |
+| `void SetVolume(id, volume, fadeTime = 0)` | 예약된 정지를 취소하고 `fadeTime`(0~5초) 동안 현재 음량에서 목표까지 선형으로 바꿉니다. 음량 0으로 바꿔도 ID는 유지됩니다. |
+| `void Stop(id, fadeOut = 0)` | `fadeOut`(0~5초) 동안 현재 음량에서 무음까지 내린 뒤 재생을 종료합니다. 끝나기 전에는 `IsActive(id)`가 참입니다. |
+
+**`fadeIn`, `fadeTime`, `fadeOut`은 모두 실제 시간 기준 0~5초입니다.** 음수는 0초로 즉시 적용하고 5초를 넘으면 5초로 제한합니다. 고정 시간 모드와 게임 배속은 영향을 주지 않습니다. 음원이 준비되기 전이나 수동 일시정지·게임 일시정지·포커스 정책에 따라 재생이 일시정지된 동안은 시간이 흐르지 않습니다. 포커스를 잃을 때 기존 정책으로 종료되는 단발음은 재개되지 않습니다.
+
+- `volume`은 0~1입니다. 마스터 음량, 효과음 음량과 거리 감쇠는 개별 음량과 별도로 적용합니다.
+- `pitch`는 0.25~4.0입니다. 1은 원본, 2는 한 옥타브 높고 두 배 빠른 재생입니다. `GetCurrentTime`과 `GetDuration`은 원본 초 단위입니다. Android에서 재생 중 바꾼 배율은 이미 준비된 소리 버퍼가 소진된 뒤 들립니다. 짧은 소리는 재생할 때 배율을 지정하세요.
+- 재생 세 함수는 요청을 수락하면 ID, 배율 오류 등으로 거절하면 -1을 반환합니다. `GetLastError()`로 거절 원인을 확인하세요. 디코딩은 비동기입니다. 유효하지 않은 ID로 음량이나 정지를 요청하면 무시합니다.
+- 같은 목표와 시간으로 같은 페이드를 반복 요청해도 처음부터 다시 시작하지 않습니다. `Stop(id)`는 진행 중인 페이드를 즉시 끝내고 정지합니다. 페이드 도중 원본이 먼저 끝나면 일반 재생처럼 종료됩니다.
+- 같은 파일의 배율을 바꿔도 재생 제한은 경로별로 공유합니다. 일반 단발음은 기본 간격 0.2초이므로 연속으로 울릴 때는 `SetPolicy`의 최소 간격과 동시 재생 수를 확인하세요.
+- 배경 음악은 기존 [BGM](../API/NeoEngine.md#bgm) 전환 기능을 사용하세요. `PlayBGM`에는 새 선택 인자가 없고 해당 ID에 대한 음량 변경과 정지는 즉시 적용됩니다. 합성 음성의 속도는 `Speak`의 `speed`를 사용합니다.
+
+[반복음 예제](../Examples/effect_audio.nc)에서는 실내로 들어가면 바람 소리를 줄여 끄고, 종료 전에 다시 나가면 같은 ID로 음량을 복구합니다. 프로젝트에 `assets/media/wind.wav`를 준비하세요.
+
+```cpp
+// 한 번 시작한 반복음을 재사용한다. 매 프레임 같은 파일을 다시 열지 않는다.
+int wind = -1;
+
+void EnterField()
+{
+    if (Services.Sound.IsActive(wind))
+        Services.Sound.SetVolume(wind, 0.8, 0.4);
+    else
+        wind = Services.Sound.Play("media/wind.wav", 0.8, true, 1.0, 0.4);
+}
+
+void EnterHouse()
+{
+    Services.Sound.Stop(wind, 1.5);
+}
+
+bool ChangeWind(float ratio)
+{
+    return Services.Sound.SetPitch(wind, ratio);
+}
+```
+
 ## 선택형 음성 합성
 
 Windows x64에서 프로젝트의 Supertonic 3 모델을 C++ 작업 스레드로 실행합니다. 합성에는 Python, 외부 프로세스, 네트워크가 필요 없습니다. 모델이 없는 게임은 기존처럼 자막으로 진행합니다.

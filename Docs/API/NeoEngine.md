@@ -1,6 +1,6 @@
 # NeoEngine 스크립트 API
 
-메서드 313개 · 프로퍼티 104개 · 이벤트 22개 · [사용 안내](../README.md) · [구조체·열거형·상수](Symbols.md)
+메서드 316개 · 프로퍼티 105개 · 이벤트 22개 · [사용 안내](../README.md) · [구조체·열거형·상수](Symbols.md)
 
 `Services`는 전역 서비스 객체입니다. 오브젝트 멤버는 객체를 통해 호출합니다. `this`는 현재 스크립트를 붙인 객체입니다. 부모의 멤버는 자식도 사용할 수 있습니다. 이벤트 선언 옆 문자열은 `eventName` 값입니다.
 
@@ -153,6 +153,7 @@
 | `void Services.Render.SetEnableShadow(bool enabled)` | Requests runtime shadows. Project settings and graphics support also determine availability. |
 | `void Services.Render.SetFrameLimit(int fps)` | Caps game FPS in the PC player and during editor Play. Zero or a negative value restores the unlimited default. Stop clears the cap. Positive values are clamped to 10 through 1000. [적용 범위](../NeoEngine/Usage.md#fps) |
 | `void Services.Render.SetPlanarReflectionPreview(bool enabled)` | Shows or hides the planar reflection capture on screen. |
+| `void Services.Render.SetPointShadowTarget(GameObject target)` | Ranks visible point shadow lights around the active object's world position. Call once per scene. Null, inactive or destroyed targets use the main camera. |
 | `bool Services.Render.SetTexturePixels(string name, int width, int height, array32<int> pixels, int offset)` | Queues shared RGBA8 pixels. False means the scene does not own this name. Resizing keeps all material bindings. Use the bare name, dimensions 1 to 4096 and an offset in ColorARGB pixels, top row first. |
 | `void Services.Render.SetUnderwater(float amount, float visibility)` | Sets underwater intensity from 0 to 1. A positive visibility updates the viewing distance. |
 | `void Services.Render.SetVSync(bool enabled)` | Requests vertical synchronization in the player. The editor ignores the setting. [요청값과 화면 표시](../NeoEngine/Usage.md#vsync) |
@@ -207,10 +208,10 @@
 | `bool Services.Sound.IsActive(int id)` | Returns whether a playback ID is still active. |
 | `bool Services.Sound.IsAvailable(string path)` | Checks whether an audio asset is available at the given path. |
 | `void Services.Sound.Pause(int id)` | Pauses a sound by playback ID. Use Resume to continue it. |
-| `int Services.Sound.Play(string path, float volume = 1.0, bool loop = false)` | Requests a 2D sound effect with volume from 0 to 1. Returns a playback ID or -1 on rejection. Decoding is asynchronous. Check GetLastError for a rejected request. |
-| `int Services.Sound.Play3D(string path, Vector3 position, float volume = 1.0, bool loop = false, float minDistance = 1.0, float maxDistance = 50.0)` | Requests a sound at a world position. Distances specify the attenuation range in world units. Returns the playback ID or -1 on rejection. |
+| `int Services.Sound.Play(string path, float volume = 1.0, bool loop = false, float pitch = 1.0, float fadeIn = 0.0)` | Plays a 2D effect. Volume 0 to 1, pitch 0.25 to 4 changes speed and pitch, fadeIn clamped to 0 to 5 seconds (0 or less = immediate, over 5 = 5). Returns an ID or -1 on rejection. Decoding is asynchronous. See GetLastError. |
+| `int Services.Sound.Play3D(string path, Vector3 position, float volume = 1.0, bool loop = false, float minDistance = 1.0, float maxDistance = 50.0, float pitch = 1.0, float fadeIn = 0.0)` | Requests a sound at a world position. Volume 0 to 1, pitch 0.25 to 4 changes speed and pitch, fadeIn clamped to 0 to 5 seconds (0 or less = immediate, over 5 = 5). Distances specify the attenuation range in world units. Returns the playback ID or -1 on rejection. |
 | `int Services.Sound.PlayBGM(string path, float volume, bool loop)` | Plays an asset on the music bus with volume from 0 to 1. Returns a playback ID or -1 on rejection. |
-| `int Services.Sound.PlayUI(string path, float volume = 1.0, bool loop = false)` | Requests a UI sound with volume from 0 to 1. Returns a playback ID or -1 on rejection. UI audio normally continues while the game is paused. |
+| `int Services.Sound.PlayUI(string path, float volume = 1.0, bool loop = false, float pitch = 1.0, float fadeIn = 0.0)` | Plays UI audio, normally active during game pause. Volume 0 to 1, pitch 0.25 to 4 changes speed and pitch, fadeIn clamped to 0 to 5 seconds (0 or less = immediate, over 5 = 5). Returns an ID or -1 on rejection. |
 | `bool Services.Sound.Preload(string path)` | Requests that an audio asset be loaded before playback. Returns whether the request was accepted. |
 | `bool Services.Sound.PrepareSpeech(string text, string language, string voicePath, float speed = 1.0)` | Prepares a line silently using a voice JSON path relative to assets (e.g. voices/merchant.json). Returns whether accepted. Use up to 2048 UTF-8 bytes and speed 0.7 to 1.3. |
 | `void Services.Sound.Resume(int id)` | Resumes a manually paused sound by playback ID. |
@@ -222,12 +223,13 @@
 | `bool Services.Sound.SetLowPassCutoff(int id, float hz)` | Sets a sound's cutoff in Hz, up to 24000. Zero disables filtering. Returns whether the setting was accepted. |
 | `void Services.Sound.SetMasterVolume(float volume)` | Sets overall sound and music volume from 0 to 1. |
 | `void Services.Sound.SetPausePolicy(bool focusLoss, bool gamePauseAll)` | Configures audio on focus loss and game pause. Enable gamePauseAll to pause UI, music and video as well as effects. |
+| `bool Services.Sound.SetPitch(int id, float pitch)` | Changes effect pitch and playback speed together (0.25 to 4, original 1). Returns false for invalid IDs, unsupported sounds or invalid ratios. |
 | `bool Services.Sound.SetPolicy(string path, int maxInstances, float minDelay, int priority)` | Sets playback limits for one asset. Zero maxInstances removes its per-asset cap. minDelay is in seconds. Higher priority (0 to 255) wins when all voices are busy. |
 | `bool Services.Sound.SetPosition(int id, Vector3 position)` | Moves a spatial sound to a world position. Returns whether the update succeeded. |
 | `void Services.Sound.SetSfxVolume(float volume)` | Sets the effects volume from 0 to 1. Music bypasses this multiplier. |
-| `void Services.Sound.SetVolume(int id, float volume)` | Sets the volume of one playback ID from 0 to 1. |
+| `void Services.Sound.SetVolume(int id, float volume, float fadeTime = 0.0)` | Sets volume (0 to 1), cancelling a pending stop. Effect fadeTime is clamped to 0 to 5 seconds (0 or less = immediate, over 5 = 5). Invalid IDs are ignored. |
 | `bool Services.Sound.Speak(string text, string language, string voicePath, float speed = 1.0, float volume = 1.0, bool append = false)` | Uses a voice JSON path relative to assets (e.g. voices/merchant.json). Replaces lines unless append is true. Returns acceptance, not playback success. Use up to 2048 UTF-8 bytes, speed 0.7 to 1.3 and volume 0 to 1. |
-| `void Services.Sound.Stop(int id)` | Stops the sound addressed by this playback ID. |
+| `void Services.Sound.Stop(int id, float fadeOut = 0.0)` | Stops an effect after fading to silence. fadeOut clamped to 0 to 5 seconds (0 or less = immediate, over 5 = 5). Repeated identical stops do not restart the fade. Invalid IDs are ignored. |
 | `void Services.Sound.StopSpeech(bool release = false)` | Cancels active and queued speech. Set release to true to unload the local model and clear cached lines. |
 
 ## TerrainGen
@@ -288,7 +290,7 @@
 
 | 선언과 호출 경로 | 동작 및 제약 |
 |---|---|
-| `bool GameLight.CastShadow` | 읽기·쓰기 · Allows a directional light to cast shadows when project and runtime shadows are enabled. |
+| `bool GameLight.CastShadow` | 읽기·쓰기 · Directional shadow caster or point shadow candidate (Rendering.LocalShadow.Enabled, default off). Point lights rank by LightPriority, then by influence at the tracked object or by screen coverage if no target is active. Spots are unsupported. |
 | `Vector3 GameLight.LightColor` | 읽기·쓰기 · Linear RGB light color. Each component ranges from 0 to 1. |
 | `Vector3 GameLight.LightDirection` | 읽기·쓰기 · World direction of light travel along the object's +Z axis. A nonzero input is normalized. |
 | `bool GameLight.LightEnabled` | 읽기·쓰기 · Enables lighting independently of the object's active state. |
@@ -299,6 +301,7 @@
 | `int GameLight.LightPriority` | 읽기·쓰기 · Higher values take precedence when the renderer must choose between lights. |
 | `float GameLight.LightRange` | 읽기·쓰기 · Positive light radius in world units. Intensity falls to zero at this distance. |
 | `LightType GameLight.LightType` | 읽기·쓰기 · Selects a directional, point or spot light. |
+| `float GameLight.PointShadowNear` | 읽기·쓰기 · Point shadow near plane in world units. Use 0 for automatic. Raise it just beyond a lamp housing. Rendering clamps it between the automatic distance and half LightRange. Negative values are invalid. |
 
 ## GameModel
 
@@ -338,6 +341,7 @@
 | 선언과 호출 경로 | 동작 및 제약 |
 |---|---|
 | `bool GameObject.Active` | 읽기·쓰기 · Enables or disables this object and its hierarchy. |
+| `int GameObject.AddBillboards(array<Vector4> positions, array<int> colors, int count)` | Appends main-camera-facing quads in local units. Returns total quads, including previous calls. Each xyzw is center.xyz and non-negative half-size. Use one ColorARGB per quad. Clear and resubmit when the camera turns. Invalid inputs, missing camera, singular transforms or totals above 16384 raise a script error without appending. |
 | `void GameObject.AddEvent(string eventName, fn(int)->void callback) · "OnButtonClick"` | 첫 인자에 `"OnButtonClick"`를 전달합니다. [발생 시점과 콜백](../NeoEngine/Scripting.md#events) |
 | `void GameObject.AddEvent(string eventName, fn(int)->void callback) · "OnButtonClickStart"` | 첫 인자에 `"OnButtonClickStart"`를 전달합니다. [발생 시점과 콜백](../NeoEngine/Scripting.md#events) |
 | `void GameObject.AddEvent(string eventName, fn(GameObject)->void callback) · "OnCollisionEnter"` | 첫 인자에 `"OnCollisionEnter"`를 전달합니다. [발생 시점과 콜백](../NeoEngine/Scripting.md#events) |

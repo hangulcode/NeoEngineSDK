@@ -2,6 +2,12 @@
 
 ## 다음 배포
 
+- [점광원 그림자](NeoEngine/Rendering.md#점광원-그림자)를 추가했습니다. `Rendering.LocalShadow.Enabled`와 개별 광원의 `CastShadow`를 켜면 가까운 등불에 그림자가 생깁니다. `Services.Render.SetPointShadowTarget(hero)`로 선택 기준을 주인공으로 지정할 수 있습니다. `GameLight.PointShadowNear`로 등기구가 광원 자체를 가리는 현상을 줄입니다. 기본은 OFF입니다. [설정 예제](Examples/point_shadow.nc)
+
+- [효과음 음높이와 페이드](NeoEngine/Audio.md#효과음-음높이와-페이드)를 추가했습니다. `Play`, `PlayUI`, `Play3D`에 `pitch`와 `fadeIn`을 지정하거나 재생 중 `SetPitch`를 호출할 수 있습니다. `SetVolume`의 `fadeTime`과 `Stop`의 `fadeOut`을 포함한 모든 페이드 시간은 0~5초로 제한됩니다. [반복음 예제](Examples/effect_audio.nc)
+
+- [GameObject.AddBillboards](NeoEngine/Rendering.md#빌보드-일괄-등록)로 주 카메라를 향하는 여러 쿼드를 한 번에 추가할 수 있습니다. [예제](Examples/billboards.nc)는 위치·반경과 색 배열을 재사용합니다.
+
 - Windows 에디터에 ufbx 기반 [FBX 가져오기](NeoEngine/Animation.md)를 기본 포함합니다. `NeoFBXImporter.dll`은 에디터와 함께 갱신하세요. 기존 변환 에셋은 그대로 사용할 수 있습니다. 다각형을 다시 가져오면 분할선이나 재계산한 법선이 달라질 수 있습니다.
 
 - [상세 통계](NeoEngine/Usage.md#hud)는 14줄입니다. 작업·대기 시간의 평균과 최대, 렌더 전송량, 파일 입출력률, 에셋 누적 통계, VM 버퍼와 컨테이너 수, 소리 호출 횟수를 표시합니다. 간단히 보기는 기존 3줄입니다. 화면이 켜진 동안 세부 통계를 `Ctrl+Shift+F1` 또는 [에디터 명령](NeoEngine/Automation.md) `ui stats log`로 기록합니다.
