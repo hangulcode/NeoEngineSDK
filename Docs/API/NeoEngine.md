@@ -311,7 +311,7 @@
 |---|---|
 | `bool GameModel.AttachToBone(GameModel parent, string boneName)` | Attaches this object to a named bone on the parent model. Returns whether attachment succeeded. |
 | `void GameModel.ClearBoneOffset()` | Removes the current bone position override. |
-| `Vector4 GameModel.Color` | 읽기·쓰기 · Material tint for 3D objects or background tint for UI, as normalized RGBA. |
+| `Vector4 GameModel.Color` | 읽기·쓰기 · RGBA multiplier (0..1) for texture or submesh color, including all instances. White preserves the base. Shaders must use u_meshColor. Alpha needs blending or alpha cutoff. |
 | `void GameModel.DetachFromBone()` | Removes this object's bone attachment. |
 | `bool GameModel.SetAnimation(string name, bool loop = true)` | Plays a named model clip, looping by default. Returns false if playback cannot start. |
 | `bool GameModel.SetAttachOffset(Vector3 translate)` | Moves the attachment in bone space, including parent scale. Returns false when unattached. |
@@ -679,7 +679,7 @@
 | `float UIWidget.Alpha` | 읽기·쓰기 · UI opacity from 0 (transparent) to 1 (opaque). |
 | `Vector4 UIWidget.BoardColor` | 읽기·쓰기 · RGBA tint of the widget's board sprite. Components range from 0 to 1. |
 | `void UIWidget.ClearFillGradient()` | Removes the widget's linear background gradient. |
-| `Vector4 UIWidget.Color` | 읽기·쓰기 · Material tint for 3D objects or background tint for UI, as normalized RGBA. |
+| `Vector4 UIWidget.Color` | 읽기·쓰기 · Normalized RGBA for UIText glyphs or the background and opacity of other UI widgets. |
 | `Vector4 UIWidget.FillColor` | 읽기·쓰기 · Solid widget background color in RGBA from 0 to 1. Opacity also depends on widget alpha. |
 | `UIFillMode UIWidget.FillMode` | 읽기·쓰기 · Selects no fill, solid color or linear gradient for the widget background only. |
 | `bool UIWidget.PassClick` | 읽기·쓰기 · If true, pointer hit testing skips this widget and its children. Use for non-interactive decorations. |

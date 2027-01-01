@@ -2,6 +2,9 @@
 
 ## 다음 배포
 
+- [모델 색상](NeoEngine/Shaders.md#모델-색상)을 텍스처가 없는 부품에도 적용합니다. 기존에 색을 지정했지만 보이지 않던 모델은 외관이 바뀔 수 있습니다. 원색을 유지하려면 `Color`에 흰색을 지정하세요. 같은 값을 다시 쓰면 전송을 생략하고, 색만 바뀌면 부품과 본, 사본 목록을 다시 만들지 않습니다.
+- [FirstModels](Examples/FirstModels/assets/scripts/start.nc)에서 스페이스바를 눌러 직접 지정한 색과 트윈을 비교할 수 있습니다. [예제 이용 조건](../README.md#예제로-게임을-만들-때)을 명시하고 PC·Android 빌드에 예제 허가문을 추가했습니다.
+
 - [FirstUI](NeoEngine/UI.md)에 항구 메뉴, 이름 입력, 문양 선택, 설정과 확인 창, 내구도, 탭·페이지 예제를 넣었습니다. [프로젝트 폰트와 다국어 아틀라스](NeoEngine/Fonts.md)는 한글·다국어 설정 예제, 번역 수집, 생성과 누락 검사를 포함합니다.
 - `UIWidget.SetUILayout`과 `PassClick`, `UITextWidget.Font`·`FontSize`·`SetTextAlignment`, `UIAlignment`, `UISlider.ThumbColor`를 추가했습니다. 스크립트로 만든 위젯도 초기화합니다. Windows에서 업데이트 스레드가 만든 입력창의 문자를 처리하고, 슬라이더의 손잡이와 트랙을 배치와 드래그에 맞춰 갱신합니다. 지원하지 않는 오브젝트 종류를 생성하면 스크립트 오류를 냅니다.
 - NeoEditor의 GameObjects 우클릭 메뉴에서 `Create - Cube`와 `Create - Sphere`를 제거했습니다. 상자와 구 충돌체를 만드는 [물리 API](NeoEngine/Physics.md)인 `SetPhysicsBox`와 `SetPhysicsSphere`는 그대로 사용할 수 있습니다.

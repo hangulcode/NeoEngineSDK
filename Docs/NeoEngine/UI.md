@@ -30,6 +30,10 @@ Play를 누르면 `FirstUI ready font=system`이 기록됩니다. [시작 스크
 
 ## 에디터로 화면 구성하기
 
+[예제 자산 이용 조건](../../README.md#예제로-게임을-만들-때)을 확인하고 복사한 FirstUI 프로젝트에서 연습하세요. 재생을 멈추고 툴바의 **UI Design**을 켜면 화면에서 **New voyage** 버튼을 직접 움직일 수 있습니다. 가운데를 드래그해 이동하고 오른쪽 가운데 손잡이를 당겨 폭을 바꿉니다. **Snap**이 켜져 있으면 설정한 간격에 맞춰 움직입니다. 가운데 피벗에서는 한쪽 끝만 당기면 중심 좌표도 움직입니다.
+
+실행 취소와 다시 실행으로 폭이 돌아오는지 확인한 다음 씬을 저장하세요. 다시 열어 **Rect Transform**의 위치와 크기를 확인합니다. UI Design을 끄고 재생한 뒤 옮긴 버튼을 눌러 프로필 화면이 열리면 입력도 정상입니다. [시나리오로 저장값을 확인하는 방법](Automation.md#ui-design-편집-확인)도 있습니다.
+
 1. Stop 상태에서 **Tools → UI Design**을 켭니다. `Canvas → MainMenu → Play`를 선택해 Properties에서 문구와 크기를 바꾸고 씬을 저장합니다. UI Design을 끄고 재생하세요. 설정 창과 항해일지는 재생할 때 스크립트가 만듭니다.
 2. [씬 파일](../Examples/FirstUI/assets/main.nscene)의 `MainCamera.Canvas`는 `UI_Canvas.SerializeID`와 같은 10입니다. `Overlay`를 켠 캔버스의 설계 크기는 1600×900입니다. 자식 위젯의 `ScaleType` 2는 가로와 세로 중 작은 배율을 씁니다.
 3. 버튼을 복제하면 새 `RID`를 부여하고 스크립트에 연결합니다. `FindChildByRID`가 찾는 값은 위젯의 리소스 ID입니다. 예제에서 Play, Audio, Exit는 101, 102, 103입니다. `SerializeID`는 오브젝트 연결에 쓰입니다.

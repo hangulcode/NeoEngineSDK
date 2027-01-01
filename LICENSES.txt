@@ -6,6 +6,7 @@ licenses/NeoEngine.txt   NeoEngine code
 licenses/NeoCore.txt     NeoCore and its dependencies
 licenses/ThirdParty.txt  Third-party components and license texts
 licenses/Assets.txt      NeoEngine icons and splash image
+licenses/Examples.txt    NeoEngine example assets (when included)
 
 This software uses OpenAL Soft (OpenAL32.dll) under GNU LGPL 2.1.
 See section 1 of licenses/ThirdParty.txt for copyright and full terms.

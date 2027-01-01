@@ -33,6 +33,31 @@ quit
 
 일반 실행에서 `Services.Render.SetFrameLimit(fps)`는 최대 프레임을 제한합니다. 0은 기본 동작을 복원합니다. 에디터에서는 재생 중에만 적용되고 정지하면 해제됩니다. 고정 시간 시나리오에서는 이 상한에 맞춰 대기하지 않습니다. 오디오 재생과 배경음의 페이드·곡 간 대기는 실제 시간을 사용합니다. `wait-real`로 게임 틱을 멈춘 동안에도 재생 중인 소리와 대기 중인 음성 출력을 처리합니다. 명시적 일시정지와 포커스 정책은 유지됩니다. NeoCore의 `sleep`은 실제 시간을 사용합니다. 외부 통신, 실시간 오디오, 비동기 로드와 난수 결과도 별도로 달라질 수 있습니다. 같은 저장 상태와 난수 시드를 준비하고 로딩 완료를 확인한 뒤 비교하세요.
 
+## UI Design 편집 확인
+
+복사한 [FirstUI](UI.md#에디터로-화면-구성하기)를 열 때 아래 내용을 `--script`로 실행하세요. 이 예제는 **씬 파일을 변경하고 저장**합니다. `ui move`는 설계 좌표의 이동량, `ui resize`는 새 너비와 높이입니다. `ui inspect`는 설계값 `design`과 해상도에 맞게 배치한 값 `layout`을 출력합니다.
+
+```text
+wait-real 0.35
+ui on
+wait-real 0.3
+ui select Play
+ui inspect
+ui move 16 0
+ui resize 392 78
+ui undo
+ui inspect
+ui redo
+wait-real 0.18
+ui inspect
+ui save
+ui off
+wait-real 0.4
+quit
+```
+
+첫 실행의 `design`은 `0 292 440 78`에서 폭 변경을 취소하면 `16 292 440 78`, 다시 실행하면 `16 292 392 78`입니다. 다음에 열 때는 `ui move`부터 `ui save`까지 생략하고 첫 `ui inspect` 결과가 저장한 값과 같은지 확인하세요.
+
 ## 로그와 출력
 
 - [프레임 통계](Usage.md#hud)는 에디터에서 재생 전에 `ui stats on`(자세히), `ui stats simple`(간단히), `ui stats off`(숨김)로 설정합니다. `ui stats log`는 통계가 보일 때 재생 중에도 사용할 수 있습니다. 실제 시간으로 약 1초간 렌더링해야 `[HudStats]`가 기록됩니다. 고정 시간 모드에서는 `ui stats log` 다음에 `step 1`, `wait-real 1.2`, `step 1`을 각 줄에 넣어 측정 시작과 종료 프레임을 확보하세요.

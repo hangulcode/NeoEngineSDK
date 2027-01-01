@@ -55,3 +55,17 @@ for (int i in 0,2) {
 int fixedCount = stands.UpdateModelInstances(bases, 2, 6);
 int wingCount = wings.UpdateModelInstancesQuat(poses, 2, 11, "Flutter");
 Services.Log("FirstModels animation=" .. playing .. " static=" .. fixedCount .. " skin=" .. wingCount);
+
+// 키 상태가 바뀔 때만 색을 갱신한다. 나비는 서서히 바꾸고 받침대는 즉시 바꾼다.
+bool tinted = false;
+this.AddEvent("OnUpdate", fn(float dt)->void {
+    bool held = Services.Input.GetKey(KeyCode.Space);
+    if (held == tinted) return;
+    tinted = held;
+    Vector3 tint = Vector3(1,1,1);
+    if (held) tint = Vector3(0.12,1,0.7);
+    stand.Color = Vector4(tint.x,tint.y,tint.z,1);
+    stands.Color = stand.Color;
+    moth.TweenColorRGB(tint,0.3);
+    wings.TweenColorRGB(tint,0.3);
+});

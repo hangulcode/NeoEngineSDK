@@ -1,0 +1,28 @@
+NeoEngine Example Assets License
+
+Copyright (c) 2026 JRoot
+
+Scope
+This grant covers the original non-code assets supplied by JRoot under
+Docs/Examples in the NeoEngine SDK, including the harbor and compass art,
+textures, models, skeletons, animations, particle effects, materials, scenes,
+and example project data. The corresponding source directory is
+Docs/Distribution/Docs/Examples in the NeoEngine repository.
+
+Permission
+You may use, copy and modify these assets worldwide, without charge, in
+commercial and non-commercial games and applications. You may distribute
+the original or modified assets as part of those projects, including their
+source distributions, or as part of the SDK and its examples. Include this
+copyright notice and permission with such distributions. No on-screen
+credit is required. This permission does not cover selling or distributing
+the assets as a standalone asset pack.
+
+Separate terms
+The original example scripts (.nc) and shaders (.shader), including the
+StarterShaders set, are provided under the MIT License in LICENSE
+(licenses/NeoEngine.txt in Windows builds). The engine icons and splash
+image have their own license. Third-party items, including fonts, retain
+their respective terms. This grant does not claim rights in your own work.
+
+The assets are provided "as is", without warranty of any kind.

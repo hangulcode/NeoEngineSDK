@@ -1,6 +1,6 @@
 # 개발 문서
 
-[설치 버전](../VERSION.json) · [SDK 변경 기록](Changes.md) · [컴파일러 변경 기록](NeoCore/Changes.md)
+[예제·셰이더 이용 조건](../README.md#예제로-게임을-만들-때) · [모델 색상](NeoEngine/Shaders.md#모델-색상) · [설치 버전](../VERSION.json) · [SDK 변경 기록](Changes.md) · [컴파일러 변경 기록](NeoCore/Changes.md)
 
 | 작업 | 찾아볼 문서 |
 |---|---|

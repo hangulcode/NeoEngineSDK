@@ -60,6 +60,12 @@ SDK 루트에서 PowerShell로 실행하세요. 첫 명령은 NeoCore 예제를 
 
 개발자와 AI 도구가 같은 버전을 참조할 수 있도록 SDK 배포 시 에디터의 등록 정보에서 [엔진 API](Docs/API/NeoEngine.md), [내장 함수](Docs/API/NeoCore.md), [구조체·열거형·상수](Docs/API/Symbols.md)와 [검사용 스키마](Docs/API/neo3d_host.json)를 생성합니다. 함수의 소속 타입, 인자, 기본값과 반환값을 확인한 뒤 [실행 예제](Docs/NeoEngine/Usage.md)로 동작을 확인하세요.
 
+## 예제로 게임을 만들 때
+
+- JRoot가 작성한 엔진 코드, 예제 스크립트와 `StarterShaders`를 포함한 예제 셰이더에는 [MIT 라이선스](LICENSE)가 적용됩니다. 재배포할 때 저작권 표시와 허가문을 유지하세요.
+- 항구·나침반 그림, 보석·나비 모델, 애니메이션, 입자 효과와 예제 프로젝트 데이터는 [예제 자산 이용 허가문](licenses/Examples.txt)을 함께 제공하면 상업용·비상업용 게임에 복사하고 수정해 배포할 수 있습니다. 별도 화면 크레딧은 필요 없습니다. 자산 팩으로 따로 배포하는 권한은 포함되지 않습니다.
+- PC와 Android 빌드에 고지가 포함됩니다. 직접 패키징할 때도 코드와 예제 자산의 허가문을 함께 넣으세요. [아이콘·스플래시](licenses/Assets.txt)와 [외부 라이브러리·글꼴](licenses/ThirdParty.txt)에는 각각의 이용 조건이 적용됩니다. 직접 추가한 글꼴의 허가문은 프로젝트에서 관리하세요.
+
 ## 버전과 배포 파일
 
 [VERSION.json](VERSION.json)에 빌드에 사용한 NeoEngine·NeoCore 리비전, 선택 구성 요소와 파일별 해시가 기록됩니다. 실행 파일과 [라이선스 안내](LICENSES.txt), `licenses` 및 각 구성 요소의 고지와 대응 소스를 함께 유지하세요. 게임 데이터, 음성 모델과 외부 Android 개발 도구는 별도로 준비합니다.

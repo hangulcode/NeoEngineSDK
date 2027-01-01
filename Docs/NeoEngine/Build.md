@@ -6,6 +6,8 @@ NeoEditor의 PC, 모바일 번들, Android APK 빌드와 빌드 후 실행은 �
 
 컴파일에 실패하면 `Compile scripts` 단계에 표시된 파일과 행을 확인하고 수정한 뒤 다시 빌드하세요. 기존 번들과 실행 파일은 유지되고 패키징, 설치, 실행은 시작되지 않습니다. 명령줄에서는 빌드 실패 코드 `4`를 반환합니다. 자산만 가져오는 `--import-only`는 이 검사를 실행하지 않습니다.
 
+[예제 이용 조건](../../README.md#예제로-게임을-만들-때)은 PC의 `licenses/Examples.txt`와 Android APK의 `assets/licenses/neoengine-examples.txt`에 포함됩니다. 모바일 번들만 생성해 직접 패키징할 때는 SDK의 `Android/Release/packaging/licenses`도 앱에 포함하세요.
+
 ## Windows
 
 SDK 루트에서 `.\NeoEditor.exe --project "<게임 폴더>" --build pc`를 실행합니다. 자산을 임포트하고 PC 번들을 만든 다음 플레이어와 필요한 파일을 복사합니다. `--run`을 추가하면 빌드 후 실행합니다. 실패할 때는 종료 코드와 `.build`의 임포트·빌드 로그를 확인합니다.

@@ -20,7 +20,7 @@ Copy-Item -LiteralPath ".\Docs\Examples\$name" -Destination $game -Recurse
 | --- | --- | --- |
 | First2D | 나침반이 위아래로 움직입니다. ←, →로 돌려 보세요. 투명한 모서리에는 배경이 보입니다. | [사각형 그리기](../Examples/First2D/assets/scripts/start.nc) · [나침반 재질](../Examples/First2D/assets/materials/compass.nmt) · [PNG](../Examples/First2D/assets/textures/compass.png) |
 | First3D | 방향광을 받는 보석이 회전합니다. 스페이스 또는 보석 위에서 마우스 왼쪽 버튼을 누르면 주황색, 놓으면 파란색으로 돌아옵니다. | [빛과 모델 만들기](../Examples/First3D/assets/scripts/start.nc) · [모델](../Examples/First3D/assets/models/crystal.mdl) · [재질](../Examples/First3D/assets/materials/crystal.nmt) |
-| FirstModels | 중앙의 황금 나비와 양쪽 사본이 서로 다른 속도로 날갯짓합니다. | [스크립트](../Examples/FirstModels/assets/scripts/start.nc) · [스킨 모델과 인스턴스](#스킨-모델과-인스턴스) |
+| FirstModels | 중앙의 황금 나비와 양쪽 사본이 서로 다른 속도로 날갯짓합니다. 스페이스바를 누르면 [색이 바뀝니다](#모델-색상). | [스크립트](../Examples/FirstModels/assets/scripts/start.nc) · [스킨 모델과 인스턴스](#스킨-모델과-인스턴스) |
 
 게임으로 발전시킬 때는 [프로젝트 설정](ProjectSettings.md)에서 `ProjectId`를 바꾸세요. First2D와 First3D의 `backdrop.shader`와 `backdrop.nmt`는 동일한 배경입니다. 한 프로젝트에 합칠 때는 한 벌만 사용하세요.
 
@@ -226,9 +226,24 @@ int updated = batch.UpdateModelInstances(poses, 2, 8, "Flutter");
 
 클립을 시작하거나 교체할 때 시작 시각을 적용합니다. 엔진이 본을 갱신하므로 사본의 배치나 재생 설정이 그대로라면 매 프레임 배열을 다시 보낼 필요가 없습니다. 바뀔 때도 기존 배열을 재사용하세요.
 
+### 모델 색상
+
+[FirstModels](../Examples/FirstModels/assets/scripts/start.nc)를 재생하고 게임 화면에서 스페이스바를 누르세요. 받침대는 즉시, 나비는 0.3초 동안 색이 바뀝니다. 놓으면 원래 색으로 돌아옵니다.
+
+```cpp
+// 앞에서 만든 모델에 한 번만 지정합니다.
+stand.Color = Vector4(0.12, 1, 0.7, 1);
+moth.TweenColorRGB(Vector3(0.12, 1, 0.7), 0.3);
+```
+
+- `GameModel.Color`는 0~1 RGBA 배율입니다. `Vector4(1,1,1,1)`이면 원래 색입니다. 텍스처가 있으면 텍스처 색에, 없으면 부품의 기본색에 곱합니다. 주황색 모델에 파란색을 곱하면 어두워질 수 있습니다. 원하는 색을 그대로 쓰려면 흰색 원본을 준비하세요. 조명도 최종 밝기에 영향을 줍니다.
+- `GameModelInstance.Color`는 묶음 전체에 적용되며 사본별로 지정한 색도 함께 곱합니다. 일부 사본만 바꾸려면 위의 배열에 해당 사본의 색을 변경하고 다시 등록하세요.
+- `TweenColorRGB`는 알파를 유지합니다. `TweenColor`는 알파까지 바꿉니다. 불투명 재질은 알파만 낮춰도 반투명으로 바뀌지 않습니다. 부드러운 투명도에는 블렌딩이 필요하며 컷아웃은 기준보다 낮은 알파의 픽셀을 버립니다.
+- 색을 한 번 지정하면 유지됩니다. 이전 버전에서 텍스처 없는 부품에 무시되던 색도 적용됩니다. 재질이나 사본을 다시 등록할 필요가 없습니다.
+
 ### 모델 셰이더를 수정할 때
 
-- 기본 모델 셰이더는 `u_texture0`의 색과 부품 색 `u_meshColor`를 곱합니다. 텍스처가 없으면 흰색이 연결됩니다. 인스턴스 색은 여기에 한 번 더 곱합니다. `Engine_Lighting`으로 방향광과 지역광을 계산합니다. 기본 세트에는 노멀 맵이나 금속성 재질 계산이 없습니다.
+- 기본 모델 셰이더는 `u_texture0`의 색과 `u_meshColor`를 곱합니다. 엔진이 `u_meshColor`에 모델 색을 전달합니다. 텍스처가 없으면 흰색 텍스처를 연결하고 부품 색도 `u_meshColor`에 곱해 보냅니다. RGB는 선형 공간에서 곱합니다. 인스턴스 색은 셰이더에서 한 번 더 곱합니다. 직접 만든 셰이더에서도 `u_meshColor`를 사용해야 `Color`와 색 트윈이 보입니다. `Engine_Lighting`으로 방향광과 지역광을 계산합니다. 기본 세트에는 노멀 맵이나 금속성 재질 계산이 없습니다.
 - `@pass main`과 `@pass shadow`에서 같은 정점 변환을 사용합니다. 컷아웃은 같은 UV와 불투명도로 검사합니다. 방향광 그림자를 쓸 때는 `Rendering.Shadow.DepthTexture`를 `true`로 설정하세요. 깊이 비교용 `u_texture3`은 엔진이 연결합니다. `@textures`에 재질 슬롯으로 등록하지 마세요.
 - 스킨 입력은 `BlendWeight`와 `BlendIndex`입니다. 위치와 법선 모두 최대 네 본의 가중합을 사용하고, 이동은 위치에만 적용합니다. 일반 스킨의 `u_bonePalette`는 본당 `vec4` 세 개입니다. 한 드로우에 쓸 수 있는 본 수는 셰이더의 `jointLimit`과 기기 정점 유니폼 한도에 따라 달라집니다.
 - 인스턴스의 `gl_InstanceID`는 현재 그리는 순서입니다. 바인딩 2의 `u_visibleSlots`에서 실제 슬롯을 찾은 다음 바인딩 1의 팔레트를 읽습니다. 정적 사본은 `vec4` 9개를 사용합니다. 0~2는 위치 변환 행, 3~5는 법선 행렬 열, 6은 색, 7~8은 추가 값입니다.
