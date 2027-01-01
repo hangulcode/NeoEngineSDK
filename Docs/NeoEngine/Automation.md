@@ -36,6 +36,16 @@ quit
 ## 로그와 출력
 
 - [프레임 통계](Usage.md#hud)는 에디터에서 재생 전에 `ui stats on`(자세히), `ui stats simple`(간단히), `ui stats off`(숨김)로 설정합니다. `ui stats log`는 통계가 보일 때 재생 중에도 사용할 수 있습니다. 실제 시간으로 약 1초간 렌더링해야 `[HudStats]`가 기록됩니다. 고정 시간 모드에서는 `ui stats log` 다음에 `step 1`, `wait-real 1.2`, `step 1`을 각 줄에 넣어 측정 시작과 종료 프레임을 확보하세요.
-- `--script`는 UTF-8 명령 파일을 받습니다. [편집기](../Examples/play.txt)와 [PC 게임](../Examples/steps.txt) 시나리오를 참고하세요. `--screenshot-game`은 게임 화면, `--screenshot`은 에디터 창을 캡처합니다.
+- `--script`는 UTF-8 명령 파일을 받습니다. [편집기](../Examples/play.txt)와 [PC 게임](../Examples/steps.txt) 시나리오를 참고하세요. 에디터 인자 `--screenshot-game <경로>`(게임 화면)와 `--screenshot <경로>`(에디터 창)는 시나리오가 끝나고 `--seconds` 또는 `--frames` 종료 조건에 도달하면 캡처합니다. 시나리오가 먼저 `quit`으로 끝나면 이 단계가 생략됩니다.
+- 시나리오에서 직접 종료하려면 아래처럼 `quit` 앞에 `screenshot-game`을 넣으세요. 일반 시간으로 실행하는 예입니다. 출력 경로는 쓰기 가능한 기존 폴더로 바꾸세요.
+
+```text
+play
+wait 0.8
+screenshot-game C:/Temp/game.png
+wait-real 0.25
+quit
+```
+
 - 고정 시간 모드에서도 사운드 재생은 실제 시간 기준입니다. `wait-real` 중에는 게임 틱과 사운드 진행이 다를 수 있습니다. 난수, 외부 응답, 저장 상태를 고정한 다음 좌표를 비교하세요.
 - `NeoEditor.exe --export-script-api <기존 폴더>`는 프로젝트 없이 `neo3d_host.json`, `members.tsv`, `builtins.tsv`를 기록하고 종료합니다. 비어 있는 별도 검증 폴더를 사용하세요. 게임의 배치 명령 `script-schema <경로>`는 호스트 JSON만 씁니다.

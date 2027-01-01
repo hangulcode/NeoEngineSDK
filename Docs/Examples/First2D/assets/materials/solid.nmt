@@ -1,0 +1,4 @@
+{
+  "shader": "Standard_Unlit_Color",
+  "cull": "none"
+}

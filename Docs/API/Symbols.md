@@ -246,6 +246,14 @@ CursorMode.System = 0
 CursorMode.Engine = 1
 ```
 
+### UIAlignment
+
+```text
+UIAlignment.Start = 0
+UIAlignment.Center = 1
+UIAlignment.End = 2
+```
+
 ### UIFillMode
 
 ```text

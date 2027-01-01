@@ -1,0 +1,5 @@
+{
+  "shader": "Standard_Static_Scene",
+  "instancedShader": "Standard_Static_Instanced",
+  "cull": "back"
+}

@@ -1,0 +1,567 @@
+{
+  "Ver": 1,
+  "ObjType": "Scene",
+  "Active": true,
+  "Childs": [
+    {
+      "ObjType": "MainCamera",
+      "Layer": 0,
+      "Active": true,
+      "Name": "MainCamera",
+      "Position": {
+        "x": 0,
+        "y": 0,
+        "z": 5
+      },
+      "Fov": 60,
+      "Near": 0.1,
+      "Far": 200.0,
+      "Canvas": 10,
+      "Scripts": [
+        "43c2ac8c-b09f-5ea1-b2c2-4660604a4d5d"
+      ]
+    },
+    {
+      "ObjType": "UI_Canvas",
+      "Name": "Canvas",
+      "Layer": 4,
+      "Active": true,
+      "RID": 0,
+      "UIRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1600,
+        "h": 900
+      },
+      "Anker Min": {
+        "x": 0,
+        "y": 0
+      },
+      "Anker Max": {
+        "x": 0,
+        "y": 0
+      },
+      "Pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "ScaleType": 0,
+      "SerializeID": 10,
+      "Overlay": true,
+      "Childs": [
+        {
+          "ObjType": "UI_Picture",
+          "Name": "Harbor",
+          "Layer": 4,
+          "Active": true,
+          "RID": 1,
+          "UIRect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "Anker Min": {
+            "x": 0,
+            "y": 0
+          },
+          "Anker Max": {
+            "x": 1,
+            "y": 1
+          },
+          "Pivot": {
+            "x": 0,
+            "y": 0
+          },
+          "ScaleType": 2,
+          "Material": "materials/harbor.nmt",
+          "Fit": 1,
+          "FocusX": 0.5,
+          "FocusY": 0.5,
+          "PassClick": true
+        },
+        {
+          "ObjType": "UI_Panel",
+          "Name": "MainMenu",
+          "Layer": 4,
+          "Active": true,
+          "RID": 10,
+          "UIRect": {
+            "x": 0,
+            "y": 0,
+            "w": 520,
+            "h": 604
+          },
+          "Anker Min": {
+            "x": 0.255,
+            "y": 0.5
+          },
+          "Anker Max": {
+            "x": 0.255,
+            "y": 0.5
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "ScaleType": 2,
+          "Childs": [
+            {
+              "ObjType": "UI_Picture",
+              "Name": "Crest",
+              "Layer": 4,
+              "Active": true,
+              "RID": 11,
+              "UIRect": {
+                "x": 0,
+                "y": 0,
+                "w": 78,
+                "h": 78
+              },
+              "Anker Min": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Anker Max": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0
+              },
+              "ScaleType": 2,
+              "Material": "materials/north.nmt",
+              "PassClick": true
+            },
+            {
+              "ObjType": "UI_Text",
+              "Name": "Title",
+              "Layer": 4,
+              "Active": true,
+              "RID": 12,
+              "UIRect": {
+                "x": 0,
+                "y": 83,
+                "w": 440,
+                "h": 112
+              },
+              "Anker Min": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Anker Max": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0
+              },
+              "ScaleType": 2,
+              "FontSize": 96,
+              "FontColor": -2690049,
+              "Text": "TIDELIGHT",
+              "FontHAlign": 1,
+              "FontVAlign": 1,
+              "Alpha": 255,
+              "Font": "system",
+              "PassClick": true
+            },
+            {
+              "ObjType": "UI_Text",
+              "Name": "Subtitle",
+              "Layer": 4,
+              "Active": true,
+              "RID": 13,
+              "UIRect": {
+                "x": 0,
+                "y": 196,
+                "w": 440,
+                "h": 48
+              },
+              "Anker Min": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Anker Max": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0
+              },
+              "ScaleType": 2,
+              "FontSize": 28,
+              "FontColor": -2303584,
+              "Text": "Keep the last beacon burning.",
+              "FontHAlign": 1,
+              "FontVAlign": 1,
+              "Alpha": 255,
+              "PassClick": true
+            },
+            {
+              "ObjType": "UI_Button",
+              "Name": "Play",
+              "Layer": 4,
+              "Active": true,
+              "RID": 101,
+              "UIRect": {
+                "x": 0,
+                "y": 292,
+                "w": 440,
+                "h": 78
+              },
+              "Anker Min": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Anker Max": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0
+              },
+              "ScaleType": 2,
+              "FontSize": 32,
+              "FontColor": -13360630,
+              "Text": "New voyage",
+              "FontHAlign": 1,
+              "FontVAlign": 1,
+              "Alpha": 255,
+              "FillColor": -8926209
+            },
+            {
+              "ObjType": "UI_Button",
+              "Name": "Audio",
+              "Layer": 4,
+              "Active": true,
+              "RID": 102,
+              "UIRect": {
+                "x": 0,
+                "y": 388,
+                "w": 440,
+                "h": 78
+              },
+              "Anker Min": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Anker Max": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0
+              },
+              "ScaleType": 2,
+              "FontSize": 30,
+              "FontColor": -1117483,
+              "Text": "Settings",
+              "FontHAlign": 1,
+              "FontVAlign": 1,
+              "Alpha": 255,
+              "FillColor": -11716841
+            },
+            {
+              "ObjType": "UI_Button",
+              "Name": "Exit",
+              "Layer": 4,
+              "Active": true,
+              "RID": 103,
+              "UIRect": {
+                "x": 0,
+                "y": 484,
+                "w": 440,
+                "h": 78
+              },
+              "Anker Min": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Anker Max": {
+                "x": 0.5,
+                "y": 0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0
+              },
+              "ScaleType": 2,
+              "FontSize": 30,
+              "FontColor": -1117483,
+              "Text": "Quit game",
+              "FontHAlign": 1,
+              "FontVAlign": 1,
+              "Alpha": 255,
+              "FillColor": -11716841
+            }
+          ]
+        },
+        {
+          "ObjType": "UI_Panel",
+          "Name": "Voyage",
+          "Layer": 4,
+          "Active": false,
+          "RID": 20,
+          "UIRect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "Anker Min": {
+            "x": 0,
+            "y": 0
+          },
+          "Anker Max": {
+            "x": 1,
+            "y": 1
+          },
+          "Pivot": {
+            "x": 0,
+            "y": 0
+          },
+          "ScaleType": 2,
+          "Childs": [
+            {
+              "ObjType": "UI_Panel",
+              "Name": "Status",
+              "Layer": 4,
+              "Active": true,
+              "RID": 21,
+              "UIRect": {
+                "x": 46,
+                "y": 46,
+                "w": 500,
+                "h": 156
+              },
+              "Anker Min": {
+                "x": 0,
+                "y": 0
+              },
+              "Anker Max": {
+                "x": 0,
+                "y": 0
+              },
+              "Pivot": {
+                "x": 0,
+                "y": 0
+              },
+              "ScaleType": 2,
+              "FillColor": -315548151,
+              "Childs": [
+                {
+                  "ObjType": "UI_Picture",
+                  "Name": "Badge",
+                  "Layer": 4,
+                  "Active": true,
+                  "RID": 22,
+                  "UIRect": {
+                    "x": 28,
+                    "y": 29,
+                    "w": 94,
+                    "h": 94
+                  },
+                  "Anker Min": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "Anker Max": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "Pivot": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "ScaleType": 2,
+                  "PassClick": true
+                },
+                {
+                  "ObjType": "UI_Text",
+                  "Name": "Captain",
+                  "Layer": 4,
+                  "Active": true,
+                  "RID": 23,
+                  "UIRect": {
+                    "x": 144,
+                    "y": 22,
+                    "w": 326,
+                    "h": 44
+                  },
+                  "Anker Min": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "Anker Max": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "Pivot": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "ScaleType": 2,
+                  "Text": "Captain",
+                  "FontSize": 32,
+                  "FontVAlign": 1,
+                  "TextEllipsis": true
+                },
+                {
+                  "ObjType": "UI_ProgressCtrl",
+                  "Name": "Hull",
+                  "Layer": 4,
+                  "Active": true,
+                  "RID": 24,
+                  "UIRect": {
+                    "x": 146,
+                    "y": 82,
+                    "w": 312,
+                    "h": 13
+                  },
+                  "Anker Min": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "Anker Max": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "Pivot": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "ScaleType": 2,
+                  "FillColor": -11057878,
+                  "BarColor": -3677857,
+                  "DelayColor": -9923346,
+                  "Value": 1.0
+                },
+                {
+                  "ObjType": "UI_Text",
+                  "Name": "HullValue",
+                  "Layer": 4,
+                  "Active": true,
+                  "RID": 25,
+                  "UIRect": {
+                    "x": 146,
+                    "y": 102,
+                    "w": 324,
+                    "h": 36
+                  },
+                  "Anker Min": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "Anker Max": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "Pivot": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "ScaleType": 2,
+                  "FontSize": 22,
+                  "FontColor": -2172232
+                }
+              ]
+            },
+            {
+              "ObjType": "UI_Button",
+              "Name": "Storm",
+              "Layer": 4,
+              "Active": true,
+              "RID": 26,
+              "UIRect": {
+                "x": -250,
+                "y": -52,
+                "w": 218,
+                "h": 70
+              },
+              "Anker Min": {
+                "x": 0.5,
+                "y": 1
+              },
+              "Anker Max": {
+                "x": 0.5,
+                "y": 1
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 1
+              },
+              "ScaleType": 2,
+              "Text": "Take damage",
+              "FontSize": 25,
+              "FillColor": -11515494
+            },
+            {
+              "ObjType": "UI_Button",
+              "Name": "Repair",
+              "Layer": 4,
+              "Active": true,
+              "RID": 27,
+              "UIRect": {
+                "x": 0,
+                "y": -52,
+                "w": 218,
+                "h": 70
+              },
+              "Anker Min": {
+                "x": 0.5,
+                "y": 1
+              },
+              "Anker Max": {
+                "x": 0.5,
+                "y": 1
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 1
+              },
+              "ScaleType": 2,
+              "Text": "Repair",
+              "FontSize": 25,
+              "FillColor": -10525914
+            },
+            {
+              "ObjType": "UI_Button",
+              "Name": "Port",
+              "Layer": 4,
+              "Active": true,
+              "RID": 28,
+              "UIRect": {
+                "x": 250,
+                "y": -52,
+                "w": 218,
+                "h": 70
+              },
+              "Anker Min": {
+                "x": 0.5,
+                "y": 1
+              },
+              "Anker Max": {
+                "x": 0.5,
+                "y": 1
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 1
+              },
+              "ScaleType": 2,
+              "Text": "Main menu",
+              "FontSize": 25,
+              "FillColor": -12572144
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

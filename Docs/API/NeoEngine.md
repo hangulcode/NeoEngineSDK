@@ -1,6 +1,6 @@
 # NeoEngine 스크립트 API
 
-메서드 316개 · 프로퍼티 105개 · 이벤트 22개 · [사용 안내](../README.md) · [구조체·열거형·상수](Symbols.md)
+메서드 318개 · 프로퍼티 109개 · 이벤트 22개 · [사용 안내](../README.md) · [구조체·열거형·상수](Symbols.md)
 
 `Services`는 전역 서비스 객체입니다. 오브젝트 멤버는 객체를 통해 호출합니다. `this`는 현재 스크립트를 붙인 객체입니다. 부모의 멤버는 자식도 사용할 수 있습니다. 이벤트 선언 옆 문자열은 `eventName` 값입니다.
 
@@ -181,7 +181,7 @@
 
 | 선언과 호출 경로 | 동작 및 제약 |
 |---|---|
-| `GameObject Services.Scene.Create(GameObject parent, string name, string type)` | Creates a named object using a registered type name. A null parent selects the scene root. An unknown type raises a script error. |
+| `GameObject Services.Scene.Create(GameObject parent, string name, string type)` | Creates a named object using a registered type name. A null parent selects the scene root. UI widgets run their creation hook before return. Set their size with SetUILayout. An unknown or unavailable type raises a script error. |
 | `GameLight Services.Scene.CreateLight(LightType type)` | Creates a point, spot or directional light at the scene root and returns it. |
 | `void Services.Scene.Destroy(GameObject obj)` | Requests removal of the specified object from the scene. |
 | `GameObject Services.Scene.Find(string name)` | Looks up a scene object by name. Returns null if none is found. |
@@ -616,6 +616,7 @@
 | 선언과 호출 경로 | 동작 및 제약 |
 |---|---|
 | `void UISlider.AddEvent(string eventName, fn(float)->void callback) · "OnValueChanged"` | 첫 인자에 `"OnValueChanged"`를 전달합니다. [발생 시점과 콜백](../NeoEngine/Scripting.md#events) |
+| `Vector4 UISlider.ThumbColor` | 읽기·쓰기 · Solid fill behind the slider handle texture, RGBA in 0..1. Transparent by default. |
 | `float UISlider.Value` | 읽기·쓰기 · The current slider or gauge value. |
 
 ## UIText
@@ -632,7 +633,9 @@
 |---|---|
 | `void UITextWidget.AddEvent(string eventName, fn(string)->void callback) · "OnLinkClick"` | 첫 인자에 `"OnLinkClick"`를 전달합니다. [발생 시점과 콜백](../NeoEngine/Scripting.md#events) |
 | `void UITextWidget.AddEvent(string eventName, fn(string)->void callback) · "OnLinkHover"` | 첫 인자에 `"OnLinkHover"`를 전달합니다. [발생 시점과 콜백](../NeoEngine/Scripting.md#events) |
+| `string UITextWidget.Font` | 읽기·쓰기 · Registered project font name or system. An empty name restores the project default. Unknown names raise a script error. |
 | `Vector4 UITextWidget.FontColor` | 읽기·쓰기 · RGBA text tint with components from 0 to 1. |
+| `int UITextWidget.FontSize` | 읽기·쓰기 · Font size in design units. Writes are clamped to 1..255. |
 | `LinkHit UITextWidget.GetLinkClickPoint(string id)` | Returns a clickable point in game pixels for a rich text link. Check Hit before using the coordinates. |
 | `list<Vector4> UITextWidget.GetLinkRects(string id)` | Returns visible fragments of a rich text link as x, y, width, height in game pixels. Returns null if no fragment is available for the ID. |
 | `float UITextWidget.LineHeight` | 읽기·쓰기 · Fixed line spacing in design pixels. Zero uses the font height. |
@@ -640,6 +643,7 @@
 | `float UITextWidget.OutlineWidth` | 읽기·쓰기 · Text outline thickness in design pixels. Zero disables the outline. |
 | `bool UITextWidget.RichText` | 읽기·쓰기 · Enables formatting and link tags in the text. |
 | `float UITextWidget.Scatter` | 읽기·쓰기 · Set a duration in seconds to scatter rich text, or 0 to stop. Reading returns progress from 0 to 1. |
+| `void UITextWidget.SetTextAlignment(UIAlignment horizontal, UIAlignment vertical)` | Aligns text within the widget. Start is left/top, End is right/bottom. Invalid values raise a script error. |
 | `string UITextWidget.Text` | 읽기·쓰기 · The text displayed by a UI text widget. |
 | `bool UITextWidget.TextEllipsis` | 읽기·쓰기 · Shows an ellipsis when text does not fit. |
 | `float UITextWidget.TextHeight` | 읽기 전용 · Total height of the laid-out text in design pixels. |
@@ -678,7 +682,9 @@
 | `Vector4 UIWidget.Color` | 읽기·쓰기 · Material tint for 3D objects or background tint for UI, as normalized RGBA. |
 | `Vector4 UIWidget.FillColor` | 읽기·쓰기 · Solid widget background color in RGBA from 0 to 1. Opacity also depends on widget alpha. |
 | `UIFillMode UIWidget.FillMode` | 읽기·쓰기 · Selects no fill, solid color or linear gradient for the widget background only. |
+| `bool UIWidget.PassClick` | 읽기·쓰기 · If true, pointer hit testing skips this widget and its children. Use for non-interactive decorations. |
 | `void UIWidget.SetFillGradient(float angleDegrees, Vector4 start, Vector4 end)` | Sets a two-color background using RGBA components from 0 to 1. Degrees run clockwise in widget space. 0 fades right and 90 fades down. |
+| `void UIWidget.SetUILayout(Vector4 rect, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot)` | Sets design offsets (x,y,width,height) relative to the parent anchor span. Negative size deltas allow insets. Anchors and pivot are normalized from top left. Non-finite inputs, reversed anchors or fractions outside 0..1 raise a script error. |
 | `bool UIWidget.TweenAlpha(float to, float duration, TweenEase ease = TweenEase.Linear)` | Animates opacity from 0 to 1 over the specified seconds. Returns whether the tween started. |
 | `bool UIWidget.TweenAlphaThen(float to, float duration, TweenEase ease, fn()->void onComplete)` | Animates opacity from 0 to 1 over the specified seconds. Calls onComplete when finished. Returns whether the tween started. |
 | `bool UIWidget.TweenBoardColor(Vector4 to, float duration, TweenEase ease = TweenEase.Linear)` | Animates normalized RGBA board tint over the specified seconds. Returns whether the tween started. |

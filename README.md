@@ -29,17 +29,19 @@ NeoCore는 컴파일할 때 타입과 함수 인자를 검사합니다. 에디�
 
 | 분야 | 게임에서 할 수 있는 일 |
 | --- | --- |
+| [셰이더와 재질 실습](Docs/NeoEngine/Shaders.md) | `StarterShaders`의 기본 셰이더 9개로 그림과 모델을 표시합니다. [FirstModels](Docs/NeoEngine/Shaders.md#스킨-모델과-인스턴스)에서 본 애니메이션과 GPU 인스턴싱을 확인하세요. |
 | [렌더링과 재질](Docs/NeoEngine/Rendering.md) | 부품별 셰이더와 투명 재질의 그리기 순서를 설정하고, 카메라로 여러 물체의 위치를 화면 좌표로 한 번에 변환합니다. |
 | [물리와 충돌](Docs/NeoEngine/Physics.md) | Jolt 기반 물리에서 상자나 캡슐로 충돌 영역을 지정하고, 충돌과 겹침 이벤트를 받거나 주변 물체를 검색합니다. |
 | [캐릭터 애니메이션](Docs/NeoEngine/Animation.md) | 이동 거리에 보행 주기를 맞추고 발 IK로 지면 높이를 반영합니다. 여러 캐릭터의 본 계산을 병렬로 처리할 수 있습니다. |
-| [UI와 입력](Docs/NeoEngine/UI.md) | 캔버스에 버튼, 텍스트, 슬라이더를 배치하고 클릭과 값 변경에 반응하는 동작을 연결합니다. |
+| [FirstUI로 메뉴와 HUD 만들기](Docs/NeoEngine/UI.md) | 입력창·이미지 선택·음량 조절·확인 창·체력 표시·탭과 페이지를 실습합니다. |
+| [폰트 추가와 다국어 표시](Docs/NeoEngine/Fonts.md) | 한글 버튼부터 한중일 혼합 자막까지, 글꼴 선택·문자 수집·아틀라스 생성·누락 검사를 따라 합니다. |
 | [오디오와 음성](Docs/NeoEngine/Audio.md) | 효과음과 배경 음악을 제어합니다. Windows에서는 프로젝트에 모델과 화자 파일을 추가해 오프라인으로 대사를 합성할 수 있습니다. |
 | [플레이 자동화](Docs/NeoEngine/Automation.md) | 고정 시간 간격으로 게임을 진행하면서 키보드와 마우스 입력을 재생합니다. 에디터에서는 화면 캡처와 로그로 결과를 확인할 수 있습니다. |
 
 ## 시작하기
 
 1. Git LFS를 설치하고 SDK 루트에서 `git lfs pull`을 실행하세요. 서브모듈로 받았다면 상위 저장소가 지정한 커밋을 사용하세요.
-2. [첫 프로젝트 안내](Docs/NeoEngine/GettingStarted.md)에 따라 `Docs/Examples/FirstGame`을 SDK 밖에 복사하세요. `NeoEditor.exe`에서 복사한 프로젝트를 열고 재생하면 로그에 `FirstGame ready`와 `FirstGame tick 3`가 표시됩니다. 카메라만 있는 예제이므로 배경만 보이는 것이 정상입니다.
+2. [첫 프로젝트 안내](Docs/NeoEngine/GettingStarted.md)에 따라 `Docs/Examples/FirstGame`을 SDK 밖에 복사하세요. `NeoEditor.exe`에서 복사한 프로젝트를 열고 재생하면 로그에 `FirstGame ready`와 `FirstGame tick 3`가 표시됩니다. 카메라만 있는 예제이므로 배경만 보이는 것이 정상입니다. 그림과 모델을 보려면 [First2D, First3D 또는 FirstModels](Docs/NeoEngine/Shaders.md)를 복사하세요. 메뉴와 버튼을 눌러 보려면 [FirstUI](Docs/NeoEngine/UI.md)를 선택하세요.
 3. [빌드 안내](Docs/NeoEngine/Build.md)에 따라 게임을 패키징하세요. 에디터가 자산을 임포트하고 `Tools/NeoBundleMaker.exe`로 플랫폼에 맞는 번들을 만듭니다.
 
 | 빌드 대상 | 결과물과 준비 사항 |

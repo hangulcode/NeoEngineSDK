@@ -1,0 +1,5 @@
+{
+  "shader": "Standard_Skinned_Shadow",
+  "instancedShader": "Standard_Skinned_Instanced",
+  "cull": "none"
+}

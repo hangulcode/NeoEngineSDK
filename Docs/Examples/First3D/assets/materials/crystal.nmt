@@ -1,0 +1,13 @@
+{
+  "shader": "Example_Crystal",
+  "cull": "back",
+  "params": {
+    "Tint": [
+      0.025,
+      0.58,
+      0.95,
+      1.0
+    ],
+    "Rim": 0.85
+  }
+}

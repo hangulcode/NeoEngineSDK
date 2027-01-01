@@ -13,7 +13,7 @@
 | `PCIcon` | 프로젝트 내부의 상대 경로입니다. **PC Icon** 설정에서 지정하고 다시 PC 빌드하세요. 외부 경로는 사용할 수 없습니다. |
 | `Rendering.LocalShadow` | [점광원 그림자](Rendering.md#점광원-그림자)는 기본 OFF입니다. 프로젝트에서 허용하고 광원별 `CastShadow`를 지정합니다. 추적할 오브젝트는 장면에서 `Services.Render.SetPointShadowTarget(target)`으로 등록합니다. |
 | `Rendering` / `RenderLayers` | 조명, 그림자, 후처리와 레이어별 표시를 설정합니다. 씬에 저장된 레이어 번호를 유지하세요. |
-| `DefaultFont` / `Fonts` | 기본 폰트 및 폰트 아틀라스입니다. 필요한 문자와 페이지를 등록하세요. |
+| `DefaultFont` / `Fonts` | 기본 키와 글꼴별 ID·JSON·PNG 경로입니다. [폰트 등록과 다국어 아틀라스](Fonts.md)에서 문자 목록 생성과 누락 검사까지 확인하세요. |
 
 ## 경로와 등록부
 

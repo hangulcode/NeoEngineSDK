@@ -1,0 +1,67 @@
+{
+  "Version": 2,
+  "Name": "Dust",
+  "Loop": true,
+  "Seed": 14,
+  "Duration": 3,
+  "Emitters": [
+    {
+      "Name": "Dust",
+      "Spawn": {
+        "Rate": 16,
+        "Offset": [
+          0,
+          -1,
+          -1.6
+        ],
+        "Shape": {
+          "Type": "box",
+          "Size": [
+            9,
+            4,
+            0.4
+          ]
+        },
+        "Lifetime": [
+          1.5,
+          3
+        ],
+        "Size": [
+          0.019,
+          0.055
+        ],
+        "Speed": [
+          0.24,
+          0.42
+        ],
+        "Rotation": 45,
+        "Color": [
+          255,
+          213,
+          112,
+          175
+        ]
+      },
+      "Update": {
+        "AlphaOverLife": [
+          [
+            0,
+            0
+          ],
+          [
+            0.35,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Render": {
+        "Type": "billboard",
+        "Blend": "additive"
+      }
+    }
+  ]
+}

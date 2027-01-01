@@ -1,0 +1,24 @@
+{
+  "Ver": 1,
+  "ObjType": "Scene",
+  "Active": true,
+  "Childs": [
+    {
+      "ObjType": "MainCamera",
+      "Layer": 0,
+      "Active": true,
+      "Name": "MainCamera",
+      "Position": {
+        "x": 0,
+        "y": 0,
+        "z": 5
+      },
+      "Fov": 60,
+      "Near": 0.1,
+      "Far": 200.0,
+      "Scripts": [
+        "50e5e2de-8fa9-5895-9c95-a55f3654893a"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "scale": 1.0,
+  "mesh": "models/crystal.nms",
+  "materials": [
+    "materials/crystal.nmt"
+  ]
+}

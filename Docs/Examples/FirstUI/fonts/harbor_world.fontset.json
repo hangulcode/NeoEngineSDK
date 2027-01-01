@@ -1,0 +1,30 @@
+{
+  "fonts": [
+    "NotoSansCJKkr-Medium.otf",
+    {
+      "file": "NotoSansCJKsc-Medium.otf",
+      "glyphs": "sc.txt"
+    },
+    {
+      "file": "NotoSansCJKtc-Medium.otf",
+      "glyphs": "tc.txt"
+    },
+    {
+      "file": "NotoSansCJKjp-Medium.otf",
+      "glyphs": "jp.txt"
+    },
+    {
+      "file": "SourceSans3-Medium.otf",
+      "scale": 1.11
+    }
+  ],
+  "glyphs": "world.txt",
+  "pages": {
+    "count": 2,
+    "size": 4096
+  },
+  "lineMetrics": {
+    "ascent": 0.925,
+    "descent": -0.22
+  }
+}

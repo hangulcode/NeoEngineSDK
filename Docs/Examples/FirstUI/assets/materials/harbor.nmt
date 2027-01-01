@@ -1,0 +1,11 @@
+{
+  "domain": "ui",
+  "shader": "Unlit_Color_Texture_Gray",
+  "textures": [
+    "textures/harbor.png"
+  ],
+  "blend": "alpha",
+  "cull": "none",
+  "depthTest": false,
+  "depthWrite": false
+}

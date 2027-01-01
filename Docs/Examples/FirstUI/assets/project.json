@@ -1,0 +1,6 @@
+{
+  "ProjectId": "sdk_firstui",
+  "DisplayName": "Tidelight",
+  "StartupScene": "main.nscene",
+  "EditorStartupScene": "main.nscene"
+}

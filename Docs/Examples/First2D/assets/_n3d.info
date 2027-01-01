@@ -1,0 +1,11 @@
+df429532-19e4-5124-bb7c-468f5929f784	08000000	main.nscene
+f85102f6-ee56-517e-aba9-23f02b61090f	0c000000	materials/backdrop.nmt
+e704ee8a-cd7a-54b7-8338-f25b748859c1	0c000000	materials/compass.nmt
+6316e9fa-89fe-5176-9161-e097f07813fe	0c000000	materials/solid.nmt
+2fbaa9be-d06d-5164-9c75-3e5c3e1ba80a	01000000	project.json
+6f565eaf-400f-563e-8c86-cca72ab97b3b	02000000	scripts/start.nc
+31e15ba9-caa9-5e7d-9ff0-9fa17ca7f5d7	07000000	shaders/backdrop.shader
+12985e3f-09ca-54b5-86e5-b5f11b15ba73	07000000	shaders/solid.shader
+c1037521-0a95-569b-b09a-445fcda46780	07000000	shaders/sprite.shader
+c95243b6-e8ed-59c1-be40-549a2fdf8893	07000000	shaders/ui.shader
+a8a18a16-1e78-54be-93c4-f969171244b6	06000000	textures/compass.png

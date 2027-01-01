@@ -1,0 +1,11 @@
+{
+  "shader": "Standard_Unlit_Texture",
+  "textures": [
+    "textures/compass.png"
+  ],
+  "blend": "alpha",
+  "cull": "none",
+  "depthTest": true,
+  "depthWrite": false,
+  "renderQueue": 200
+}

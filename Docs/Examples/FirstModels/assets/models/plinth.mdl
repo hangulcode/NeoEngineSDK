@@ -1,0 +1,7 @@
+{
+  "scale": 1,
+  "mesh": "models/plinth.nms",
+  "materials": {
+    "*": "materials/stone.nmt"
+  }
+}

@@ -2,7 +2,7 @@
 
 ## FBX 가져오기
 
-Windows 에디터에서 재생을 멈추고 콘텐츠 브라우저에서 대상 폴더를 연 다음 `Import Asset`으로 `.fbx`를 선택합니다. `NeoFBXImporter.dll`은 에디터 옆에 둡니다. PC와 Android 게임은 변환된 에셋을 사용합니다.
+Windows 에디터에서 재생을 멈추고 콘텐츠 브라우저에서 대상 폴더를 연 다음 `Import Asset`으로 `.fbx`를 선택합니다. `NeoFBXImporter.dll`은 에디터 옆에 둡니다. PC와 Android 게임은 변환된 에셋을 사용합니다. 생성된 재질에 필요한 [정적·스킨 셰이더 이름과 예제](Shaders.md#가져온-fbx가-안-보일-때)를 확인하세요.
 
 | 설정 | 동작 |
 | --- | --- |
@@ -32,4 +32,4 @@ Windows 에디터에서 재생을 멈추고 콘텐츠 브라우저에서 대상 
 
 - [GameModel](../API/NeoEngine.md#gamemodel)의 `SetAnimation`으로 이름이 일치하는 클립을 재생하고 반환값을 확인합니다. 이동 클립은 `SetMoveAnimation`의 `cycleDistance`에 한 사이클의 수평 이동 거리를 지정합니다. 0은 시간 기준 재생에 사용합니다. 전환할 두 클립의 첫 지지발을 맞추세요.
 - `SetFootIK`는 양쪽 발목의 부모가 무릎, 그 위가 허벅지인 리그를 사용합니다. `soleOffset`은 바인드 자세에서 발목부터 밑창까지의 모델 좌표 벡터입니다. `maxStep`은 월드 단위의 수직 검사 거리입니다. `weight`는 0~1이고 0으로 끕니다. 선택적인 지형과 보행 가능한 충돌면을 확인합니다.
-- 동일 메시를 여러 개 표시할 때는 [GameModelInstance](../API/NeoEngine.md#gamemodelinstance)의 인스턴스 갱신 API를 확인하세요. 인스턴스 배열의 형식과 stride를 해당 호출과 맞춥니다.
+- [FirstModels 예제](Shaders.md#스킨-모델과-인스턴스)처럼 동일 메시를 여러 개 표시할 때는 [GameModelInstance](../API/NeoEngine.md#gamemodelinstance)의 인스턴스 갱신 API를 확인하세요. 인스턴스 배열의 형식과 stride를 해당 호출과 맞춥니다.

@@ -1,0 +1,6 @@
+{
+  "ProjectId": "sdk_first2d",
+  "DisplayName": "NeoEngine First2D",
+  "StartupScene": "main.nscene",
+  "EditorStartupScene": "main.nscene"
+}

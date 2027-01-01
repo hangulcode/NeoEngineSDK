@@ -1,0 +1,6 @@
+{
+  "ProjectId": "sdk_firstmodels",
+  "DisplayName": "NeoEngine FirstModels",
+  "StartupScene": "main.nscene",
+  "EditorStartupScene": "main.nscene"
+}

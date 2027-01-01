@@ -2,6 +2,12 @@
 
 ## 다음 배포
 
+- [FirstUI](NeoEngine/UI.md)에 항구 메뉴, 이름 입력, 문양 선택, 설정과 확인 창, 내구도, 탭·페이지 예제를 넣었습니다. [프로젝트 폰트와 다국어 아틀라스](NeoEngine/Fonts.md)는 한글·다국어 설정 예제, 번역 수집, 생성과 누락 검사를 포함합니다.
+- `UIWidget.SetUILayout`과 `PassClick`, `UITextWidget.Font`·`FontSize`·`SetTextAlignment`, `UIAlignment`, `UISlider.ThumbColor`를 추가했습니다. 스크립트로 만든 위젯도 초기화합니다. Windows에서 업데이트 스레드가 만든 입력창의 문자를 처리하고, 슬라이더의 손잡이와 트랙을 배치와 드래그에 맞춰 갱신합니다. 지원하지 않는 오브젝트 종류를 생성하면 스크립트 오류를 냅니다.
+- NeoEditor의 GameObjects 우클릭 메뉴에서 `Create - Cube`와 `Create - Sphere`를 제거했습니다. 상자와 구 충돌체를 만드는 [물리 API](NeoEngine/Physics.md)인 `SetPhysicsBox`와 `SetPhysicsSphere`는 그대로 사용할 수 있습니다.
+- [기본 셰이더 9개](NeoEngine/Shaders.md#기본-셰이더-세트)를 `StarterShaders`에 제공합니다. [실행 예제](NeoEngine/Shaders.md)는 2D 나침반과 UI, 광선으로 선택하는 3D 보석, 개별·인스턴스 나비의 본 애니메이션과 입자를 다룹니다.
+- 스카이박스가 첫 렌더링 전에 씬에서 지정한 그림을 사용하면 초기 기본 그림을 중복 요청하지 않습니다.
+- [씬 오브젝트 종류 이름](NeoEngine/Scripting.md#오브젝트-종류-이름)과 [배치 실행의 화면 캡처 시점](NeoEngine/Automation.md#로그와-출력)을 문서화했습니다.
 - NeoEditor에서 [가져온 모듈](NeoEngine/Scripting.md)을 저장하면 직접 또는 간접 참조한 스크립트가 다음 첫 Play부터 변경된 코드를 사용합니다.
 - [빌드 전 컴파일 검사](NeoEngine/Build.md#빌드-전-컴파일-검사)에서 오류가 발생하면 PC 빌드, 모바일 번들 제작, Android APK 빌드와 실행이 중단됩니다.
 

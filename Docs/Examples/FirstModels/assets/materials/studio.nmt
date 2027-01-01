@@ -1,0 +1,7 @@
+{
+  "shader": "Example_Studio",
+  "cull": "none",
+  "depthTest": true,
+  "depthWrite": false,
+  "renderQueue": 1
+}

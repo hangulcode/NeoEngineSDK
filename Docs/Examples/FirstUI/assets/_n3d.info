@@ -1,0 +1,10 @@
+341cedd9-afdb-5885-86ab-eb9d6d8a41c7	08000000	main.nscene
+12748703-6673-58a2-8b5b-35d19d38fc02	0c000000	materials/harbor.nmt
+b350d5d9-8a61-5ca0-84c0-ffbc1da0ea48	0c000000	materials/north.nmt
+48815d3b-be8c-55c5-aaa0-d06d61da4eb2	01000000	project.json
+43c2ac8c-b09f-5ea1-b2c2-4660604a4d5d	02000000	scripts/start.nc
+6d1f9874-8b12-5a78-a48f-3b4863b93cc9	07000000	shaders/ui.shader
+1ff1c248-6479-5a7b-b21d-64dbc016d8db	06000000	textures/harbor.png
+070d5803-3810-56e1-bf21-5965609bdeee	06000000	textures/moon.png
+52273848-5f1c-517d-a5e4-9ae9fb48129f	06000000	textures/north.png
+2bd39951-bd80-530a-ae83-26a2c686fadc	06000000	textures/sail.png

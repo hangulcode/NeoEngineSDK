@@ -11,6 +11,30 @@
 - 콜백에서 만든 프리팹의 스크립트는 콜백이 끝난 뒤 안전한 갱신 시점에 시작합니다. 그전에 삭제된 프리팹은 건너뜁니다. `Destroy()`로 제거를 요청한 뒤에는 해당 객체를 재사용하지 마세요.
 - 일반 컴파일 오류는 로그의 파일과 행을 확인하세요. `[ScriptCompile]`의 횟수와 준비 시간은 [JIT 안내](Usage.md#jit)에 있습니다. [에디터에서 실행](GettingStarted.md)한 뒤에도 확인합니다.
 
+## 오브젝트 종류 이름
+
+`GameObject Services.Scene.Create(GameObject parent, string name, string type)`에서 `parent`가 `null`이면 씬 루트에 붙습니다. `name`은 새 오브젝트의 이름이고 `type`은 아래의 문자열입니다. 대소문자를 구별합니다. 모르는 이름이나 `Scene`을 넘기면 오류가 납니다.
+
+```cpp
+GameObject group = Services.Scene.Create(null, "Group", "GameObject");
+GameLight lamp = Services.Scene.Create(group, "Lamp", "Light") as GameLight;
+```
+
+| `type` 문자열 | 스크립트에서 받는 타입 또는 용도 |
+| --- | --- |
+| `GameObject`, `Custom` | `GameObject` |
+| `Model`, `ModelInstance` | `GameModel`, `GameModelInstance`. 자산과 함께 만들려면 [CreateModel과 CreateModelInstance](Shaders.md#스킨-모델과-인스턴스)를 사용합니다. |
+| `MainCamera`, `Camera` | `GameCamera`, `GameRenderCamera`. 이미 주 카메라가 있으면 기존 것을 사용하세요. |
+| `Sky`, `Light`, `PlanarReflection` | `GameSky`, `GameLight`, `GamePlanarReflection` |
+| `Terrain`, `Particle`, `Portal` | `GameTerrain`, `GameParticle`, `GamePortal`. 입자 파일로 시작할 때는 `CreateEffect`를 사용합니다. |
+| `Room`, `InteriorBox` | 실내 공간용 `GameObject` |
+| `UI_Canvas`, `UI_Panel`, `UI_Image`, `UI_Picture` | `UICanvas`, `UIPanel`, `UIImage`, `UIPicture` |
+| `UI_Button`, `UI_Text`, `UI_Input` | `UIButton`, `UIText`, `UIInput` |
+| `UI_Keyboard`, `UI_ProgressCtrl`, `UI_SliderCtrl`, `UI_Video` | `UIKeyboard`, `UIProgress`, `UISlider`, `UIVideo` |
+| `UI_ListCtrl`, `UI_ScrollView`, `UI_VerticalScroll`, `UI_PopupListCtrl`, `UI_FrameWnd`, `UI_TabCtrl` | 공통 `UIWidget` 인터페이스 |
+
+`UI_CheckBox`와 `UI_ComboBox`는 현재 생성할 수 없습니다. UI는 생성 후 캔버스 연결과 크기 설정이 필요합니다. [FirstUI와 스크립트로 버튼 만들기](UI.md)을 참고하세요.
+
 ## Events
 
 `this.AddEvent("OnUpdate", callback);`처럼 이벤트 이름을 문자열 리터럴로 지정합니다. [예제](../Examples/update.nc)와 [선언한 타입별 콜백](../API/NeoEngine.md#gameobject)을 함께 확인하세요.

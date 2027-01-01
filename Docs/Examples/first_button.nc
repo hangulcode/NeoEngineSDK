@@ -1,0 +1,10 @@
+UICanvas ui = Services.Scene.Create(null,"Canvas","UI_Canvas") as UICanvas;
+(this as GameCamera).Canvas = ui;
+UIButton go = Services.Scene.Create(ui,"Start","UI_Button") as UIButton;
+Vector2 center = Vector2(0.5,0.5);
+go.SetUILayout(Vector4(0,0,380,80), center, center, center);
+go.FontSize = 35;
+go.SetTextAlignment(UIAlignment.Center, UIAlignment.Center);
+go.Text = "Start";
+go.FillColor = Vector4(0.1,0.7,0.7,1);
+go.AddEvent("OnClick", fn()->void { Services.Log("Start clicked"); });

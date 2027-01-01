@@ -6,7 +6,9 @@
 |---|---|
 | 프로젝트 만들기와 첫 실행 | [FirstGame 시작 안내](NeoEngine/GettingStarted.md) |
 | 스크립트 문법과 실행 | [NeoCore](NeoCore/README.md) · [언어](NeoCore/Language.md) · [콘솔과 JIT](NeoCore/Runtime.md) |
-| 씬 로드와 오브젝트 | [스크립트와 이벤트](NeoEngine/Scripting.md) · [프로젝트 설정](NeoEngine/ProjectSettings.md) |
+| 씬 로드와 오브젝트 | [종류 이름 목록](NeoEngine/Scripting.md#오브젝트-종류-이름) · [스크립트와 이벤트](NeoEngine/Scripting.md) · [프로젝트 설정](NeoEngine/ProjectSettings.md) |
+| 셰이더와 재질 작성 | [First2D · First3D · FirstModels](NeoEngine/Shaders.md) · [기본 셰이더 9개](NeoEngine/Shaders.md#기본-셰이더-세트) · [스킨과 인스턴스](NeoEngine/Shaders.md#스킨-모델과-인스턴스) |
+| 게임 메뉴와 글꼴 | [FirstUI 실행과 편집](NeoEngine/UI.md) · [폰트 추가와 다국어 아틀라스](NeoEngine/Fonts.md) · [필수 문자 검사](NeoEngine/Fonts.md#4-누락-검사와-배포) |
 | 화면과 게임 동작 | [렌더링](NeoEngine/Rendering.md) · [점광원 그림자](NeoEngine/Rendering.md#점광원-그림자) · [빌보드](NeoEngine/Rendering.md#빌보드-일괄-등록) · [물리](NeoEngine/Physics.md) · [애니메이션](NeoEngine/Animation.md) · [UI](NeoEngine/UI.md) · [오디오와 음성](NeoEngine/Audio.md) · [효과음 음높이와 페이드](NeoEngine/Audio.md#효과음-음높이와-페이드) |
 | 성능 확인 | [프레임 통계와 진단 로그](NeoEngine/Usage.md#hud) · [JIT와 VSync](NeoEngine/Usage.md#vsync) |
 | 빌드 및 시험 | [Windows·Android](NeoEngine/Build.md) · [자동화](NeoEngine/Automation.md) · [실행 예제](NeoEngine/Usage.md) |

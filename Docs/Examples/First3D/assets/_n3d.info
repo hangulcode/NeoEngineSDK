@@ -1,0 +1,10 @@
+c9b66f4d-a425-5b7b-a680-dad366aefbb5	08000000	main.nscene
+ef7cbbad-546a-5976-9430-5f3bd88c7cd5	0c000000	materials/backdrop.nmt
+72e1df2c-fcbf-5a3d-82cf-6b9d40088f8c	0c000000	materials/crystal.nmt
+dcd6fd16-bf52-5148-8125-67b80b6cfbf5	03000000	models/crystal.mdl
+8ab9cd1b-8dfe-5b60-acd2-80f14181e8e6	050033bc	models/crystal.nms
+91e3d762-26ba-5fbd-bbbc-2033f532afb8	01000000	project.json
+1f5ab81a-b9d1-5007-82a7-376de48cd7cd	02000000	scripts/start.nc
+56794e16-ac0d-529f-94a7-9e2529c4c14c	07000000	shaders/backdrop.shader
+4b6c8bbf-0e7c-53d0-91dc-c7f4092e45ac	07000000	shaders/crystal.shader
+fdea6c0f-cc60-51bd-ad53-4f971a0a182f	07000000	shaders/skybox.shader

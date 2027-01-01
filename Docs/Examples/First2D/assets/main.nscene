@@ -1,0 +1,85 @@
+{
+  "Ver": 1,
+  "ObjType": "Scene",
+  "Active": true,
+  "Childs": [
+    {
+      "ObjType": "MainCamera",
+      "Layer": 0,
+      "Active": true,
+      "Name": "MainCamera",
+      "Position": {
+        "x": 0,
+        "y": 0,
+        "z": 5
+      },
+      "Fov": 60,
+      "Near": 0.1,
+      "Far": 200.0,
+      "Scripts": [
+        "6f565eaf-400f-563e-8c86-cca72ab97b3b"
+      ],
+      "Canvas": 10
+    },
+    {
+      "ObjType": "UI_Canvas",
+      "Name": "Canvas",
+      "Layer": 4,
+      "Active": true,
+      "UIRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "Anker Min": {
+        "x": 0,
+        "y": 0
+      },
+      "Anker Max": {
+        "x": 0,
+        "y": 0
+      },
+      "Pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "ScaleType": 0,
+      "SerializeID": 10,
+      "Overlay": false,
+      "Childs": [
+        {
+          "ObjType": "UI_Text",
+          "Name": "Hint",
+          "Layer": 4,
+          "Active": true,
+          "UIRect": {
+            "x": 0,
+            "y": 32,
+            "w": 520,
+            "h": 44
+          },
+          "Anker Min": {
+            "x": 0.5,
+            "y": 0
+          },
+          "Anker Max": {
+            "x": 0.5,
+            "y": 0
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0
+          },
+          "ScaleType": 2,
+          "FontSize": 25,
+          "FontColor": -1,
+          "Alpha": 255,
+          "Text": "LEFT  /  RIGHT     Rotate the compass",
+          "FontHAlign": 1,
+          "FontVAlign": 1
+        }
+      ]
+    }
+  ]
+}

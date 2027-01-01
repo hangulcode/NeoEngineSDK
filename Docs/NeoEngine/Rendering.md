@@ -1,6 +1,10 @@
 # 렌더링과 재질
 
+[셰이더와 재질](Shaders.md)에서 정점 색, 텍스처, 방향광, 재질 파라미터를 사용하는 실행 예제와 `.shader`, `.nmt` 작성법을 확인하세요.
+
 ## 좌표와 카메라
+
+회전이 없는 주 카메라는 로컬 −Z 방향을 봅니다. 오브젝트의 `Forward`는 로컬 +Z를 월드 좌표로 변환한 방향입니다. 카메라가 (0, 0, 5)에 있고 회전이 0이면 원점은 앞쪽(뷰 깊이 5), (0, 0, 10)은 뒤쪽(뷰 깊이 −5)입니다.
 
 `Services.Scene.WorldToScreen`은 주 카메라를 사용해 게임 화면 왼쪽 위 기준의 픽셀 X, Y와 뷰 깊이 Z를 돌려줍니다. 창 크기와 게임 화면 크기가 다를 수 있습니다. 여러 좌표는 [일괄 변환](Usage.md#projection)으로 처리하세요. [GameCamera](../API/NeoEngine.md#gamecamera)와 [GameRenderCamera](../API/NeoEngine.md#gamerendercamera)는 상속 관계입니다.
 
