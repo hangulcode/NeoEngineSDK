@@ -453,7 +453,7 @@ Components:
   18. r8brain-free-src 7.5 - MIT
   19. MD5 (L. Peter Deutsch) - Zlib
   20. NeoCore - MIT
-  21. PCRE2 10.49 - BSD-3-Clause WITH PCRE2-exception
+  21. PCRE2 10.50 - BSD-3-Clause WITH PCRE2-exception
   22. Source Sans 3 (font) 3.052 - OFL-1.1
   23. Noto Sans CJK (font) 2.004 - OFL-1.1
   24. HTTPRequest - Unlicense
@@ -1866,7 +1866,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <http://unlicense.org/>
 
-21. PCRE2 10.49
+21. PCRE2 10.50
 https://github.com/PCRE2Project/pcre2
 
 PCRE2 Licence
