@@ -2,6 +2,10 @@
 
 **NeoEngine은 설계, 코드 작성, 문서화와 테스트에 AI를 적극 활용해 개발한 게임 엔진입니다.** 게임 로직에는 정적 타입 스크립트 언어 [NeoCore](https://github.com/hangulcode/NeoCore)와 그 가상 머신(VM)을 사용합니다.
 
+**개인과 기업 모두 NeoEngine으로 상업용 게임을 개발하고 판매할 수 있습니다.** 엔진 사용료·구독료·로열티가 없으며 매출, 개발 인원, 프로젝트 수에 제한이 없습니다. 자체 게임 소스를 공개할 의무가 없고 JRoot는 게임의 권리나 수익 지분을 요구하지 않습니다. 출시할 때는 [상업적 이용 및 배포 안내](Docs/CommercialUse.md)에 따라 고지 파일을 함께 제공하세요.
+
+현재 이 저장소에서 바이너리 SDK를 공개하고 있으며, **NeoEngine도 향후 오픈소스로 공개할 예정입니다.** JRoot가 권리를 보유한 엔진 코드에는 [MIT 라이선스](LICENSE)가 적용됩니다. 지금 배포된 SDK로도 상업용 게임을 출시할 수 있습니다.
+
 Windows x64에서 **NeoEditor**로 씬과 UI를 편집하고, 게임 오브젝트에 스크립트를 붙여 동작을 확인한 뒤 Windows 게임이나 Android ARM64용 테스트 APK를 만들 수 있습니다. 이 저장소에는 에디터, 플레이어, 번들 제작 도구, NeoCore 콘솔과 해당 버전의 API 문서 및 예제가 들어 있습니다.
 
 [첫 프로젝트 실행](Docs/NeoEngine/GettingStarted.md) · [개발 안내](Docs/README.md) · [오브젝트 생성과 속성](Docs/NeoEngine/Properties.md) · [프리팹 편집](Docs/NeoEngine/Properties.md#프리팹-편집) · [입력 위젯](Docs/NeoEngine/UI.md#체크박스와-콤보박스) · [엔진 API](Docs/API/NeoEngine.md) · [NeoCore 내장 함수](Docs/API/NeoCore.md) · [AI 작업 안내](AGENTS.md) · [변경 기록](Docs/Changes.md)
