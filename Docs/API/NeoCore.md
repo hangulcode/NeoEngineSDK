@@ -159,7 +159,7 @@ Call instance members on a value of the named type. `T` is the element, `K` the 
 | `float math.sqrt(float x)` | Returns the nonnegative square root of a nonnegative value. |
 | `float math.atan2(float y, float x)` | Returns the signed angle in radians from the positive X axis to (x, y). Pass y first, then x. |
 | `float math.hypot(float x, float y)` | Returns the length of the 2D vector (x, y). |
-| `float math.fmod(float dividend, float divisor)` | Returns the floating-point remainder after truncating the quotient toward zero. The remainder has the sign of the dividend. |
+| `float math.fmod(float dividend, float divisor)` | Returns the floating-point remainder after truncating the quotient toward zero. The remainder has the sign of the dividend. A zero divisor returns NaN. |
 | `float math.trunc(float x)` | Discards the fractional part by rounding toward zero. |
 | `float math.fract(float x)` | Returns x minus floor(x), in the range [0, 1) for finite values. |
 | `float math.sinh(float x)` | Returns the hyperbolic sine. |
