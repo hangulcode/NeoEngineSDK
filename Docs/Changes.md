@@ -2,6 +2,7 @@
 
 ## 다음 배포
 
+- Windows NeoEditor에서 Shift+휠을 써도 Scene과 Game 화면이 옆으로 밀리지 않습니다. [Scene 방향 기즈모](NeoEngine/Properties.md#scene-방향-기즈모)는 선택한 오브젝트에 관계없이 축 색을 유지하며, 축 정렬·회전·투영 전환·시점 복원을 지원합니다. 기즈모를 왼쪽 버튼으로 끌거나 3D 씬을 오른쪽 버튼으로 끌면 화면 앞쪽의 축이 마우스 이동 방향을 따라갑니다. 기즈모를 포함하려면 [편집기 창 전체를 캡처](NeoEngine/Automation.md#계층-스냅샷과-화면-캡처)하세요.
 - Windows [플레이어 시작 화면](NeoEngine/Build.md#플레이어-시작-화면)에서 `NEO`가 조립되고 주황색 링이 점등됩니다. 로딩 중 화면 갱신이 늦어져도 조립 단계를 한꺼번에 건너뛰지 않도록 했습니다.
 - C++ 호스트에서 [빌보드 위치·반경](NeoEngine/Rendering.md#빌보드-일괄-등록)에 쓰는 `Vector4ArrayElement` 버퍼로 쿼터니언 배열에 접근하면 복사 전에 오류를 알립니다. 기존 `AddBillboards` 스크립트의 소스는 그대로 사용할 수 있습니다.
 - NeoCore가 `Vector4`와 `Quaternion`에 서로 다른 생성 명령과 배열 명령을 사용합니다. 이전 버전의 스크립트 이미지는 원본 `.nc` 파일에서 바이트코드 `0189`로 다시 컴파일하세요.

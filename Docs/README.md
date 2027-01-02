@@ -6,7 +6,7 @@
 |---|---|
 | 프로젝트 만들기와 첫 실행 | [FirstGame 시작 안내](NeoEngine/GettingStarted.md) · [카메라 배경색](NeoEngine/Usage.md#카메라-배경색) · [Windows 실행과 로그](NeoEngine/Automation.md#windows에서-에디터-실행) |
 | 스크립트 문법과 실행 | [NeoCore](NeoCore/README.md) · [언어](NeoCore/Language.md) · [콘솔과 JIT](NeoCore/Runtime.md) |
-| 오브젝트 편집 | [타입별 속성, 카메라, 물리, UI와 리소스 연결](NeoEngine/Properties.md) · [프리팹 편집과 배치](NeoEngine/Properties.md#프리팹-편집) |
+| 오브젝트 편집 | [Scene 방향 기즈모](NeoEngine/Properties.md#scene-방향-기즈모) · [타입별 속성, 카메라, 물리, UI와 리소스 연결](NeoEngine/Properties.md) · [프리팹 편집과 배치](NeoEngine/Properties.md#프리팹-편집) |
 | 씬 로드와 오브젝트 | [종류 이름 목록](NeoEngine/Scripting.md#오브젝트-종류-이름) · [스크립트와 이벤트](NeoEngine/Scripting.md) · [프로젝트 설정](NeoEngine/ProjectSettings.md) |
 | 셰이더와 재질 작성 | [First2D · First3D · FirstModels](NeoEngine/Shaders.md) · [기본 셰이더 9개](NeoEngine/Shaders.md#기본-셰이더-세트) · [스킨과 인스턴스](NeoEngine/Shaders.md#스킨-모델과-인스턴스) |
 | 오브젝트와 입력 위젯 | [생성 메뉴](NeoEngine/Properties.md#오브젝트-만들기) · [체크박스와 콤보박스](NeoEngine/UI.md#체크박스와-콤보박스) |
