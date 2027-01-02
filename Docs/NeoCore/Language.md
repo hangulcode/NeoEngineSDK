@@ -212,6 +212,60 @@ An ordinary `array<float>` stores binary64 and `array<int>` stores int64.
 Compact storage remains a separate array type; it does not introduce public
 32-bit scalar declarations.
 
+### Reading struct rows
+
+Use a local value when you need a field from before a call. This example
+prints `10` and then `7`.
+
+```nc
+struct Unit { int hp; float x; };
+void Damage(list<Unit> units) { units[0].hp -= 3; }
+
+int PreviousHealth(list<Unit> units)
+{
+    Unit before = units[0];
+    Damage(units);
+    return before.hp;
+}
+
+list<Unit> units = [Unit(10, 4.0)];
+print(PreviousHealth(units));
+print(units[0].hp);
+```
+
+Reading `units[i].hp` directly gets the current value. A local struct or a
+`foreach` variable keeps its earlier value. Collection fields still share
+their contents. Recompiled scripts can avoid copying a whole row for field
+reads, including vector arithmetic and math built-ins. Passing the whole
+row or editing the local can still require a copy.
+
+### Exchanging and removing list rows
+
+Use `swap` to exchange two positions without copying their structs. Check
+both indices first. Passing the same valid index twice does nothing.
+Perform swaps outside a `foreach` over the same list or a sort comparator.
+
+```nc
+import system;
+
+struct Node { int cell; float cost; };
+list<Node> nodes = [Node(1, 3.0), Node(2, 1.0), Node(3, 2.0)];
+nodes.swap(0, 1);
+Node first = nodes.remove_swap(0);
+Node last = nodes.pop();
+Node saved = system.jsonDecode<Node>("{\"cell\":4,\"cost\":0.5}");
+print(first.cell);
+print(last.cell);
+print(nodes[0].cell);
+print(saved.cell);
+```
+
+The example prints 2, 1, 3 and 4. After the swap the cells are ordered
+`[2, 1, 3]`. Removing cell 2 with `remove_swap` puts the last cell in its
+place, leaving `[3, 1]`. Use `remove` when the other rows must stay in order.
+Assigning a removed or decoded struct to another variable still copies it
+by value.
+
 ## Numeric literals
 
 | Form | Examples | Meaning |
@@ -254,6 +308,25 @@ For example, `"tick : " .. tick` accepts an integer tick count. Both operands ev
 left to right. The compiler rejects two non-string operands and struct, vector,
 collection, function or host object operands. Use `string(value)` explicitly when
 assigning a number, bool or enum to a string or passing it to a string parameter.
+
+For repeated appends, keep the accumulated string on the left. You can read
+a list element directly and include computed fields in the same statement.
+
+```nc
+list<string> names = ["Ada", "Lin"];
+string text = "";
+for (int i in 0, names.len()) {
+    if (i > 0) text = text .. ", ";
+    text = text .. names[i] .. "#" .. (i + 1);
+}
+print(text); // Ada#1, Lin#2
+```
+
+A variable that still shares its text with another value may need a copy.
+In `log = log .. Name(i)`, the left operand is read before `Name` runs.
+If `Name` changes `log`, the assignment still combines the original text
+with the return value. If evaluating an operand fails, the assignment
+does not publish a partial result. Side effects of earlier calls remain.
 
 Use `print("score " .. score)` for a complete line. In `print(score, " ")`
 the space replaces the console newline. A host receives each

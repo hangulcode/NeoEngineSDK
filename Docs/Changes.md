@@ -2,6 +2,8 @@
 
 ## 다음 배포
 
+- C++ 호스트에서 [빌보드 위치·반경](NeoEngine/Rendering.md#빌보드-일괄-등록)에 쓰는 `Vector4ArrayElement` 버퍼로 쿼터니언 배열에 접근하면 복사 전에 오류를 알립니다. 기존 `AddBillboards` 스크립트의 소스는 그대로 사용할 수 있습니다.
+- NeoCore가 `Vector4`와 `Quaternion`에 서로 다른 생성 명령과 배열 명령을 사용합니다. 이전 버전의 스크립트 이미지는 원본 `.nc` 파일에서 바이트코드 `0189`로 다시 컴파일하세요.
 - [`import-asset`](NeoEngine/Automation.md#모델과-파일-가져오기) 오류에 배율로 읽은 값을 표시합니다. 공백이 포함된 경로가 나뉜 것으로 보이면 큰따옴표 사용법도 안내합니다. `--script`의 실패 종료 코드 `2`는 유지됩니다.
 - [`assets` 아래 폴더명과 파일명](NeoEngine/ProjectSettings.md#경로와-등록부)을 검사할 때 한글을 포함한 모든 비ASCII 문자를 거부합니다. 기존 프로젝트는 다국어 에셋 이름을 영문·숫자와 허용된 ASCII 기호로 바꾼 뒤 빌드하세요. 프로젝트 경로와 파일 안의 다국어 문구는 유지할 수 있습니다.
 - [`import-asset`·`font-build`](NeoEngine/Automation.md#에셋-가져오기와-글꼴-생성)는 공백이 있는 경로를 큰따옴표로 받으며 숫자와 옵션을 검사합니다. 에디터 `--script`에서 실패하면 이후 명령을 중단하고 종료 코드 `2`와 오류 원인을 남깁니다. `neoeditor.cmd`는 같은 오류를 기록하고 다음 요청을 받습니다.

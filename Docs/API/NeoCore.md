@@ -1,10 +1,10 @@
 # NeoCore built-in APIs
 
-189 declarations · [Usage](../NeoCore/README.md) · [Engine APIs](NeoEngine.md)
+190 declarations · [Usage](../NeoCore/README.md) · [Engine APIs](NeoEngine.md)
 
 Call instance members on a value of the named type. `T` is the element, `K` the key, `V` the mapped value and `Self` the receiver type. `array` includes `array32`. `(optional)` marks an argument you can omit. `=` gives the default. Pass writable output arguments with `out`. `...` accepts additional arguments.
 
-[global (1)](#global) · [string (15)](#string) · [list (14)](#list) · [array (10)](#array) · [map (10)](#map) · [set (10)](#set) · [TimeSpan (7)](#timespan) · [Stopwatch (9)](#stopwatch) · [AsyncRequest (6)](#asyncrequest) · [math (65)](#math) · [system (26)](#system) · [coroutine (4)](#coroutine) · [jobs (1)](#jobs) · [JobPool (11)](#jobpool)
+[global (1)](#global) · [string (15)](#string) · [list (15)](#list) · [array (10)](#array) · [map (10)](#map) · [set (10)](#set) · [TimeSpan (7)](#timespan) · [Stopwatch (9)](#stopwatch) · [AsyncRequest (6)](#asyncrequest) · [math (65)](#math) · [system (26)](#system) · [coroutine (4)](#coroutine) · [jobs (1)](#jobs) · [JobPool (11)](#jobpool)
 
 ## global
 
@@ -47,6 +47,7 @@ Call instance members on a value of the named type. `T` is the element, `K` the 
 | `T list.remove(int index)` | Removes and returns the element at a zero-based index, preserving the remaining order. |
 | `T list.remove_swap(int index)` | Removes and returns the indexed element, moving the last element into its place. |
 | `T list.pop()` | Removes and returns the last element. The list must be nonempty. |
+| `void list.swap(int first, int second)` | Exchanges two elements in place. Both zero-based indices must be valid. Equal indices leave the list unchanged. Swapping different indices invalidates active iteration. |
 | `int list.find(T value)` | Returns the first matching zero-based index, or -1 if absent. Struct elements are unsupported. Collection elements are unsupported. |
 | `bool list.contains(T value)` | Tests whether any element equals the value. Struct elements are unsupported. Collection elements are unsupported. |
 | `void list.sort(fn(T, T) -> bool comparator)` | Sorts the list in place. The comparator must return true when its first argument should come first. Struct elements are unsupported. |

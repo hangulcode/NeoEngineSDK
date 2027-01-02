@@ -14,6 +14,8 @@
 
 Windows와 Android에서 같은 방식으로 동작합니다. [배열 재사용 예제](../Examples/billboards.nc)처럼 배열은 한 번 만들고 앞쪽 `count`개만 채우세요. 전용 오브젝트에 `EnsureDynamicQuadBatch()`로 배치를 준비하고 `SetMaterial`로 재질을 지정합니다. 한 번의 호출로 기존 쿼드 뒤에 빌보드를 붙입니다.
 
+C++ 호스트에서 `positions`를 일괄 전송할 때는 `NeoCore::Vector4ArrayElement`를 사용하세요. 회전 배열 `array<Quaternion>`은 성분 순서가 wxyz입니다. 여기에 같은 버퍼로 `ReadArray`나 `WriteArray`를 호출하면 복사 전에 `std::invalid_argument`가 발생합니다. 회전 원소는 `At`과 `Set`으로 다루세요.
+
 | 인자 | 의미 |
 |---|---|
 | `positions` | 각 원소의 xyz는 오브젝트 로컬 중심, w는 정사각형 한 변 길이의 절반입니다. 0 이상인 로컬 단위 값을 사용하세요. |
