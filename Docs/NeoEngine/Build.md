@@ -16,6 +16,12 @@ SDK 루트에서 `.\NeoEditor.exe --project "<게임 폴더>" --build pc | Out-H
 
 결과는 게임 폴더의 `.build/pc/<게임 폴더명>.exe`입니다. 배포할 때 `Bundles`와 DLL, 고지 폴더를 포함한 PC 결과를 함께 사용합니다. `Player/NeoPlayer.exe`는 빌드 원본입니다. 실행 파일 옆에서 `/log`로 게임을 실행하면 `log.txt`로 초기화·스크립트 오류를 확인할 수 있습니다. [시작 예제](GettingStarted.md)를 참고하세요.
 
+### 플레이어 시작 화면
+
+Windows 게임을 일반 실행하면 첫 씬을 준비하는 동안 `NEO` 글자가 순서대로 조립됩니다. 기본 재생 시간은 1.65초입니다. 초기화 중 화면 갱신이 오래 멈추면 중간 동작을 보여 주기 위해 재생이 조금 길어질 수 있습니다. 애니메이션이 먼저 끝나면 첫 씬이 준비될 때까지 검은 화면을 유지합니다. 프로젝트에 별도 이미지나 셰이더를 넣을 필요가 없습니다.
+
+SDK 루트에서 `.\Player\NeoPlayer.exe /splashpreview`를 실행하면 게임을 열지 않고 애니메이션을 반복합니다. `/splashstill`은 완성된 로고를 보여 줍니다. 창을 닫으면 미리보기가 끝납니다. `--script`로 실행할 때는 시작 화면을 건너뛰며 두 미리보기 옵션과 함께 쓰면 종료 코드 `2`를 반환합니다.
+
 ## Android ARM64
 
 `VERSION.json`의 `androidArm64`가 true여야 합니다. `--build mobile`은 모바일 번들을 생성하고 `--build apk`는 번들부터 APK까지 만듭니다. `--build apk --run`은 설치 및 실행을 포함합니다. API 24 이상과 OpenGL ES 3.1을 사용합니다.
